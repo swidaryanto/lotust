@@ -19,7 +19,8 @@ const experiences: Experience[] = [
                 description: [
                     "Building D2C Websites (0-1) for 3 Brands: Cessa, Bohopanna & Luxcrime from scratch and enhancing their UX.",
                     "Enhancing the Melaka B2B Dashboard & Catalog experience for HDN to support business operations.",
-                    "Utilize AI to Support Design & Research Process."
+                    "Utilize DeepSeek and Perplexity to Support Copywriting & Research Process.",
+                    "Using Claude Code to prototype D2C Website Admin features locally and ship them to production."
                 ]
             },
             {
