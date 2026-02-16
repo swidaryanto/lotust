@@ -36,6 +36,16 @@ const cases: Case[] = [
     }
 ];
 
+const experiments: Case[] = [
+    {
+        id: 1,
+        title: "Try Ghostty",
+        subtitle: "Fast, feature-rich, and cross-platform terminal emulator.",
+        date: "16 Februari 2016",
+        page: "chatgpt-coming-soon"
+    }
+];
+
 export default function StudyCases({ onPageChange }: StudyCasesProps) {
     const handleItemClick = (item: Case) => {
         if (item.page && onPageChange) {
@@ -54,6 +64,35 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
 
             <div className="sc-list">
                 {cases.map((item) => (
+                    <div
+                        key={item.id}
+                        className={`sc-item ${item.page ? 'sc-item-clickable' : ''}`}
+                        onClick={() => handleItemClick(item)}
+                    >
+                        <div className="sc-item-header">
+                            <h3 className="sc-item-title">{item.title}</h3>
+                            {item.page && (
+                                <svg className="external-link-icon internal-link" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M5 12h14"></path>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            )}
+                        </div>
+                        <p className="sc-item-subtitle">{item.subtitle}</p>
+                        <span className="sc-item-date">{item.date}</span>
+                    </div>
+                ))}
+            </div>
+
+            <div className="sc-header-group sc-header-group-spaced">
+                <h2 className="sc-label">
+                    Experiments
+                </h2>
+                <div className="sc-separator"></div>
+            </div>
+
+            <div className="sc-list">
+                {experiments.map((item) => (
                     <div
                         key={item.id}
                         className={`sc-item ${item.page ? 'sc-item-clickable' : ''}`}

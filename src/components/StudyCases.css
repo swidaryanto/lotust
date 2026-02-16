@@ -142,6 +142,10 @@ a.sc-item:active {
 }
 
 @media (max-width: 768px) {
+    .study-cases-section:not(.activity-space-entry) .sc-header-group-spaced {
+        margin-top: 2.5rem;
+    }
+
     .activity-space-entry .sc-header-group {
         margin-bottom: 1rem;
     }
