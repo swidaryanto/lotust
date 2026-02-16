@@ -49,7 +49,7 @@ export default function Hero({ activeTab, onTabChange, runEntryMotion = false }:
                 <div className={runEntryMotion ? 'intro-content entry-block entry-intro' : 'intro-content'}>
                     <p className="intro-paragraph">
                         Hej! I’m Septian Widaryanto, and I am a designer at <a href="https://www.hypefast.id/" className="hypefast-link"><strong>Hypefast</strong></a>,
-                        helping their 5+ brands shine. You can explore my current project at <a href="https://dashboard.melaka.app/login">Melaka.app</a> 📦
+                        helping their 5+ brands shine. You can explore my current project at <a href="https://dashboard.melaka.app/login">Melaka.app</a> and <a href="?tab=activity#d2c-projects">D2C Website</a> 📦
                         —feel free to share your thoughts or say hi on <a href="https://linkedin.com/in/septianwidaryanto">LinkedIn</a> :) or my email at <a href="mailto:septianwidaryanto@gmail.com">septianwidaryanto@gmail.com</a>
                         <span style={{ marginLeft: '4px' }}>📩</span>
                     </p>

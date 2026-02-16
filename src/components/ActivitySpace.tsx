@@ -105,7 +105,7 @@ export default function ActivitySpace() {
             {renderList(aiExploration)}
 
             <div className="sc-header-group sc-header-group-spaced">
-                <h2 className="sc-label">D2C Projects</h2>
+                <h2 className="sc-label" id="d2c-projects">D2C Projects</h2>
                 <div className="sc-separator"></div>
             </div>
             {renderList(d2cWebsites)}

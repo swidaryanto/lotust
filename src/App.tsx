@@ -51,6 +51,14 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (activeTab === 'activity' && window.location.hash) {
+      const hashTarget = document.querySelector(window.location.hash);
+      if (hashTarget) {
+        hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+        return;
+      }
+    }
+
     const scrollToTop = () => {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     };
