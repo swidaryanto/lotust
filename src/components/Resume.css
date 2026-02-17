@@ -111,7 +111,7 @@
 }
 
 .role-description li {
-    font-size: 14px;
+    font-size: 15px;
     color: #6B6A69;
     line-height: 1.6;
     position: relative;
@@ -191,7 +191,7 @@
 
 .edu-school,
 .mentor-role {
-    font-size: 14px;
+    font-size: 15px;
     color: var(--color-text-secondary);
     opacity: 0.8;
 }
