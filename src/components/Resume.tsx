@@ -106,7 +106,7 @@ const experiences: Experience[] = [
 
 export default function Resume() {
     return (
-        <section className="resume-section">
+        <section className="resume-section resume-entry">
             <p className="resume-tagline">
                 7+ years&rsquo; experience designing consumer websites, business tools, and new product launches.
             </p>
