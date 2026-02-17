@@ -26,6 +26,7 @@ function App() {
     const url = new URL(window.location.href);
     url.searchParams.set('tab', tab);
     url.searchParams.delete('page');
+    url.hash = '';
     window.history.pushState({}, '', url);
   };
 
@@ -47,6 +48,29 @@ function App() {
 
     return () => {
       window.clearTimeout(timer);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleShortcut = (event: KeyboardEvent) => {
+      const isResumeShortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
+      if (!isResumeShortcut) {
+        return;
+      }
+
+      event.preventDefault();
+      setActiveTab('resume');
+      setCurrentPage(null);
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', 'resume');
+      url.searchParams.delete('page');
+      window.history.pushState({}, '', url);
+    };
+
+    window.addEventListener('keydown', handleShortcut);
+    return () => {
+      window.removeEventListener('keydown', handleShortcut);
     };
   }, []);
 

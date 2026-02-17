@@ -19,10 +19,14 @@ export default function Hero({ activeTab, onTabChange, runEntryMotion = false }:
                     </button>
                     <span className="nav-separator">/</span>
                     <button
-                        className={`nav-item ${activeTab === 'resume' ? 'active' : ''}`}
+                        className={`nav-item nav-item-resume ${activeTab === 'resume' ? 'active' : ''}`}
                         onClick={() => onTabChange('resume')}
                     >
-                        resume
+                        <span>resume</span>
+                        <span className="nav-shortcut-inline" aria-hidden="true">
+                            <span className="shortcut-symbol">⌘</span>
+                            <span>K</span>
+                        </span>
                     </button>
                     <span className="nav-separator">/</span>
                     <div className="nav-item-with-dropdown">

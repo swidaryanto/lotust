@@ -133,6 +133,14 @@
     align-items: start;
 }
 
+.resume-grid-secondary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.resume-grid-single {
+    grid-template-columns: 1fr;
+}
+
 .resume-column {
     min-width: 0;
 }
@@ -227,16 +235,6 @@
     }
 }
 
-.resume-grid-education {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1.2fr);
-}
-
-@media (max-width: 1024px) {
-    .resume-grid-education {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
 @media (max-width: 768px) {
     .resume-grid {
         grid-template-columns: 1fr;
@@ -256,15 +254,7 @@
         font-size: 13px;
     }
 
-    .resume-grid-education .mentorship-block {
-        order: 2;
-    }
-
-    .resume-grid-education .languages-block {
-        order: 3;
-    }
-
-    .resume-grid-education .languages-header-group {
+    .languages-header-group {
         margin-top: 0;
     }
 }

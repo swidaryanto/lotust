@@ -1,4 +1,8 @@
 .nav-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     margin-bottom: 2rem;
     width: 100%;
 }
@@ -28,6 +32,12 @@
     transition: color 0.2s;
 }
 
+.nav-item-resume {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 .nav-item:hover {
     color: #414141;
 }
@@ -37,6 +47,16 @@
     text-decoration: underline;
     text-underline-offset: 8px;
     text-decoration-thickness: 1px;
+}
+
+.nav-item-resume.active > span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-thickness: 1px;
+}
+
+.nav-item-resume.active {
+    text-decoration: none;
 }
 
 .activity-space-dropdown {
@@ -87,6 +107,25 @@
     opacity: 0.5;
 }
 
+.nav-shortcut-inline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.28rem;
+    padding: 2px 6px;
+    border-radius: 999px;
+    border: 1px solid #E3E3E3;
+    background: #ffffff;
+    color: #5b5b5b;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.1;
+}
+
+.shortcut-symbol {
+    opacity: 1;
+}
+
 @media (max-width: 480px) {
 
     .nav-item,
@@ -121,6 +160,10 @@
 
     .intro-content {
         font-size: 13px;
+    }
+
+    .nav-shortcut-inline {
+        display: none;
     }
 }
 
