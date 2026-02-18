@@ -67,7 +67,7 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
             return;
         }
 
-        const query = `*[_type in ["post", "project", "caseStudy", "experiment"] && (!defined(status) || status == "published")] | order(coalesce(publishedAt, _createdAt) desc){
+        const query = `*[_type in ["post", "project", "caseStudy", "experiment"] && !(_id in path("drafts.**"))] | order(coalesce(publishedAt, _createdAt) desc){
             _id,
             _type,
             title,
@@ -107,20 +107,13 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
 
         sanityClient.fetch<CmsCase[]>(query)
             .then((items) => {
-                if (!items || items.length === 0) {
-                    return;
-                }
+                if (!items) return;
 
                 const projectItems = items.filter((item) => item._type !== 'experiment' && item.category !== 'Experiment');
                 const experimentItems = items.filter((item) => item._type === 'experiment' || item.category === 'Experiment');
 
-                if (projectItems.length > 0) {
-                    setCases(projectItems.map(toCaseItem));
-                }
-
-                if (experimentItems.length > 0) {
-                    setExperiments(experimentItems.map(toCaseItem));
-                }
+                setCases(projectItems.map(toCaseItem));
+                setExperiments(experimentItems.map(toCaseItem));
             })
             .catch(() => {
                 setCases(staticCases);
