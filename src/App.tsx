@@ -54,17 +54,22 @@ function App() {
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
-      const isResumeShortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
-      if (!isResumeShortcut) {
+      const isModifierPressed = event.metaKey || event.ctrlKey;
+      const key = event.key.toLowerCase();
+      const isResumeShortcut = isModifierPressed && key === 'k';
+      const isActivityShortcut = isModifierPressed && key === 'l';
+
+      if (!isResumeShortcut && !isActivityShortcut) {
         return;
       }
 
       event.preventDefault();
-      setActiveTab('resume');
+      const targetTab = isActivityShortcut ? 'activity' : 'resume';
+      setActiveTab(targetTab);
       setCurrentPage(null);
 
       const url = new URL(window.location.href);
-      url.searchParams.set('tab', 'resume');
+      url.searchParams.set('tab', targetTab);
       url.searchParams.delete('page');
       window.history.pushState({}, '', url);
     };

@@ -36,6 +36,10 @@ export default function Hero({ activeTab, onTabChange, runEntryMotion = false }:
                             aria-describedby="activity-space-dropdown"
                         >
                             Activity Space
+                            <span className="nav-shortcut-inline" aria-hidden="true">
+                                <span className="shortcut-symbol">⌘</span>
+                                <span>L</span>
+                            </span>
                         </button>
                         <div
                             id="activity-space-dropdown"
