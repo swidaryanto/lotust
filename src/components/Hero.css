@@ -118,8 +118,9 @@
     background: #ffffff;
     color: #5b5b5b;
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: 11px;
     line-height: 1.1;
+    margin-left: 0.45rem;
 }
 
 .shortcut-symbol {
