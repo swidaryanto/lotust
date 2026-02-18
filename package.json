@@ -3,14 +3,20 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=10"
+  },
   "scripts": {
-    "dev": "NODE_OPTIONS=--require=./scripts/node18-crypto-hash-polyfill.cjs vite",
-    "build": "tsc && NODE_OPTIONS=--require=./scripts/node18-crypto-hash-polyfill.cjs vite build",
+    "dev": "vite",
+    "build": "tsc && vite build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "NODE_OPTIONS=--require=./scripts/node18-crypto-hash-polyfill.cjs vite preview"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@mui/base": "^5.0.0-beta.70",
+    "@sanity/client": "^7.15.0",
+    "@sanity/image-url": "^2.0.3",
     "clsx": "^2.1.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"

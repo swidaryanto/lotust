@@ -80,6 +80,42 @@
     margin-bottom: 0.5rem;
 }
 
+.cms-post-body .cms-post-heading {
+    margin-top: 0;
+    padding-top: 24px;
+    margin-bottom: 12px;
+}
+
+.cms-post-body .cms-post-heading:first-child {
+    padding-top: 0;
+}
+
+.cms-post-body p {
+    margin-bottom: 16px;
+}
+
+.cms-post-body .cms-post-spacer {
+    height: 16px;
+}
+
+.cms-post-image-wrap {
+    margin: 24px 0 36px;
+}
+
+.cms-post-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+}
+
+.cms-post-image-caption {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    opacity: 0.8;
+}
+
 .project-references {
     margin-top: 2rem;
     padding-top: 2rem;

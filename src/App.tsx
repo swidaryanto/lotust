@@ -6,6 +6,7 @@ import Resume from './components/Resume';
 import ActivitySpace from './components/ActivitySpace';
 import Flowchart from './components/Flowchart';
 import PromoVisibility from './components/PromoVisibility';
+import CmsPostPage from './components/CmsPostPage';
 
 function App() {
   const [runEntryMotion, setRunEntryMotion] = useState(true);
@@ -93,6 +94,10 @@ function App() {
 
   const renderContent = () => {
     // If a specific page is selected, render it
+    if (currentPage?.startsWith('cms-post:')) {
+      const slug = currentPage.replace('cms-post:', '');
+      return <CmsPostPage slug={slug} onBack={() => handlePageChange(null)} />;
+    }
     if (currentPage === 'flowchart') {
       return <Flowchart onBack={() => handlePageChange(null)} />;
     }

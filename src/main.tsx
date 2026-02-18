@@ -7,7 +7,8 @@ import './index.css'
 if (import.meta.env.DEV) {
   // Optional local helper. Use runtime import indirection so Vite doesn't try
   // to resolve "react-grab" when the package is not installed.
-  const dynamicImport = new Function('s', 'return import(s)') as (s: string) => Promise<any>
+  type ReactGrabModule = { init?: () => void }
+  const dynamicImport = new Function('s', 'return import(s)') as (s: string) => Promise<ReactGrabModule>
   dynamicImport('react-grab')
     .then((module) => module.init?.())
     .catch(() => {

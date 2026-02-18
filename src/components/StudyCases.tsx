@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import './StudyCases.css';
+import { hasSanityConfig, sanityClient } from '../lib/sanity';
 
 interface Case {
     id: number;
@@ -12,7 +14,17 @@ interface StudyCasesProps {
     onPageChange?: (page: string | null) => void;
 }
 
-const cases: Case[] = [
+interface CmsCase {
+    _id: string;
+    _type: string;
+    title: string;
+    subtitle?: string;
+    publishedAt?: string;
+    category?: string;
+    slug?: string;
+}
+
+const staticCases: Case[] = [
     {
         id: 1,
         title: "Optimizing Promo Visibility for Melaka Catalog",
@@ -36,7 +48,7 @@ const cases: Case[] = [
     }
 ];
 
-const experiments: Case[] = [
+const staticExperiments: Case[] = [
     {
         id: 1,
         title: "Try Ghostty",
@@ -47,6 +59,75 @@ const experiments: Case[] = [
 ];
 
 export default function StudyCases({ onPageChange }: StudyCasesProps) {
+    const [cases, setCases] = useState<Case[]>(staticCases);
+    const [experiments, setExperiments] = useState<Case[]>(staticExperiments);
+
+    useEffect(() => {
+        if (!sanityClient || !hasSanityConfig) {
+            return;
+        }
+
+        const query = `*[_type in ["post", "project", "caseStudy", "experiment"] && (!defined(status) || status == "published")] | order(coalesce(publishedAt, _createdAt) desc){
+            _id,
+            _type,
+            title,
+            subtitle,
+            publishedAt,
+            category,
+            "slug": slug.current
+        }`;
+
+        const formatDate = (value?: string) => {
+            if (!value) return '';
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return '';
+            return new Intl.DateTimeFormat('en-US', {
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric'
+            }).format(date);
+        };
+
+        const slugToPage = (slug?: string): string | undefined => {
+            if (!slug) return undefined;
+            const map: Record<string, string> = {
+                'what-is-flowchart': 'flowchart',
+                'integrate-chatgpt-to-melaka': 'chatgpt-coming-soon'
+            };
+            return map[slug] ?? `cms-post:${slug}`;
+        };
+
+        const toCaseItem = (item: CmsCase, index: number): Case => ({
+            id: index + 1,
+            title: item.title,
+            subtitle: item.subtitle || '',
+            date: formatDate(item.publishedAt),
+            page: slugToPage(item.slug)
+        });
+
+        sanityClient.fetch<CmsCase[]>(query)
+            .then((items) => {
+                if (!items || items.length === 0) {
+                    return;
+                }
+
+                const projectItems = items.filter((item) => item._type !== 'experiment' && item.category !== 'Experiment');
+                const experimentItems = items.filter((item) => item._type === 'experiment' || item.category === 'Experiment');
+
+                if (projectItems.length > 0) {
+                    setCases(projectItems.map(toCaseItem));
+                }
+
+                if (experimentItems.length > 0) {
+                    setExperiments(experimentItems.map(toCaseItem));
+                }
+            })
+            .catch(() => {
+                setCases(staticCases);
+                setExperiments(staticExperiments);
+            });
+    }, []);
+
     const handleItemClick = (item: Case) => {
         if (item.page && onPageChange) {
             onPageChange(item.page);
