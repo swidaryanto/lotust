@@ -19,7 +19,7 @@ export default function Hero({ activeTab, onTabChange, runEntryMotion = false }:
                     </button>
                     <span className="nav-separator">/</span>
                     <button
-                        className={`nav-item nav-item-resume ${activeTab === 'resume' ? 'active' : ''}`}
+                        className={`nav-item nav-item-with-shortcut nav-item-resume ${activeTab === 'resume' ? 'active' : ''}`}
                         onClick={() => onTabChange('resume')}
                     >
                         <span>resume</span>
@@ -31,7 +31,7 @@ export default function Hero({ activeTab, onTabChange, runEntryMotion = false }:
                     <span className="nav-separator">/</span>
                     <div className="nav-item-with-dropdown">
                         <button
-                            className={`nav-item ${activeTab === 'activity' ? 'active' : ''}`}
+                            className={`nav-item nav-item-with-shortcut ${activeTab === 'activity' ? 'active' : ''}`}
                             onClick={() => onTabChange('activity')}
                             aria-describedby="activity-space-dropdown"
                         >
