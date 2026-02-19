@@ -17,10 +17,10 @@ const experiences: Experience[] = [
                 title: "Senior Product Designer",
                 period: "05/2025 - Present",
                 description: [
+                    "Leveraged DeepSeek and Perplexity to accelerate copywriting and research velocity by over 80%, reducing content turnaround time from 6 hours to under 1 hour.",
+                    "Prototyped and shipped 1+ D2C admin features using Claude Code, reducing local-to-production dev cycle by 70% (from 1 week to just 2 days).",
                     "Building D2C Websites (0-1) for 3 Brands: Cessa, Bohopanna & Luxcrime from scratch and enhancing their UX.",
-                    "Enhancing the Melaka B2B Dashboard & Catalog experience for HDN to support business operations.",
-                    "Utilize DeepSeek and Perplexity to Support Copywriting & Research Process.",
-                    "Using Claude Code to prototype D2C Website Admin features locally and ship them to production."
+                    "Enhancing the Melaka B2B Dashboard & Catalog experience for HDN to support business operations."
                 ]
             },
             {
