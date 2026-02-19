@@ -71,7 +71,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
       return;
     }
 
-    const query = `*[_type == "post" && slug.current == $slug && (!defined(status) || status == "published")][0]{
+    const query = `*[_type == "post" && slug.current == $slug && !(_id in path("drafts.**"))][0]{
       _id,
       title,
       subtitle,
