@@ -32,19 +32,6 @@ export const eventType = defineType({
       initialValue: () => new Date().toISOString(),
     }),
     defineField({
-      name: 'status',
-      title: 'Status',
-      type: 'string',
-      options: {
-        list: [
-          {title: 'Draft', value: 'draft'},
-          {title: 'Published', value: 'published'},
-        ],
-        layout: 'radio',
-      },
-      initialValue: 'draft',
-    }),
-    defineField({
       name: 'category',
       title: 'Category',
       type: 'string',
@@ -52,7 +39,6 @@ export const eventType = defineType({
         list: [
           {title: 'Project', value: 'Project'},
           {title: 'Experiment', value: 'Experiment'},
-          {title: 'Case Study', value: 'CaseStudy'},
         ],
       },
       validation: (rule) => rule.required(),
