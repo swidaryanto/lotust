@@ -36,6 +36,9 @@ interface PortableTextBlock {
   markDefs?: PortableTextMarkDef[];
 }
 
+const isImageBlock = (block: PortableTextBlock) =>
+  (block._type === 'image' || block._type === 'imageBlock') && Boolean(block.asset?._ref);
+
 interface CmsPost {
   _id: string;
   title: string;
@@ -200,7 +203,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   };
 
   blocks.forEach((block, index) => {
-    if (block._type === 'image') {
+    if (isImageBlock(block)) {
       flushList();
       const key = block._key || `image-${index}`;
       const imageBuilder = urlFor(block);

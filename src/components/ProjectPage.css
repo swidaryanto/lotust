@@ -99,7 +99,7 @@
 }
 
 .cms-post-image-wrap {
-    margin: 24px 0 36px;
+    margin: 24px 0 16px;
 }
 
 .cms-post-image {
@@ -114,6 +114,7 @@
     font-size: 13px;
     color: var(--color-text-secondary);
     opacity: 0.8;
+    text-align: center;
 }
 
 .project-references {
