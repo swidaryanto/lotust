@@ -15,6 +15,12 @@ interface PortableTextSpan {
   marks?: string[];
 }
 
+interface PortableTextMarkDef {
+  _key: string;
+  _type: string;
+  href?: string;
+}
+
 interface PortableTextBlock {
   _type: string;
   _key?: string;
@@ -27,6 +33,7 @@ interface PortableTextBlock {
   };
   alt?: string;
   caption?: string;
+  markDefs?: PortableTextMarkDef[];
 }
 
 interface CmsPost {
@@ -38,6 +45,7 @@ interface CmsPost {
 }
 
 const promoSlug = 'optimizing-promo-visibility-for-melaka-catalog';
+const defaultDocumentTitle = 'Septian Widaryanto - Senior Product Designer';
 
 const formatDate = (value?: string) => {
   if (!value) return '';
@@ -50,11 +58,54 @@ const formatDate = (value?: string) => {
   }).format(date);
 };
 
-const renderSpans = (spans: PortableTextSpan[] = []) =>
+const getSafeHref = (href?: string) => {
+  if (!href) return null;
+  if (href.startsWith('/') || href.startsWith('#') || href.startsWith('?')) return href;
+
+  try {
+    const parsed = new URL(href);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:' || parsed.protocol === 'mailto:' || parsed.protocol === 'tel:') {
+      return href;
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+};
+
+const renderSpans = (spans: PortableTextSpan[] = [], markDefs: PortableTextMarkDef[] = []) =>
   spans.map((span, idx) => {
-    const isStrong = span.marks?.includes('strong');
     const key = span._key || `${idx}-${span.text}`;
-    return isStrong ? <strong key={key}>{span.text}</strong> : <span key={key}>{span.text}</span>;
+    const marks = span.marks || [];
+    const markDefsMap = new Map(markDefs.map((def) => [def._key, def]));
+
+    const rendered = marks.reduce<JSX.Element>((acc, mark, markIndex) => {
+      const markKey = `${key}-${mark}-${markIndex}`;
+      if (mark === 'strong') return <strong key={markKey}>{acc}</strong>;
+      if (mark === 'em') return <em key={markKey}>{acc}</em>;
+
+      const markDef = markDefsMap.get(mark);
+      if (markDef?._type === 'link') {
+        const safeHref = getSafeHref(markDef.href);
+        if (!safeHref) return acc;
+        const isExternal = safeHref.startsWith('http://') || safeHref.startsWith('https://');
+        return (
+          <a
+            key={markKey}
+            href={safeHref}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener noreferrer' : undefined}
+          >
+            {acc}
+          </a>
+        );
+      }
+
+      return acc;
+    }, <>{span.text}</>);
+
+    return <span key={key}>{rendered}</span>;
   });
 
 export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
@@ -63,6 +114,19 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   const [failed, setFailed] = useState(false);
 
   const shouldFallbackToStaticPromo = failed && slug === promoSlug;
+
+  useEffect(() => {
+    if (post?.title) {
+      document.title = `${post.title} - Septian Widaryanto`;
+      return;
+    }
+
+    document.title = defaultDocumentTitle;
+  }, [post?.title]);
+
+  useEffect(() => () => {
+    document.title = defaultDocumentTitle;
+  }, []);
 
   useEffect(() => {
     if (!sanityClient || !hasSanityConfig) {
@@ -127,7 +191,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
     rendered.push(
       <ListTag key={`list-${rendered.length}`}>
         {listBuffer.map((item, idx) => (
-          <li key={item._key || idx}>{renderSpans(item.children)}</li>
+          <li key={item._key || idx}>{renderSpans(item.children, item.markDefs)}</li>
         ))}
       </ListTag>
     );
@@ -175,7 +239,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
     flushList();
 
     const key = block._key || `block-${index}`;
-    const content = renderSpans(block.children);
+    const content = renderSpans(block.children, block.markDefs);
     const plainText = (block.children || [])
       .map((child) => child.text || '')
       .join('')
@@ -193,11 +257,9 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
       block.style === 'h5' ||
       block.style === 'h6'
     ) {
-      rendered.push(
-        <h3 key={key} className="cms-post-heading">
-          {content}
-        </h3>
-      );
+      const headingTag = block.style as 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+      const HeadingTag = headingTag;
+      rendered.push(<HeadingTag key={key} className="cms-post-heading">{content}</HeadingTag>);
       return;
     }
 

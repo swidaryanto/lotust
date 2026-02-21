@@ -49,14 +49,14 @@
     text-decoration-thickness: 1px;
 }
 
-.nav-item-resume.active > span:first-child {
+.nav-item-with-shortcut.active {
+    text-decoration: none;
+}
+
+.nav-item-with-shortcut.active > .nav-item-label {
     text-decoration: underline;
     text-underline-offset: 8px;
     text-decoration-thickness: 1px;
-}
-
-.nav-item-resume.active {
-    text-decoration: none;
 }
 
 .activity-space-dropdown {
