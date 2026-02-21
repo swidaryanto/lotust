@@ -53,7 +53,7 @@ const staticExperiments: Case[] = [
         id: 1,
         title: "Try Ghostty",
         subtitle: "Fast, feature-rich, and cross-platform terminal emulator.",
-        date: "16 Februari 2016",
+        date: "February 16, 2016",
         page: "chatgpt-coming-soon"
     }
 ];
@@ -107,13 +107,26 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
 
         sanityClient.fetch<CmsCase[]>(query)
             .then((items) => {
-                if (!items) return;
+                if (!items?.length) {
+                    setCases(staticCases);
+                    setExperiments(staticExperiments);
+                    return;
+                }
 
                 const projectItems = items.filter((item) => item._type !== 'experiment' && item.category !== 'Experiment');
                 const experimentItems = items.filter((item) => item._type === 'experiment' || item.category === 'Experiment');
 
-                setCases(projectItems.map(toCaseItem));
-                setExperiments(experimentItems.map(toCaseItem));
+                if (projectItems.length) {
+                    setCases(projectItems.map(toCaseItem));
+                } else {
+                    setCases(staticCases);
+                }
+
+                if (experimentItems.length) {
+                    setExperiments(experimentItems.map(toCaseItem));
+                } else {
+                    setExperiments(staticExperiments);
+                }
             })
             .catch(() => {
                 setCases(staticCases);

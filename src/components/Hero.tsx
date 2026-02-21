@@ -22,7 +22,7 @@ export default function Hero({ activeTab, onTabChange, runEntryMotion = false }:
                         className={`nav-item nav-item-with-shortcut nav-item-resume ${activeTab === 'resume' ? 'active' : ''}`}
                         onClick={() => onTabChange('resume')}
                     >
-                        <span>resume</span>
+                        <span className="nav-item-label">resume</span>
                         <span className="nav-shortcut-inline" aria-hidden="true">
                             <span className="shortcut-symbol">⌘</span>
                             <span>K</span>
@@ -35,7 +35,7 @@ export default function Hero({ activeTab, onTabChange, runEntryMotion = false }:
                             onClick={() => onTabChange('activity')}
                             aria-describedby="activity-space-dropdown"
                         >
-                            Activity Space
+                            <span className="nav-item-label">Activity Space</span>
                             <span className="nav-shortcut-inline" aria-hidden="true">
                                 <span className="shortcut-symbol">⌘</span>
                                 <span>L</span>
