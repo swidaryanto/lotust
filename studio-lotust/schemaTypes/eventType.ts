@@ -39,7 +39,6 @@ export const eventType = defineType({
         list: [
           {title: 'Project', value: 'Project'},
           {title: 'Experiment', value: 'Experiment'},
-          {title: 'Case Study', value: 'CaseStudy'},
         ],
       },
       validation: (rule) => rule.required(),
