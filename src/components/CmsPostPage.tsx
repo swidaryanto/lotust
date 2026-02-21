@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { hasSanityConfig, sanityClient, urlFor } from '../lib/sanity';
 import PromoVisibility from './PromoVisibility';
 import './ProjectPage.css';
@@ -115,6 +115,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   const [post, setPost] = useState<CmsPost | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const shouldFallbackToStaticPromo = failed && slug === promoSlug;
 
@@ -160,6 +161,63 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   }, [slug]);
 
   const blocks = useMemo(() => post?.body || [], [post]);
+  const imageBlocks = useMemo(() => blocks.filter(isImageBlock), [blocks]);
+
+  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+  const goToNextImage = useCallback(() => {
+    setLightboxIndex((prev) => {
+      if (prev === null || !imageBlocks.length) return prev;
+      return (prev + 1) % imageBlocks.length;
+    });
+  }, [imageBlocks.length]);
+  const goToPrevImage = useCallback(() => {
+    setLightboxIndex((prev) => {
+      if (prev === null || !imageBlocks.length) return prev;
+      return (prev - 1 + imageBlocks.length) % imageBlocks.length;
+    });
+  }, [imageBlocks.length]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeLightbox();
+      }
+      if (event.key === 'ArrowRight') {
+        goToNextImage();
+      }
+      if (event.key === 'ArrowLeft') {
+        goToPrevImage();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [closeLightbox, goToNextImage, goToPrevImage, lightboxIndex]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) {
+      document.body.style.overflow = '';
+      return;
+    }
+
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [lightboxIndex]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    if (!imageBlocks.length) {
+      setLightboxIndex(null);
+      return;
+    }
+    if (lightboxIndex > imageBlocks.length - 1) {
+      setLightboxIndex(imageBlocks.length - 1);
+    }
+  }, [imageBlocks.length, lightboxIndex]);
 
   if (shouldFallbackToStaticPromo) {
     return <PromoVisibility onBack={onBack} />;
@@ -206,6 +264,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
     if (isImageBlock(block)) {
       flushList();
       const key = block._key || `image-${index}`;
+      const imageIndex = imageBlocks.findIndex((img) => img._key === block._key);
       const imageBuilder = urlFor(block);
       const imageUrl = imageBuilder?.width(1400).fit('max').auto('format').url();
 
@@ -217,6 +276,15 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
               src={imageUrl}
               alt={block.alt || post.title}
               loading="lazy"
+              role="button"
+              tabIndex={0}
+              onClick={() => setLightboxIndex(imageIndex >= 0 ? imageIndex : null)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  setLightboxIndex(imageIndex >= 0 ? imageIndex : null);
+                }
+              }}
             />
             {block.caption && <figcaption className="cms-post-image-caption">{block.caption}</figcaption>}
           </figure>
@@ -270,6 +338,8 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   });
 
   flushList();
+  const activeImageBlock = lightboxIndex !== null ? imageBlocks[lightboxIndex] : null;
+  const activeImageUrl = activeImageBlock ? urlFor(activeImageBlock)?.width(2200).fit('max').auto('format').url() : null;
 
   return (
     <article className="project-page">
@@ -294,6 +364,72 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
         )}
         <section className="project-section cms-post-body">{rendered}</section>
       </div>
+      {activeImageBlock && activeImageUrl && (
+        <div
+          className="cms-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Image viewer"
+          onClick={closeLightbox}
+        >
+          <button
+            className="cms-lightbox-icon cms-lightbox-close"
+            aria-label="Close image viewer"
+            onClick={closeLightbox}
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+
+          {imageBlocks.length > 1 && (
+            <>
+              <button
+                className="cms-lightbox-icon cms-lightbox-nav cms-lightbox-nav-left"
+                aria-label="Previous image"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  goToPrevImage();
+                }}
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button
+                className="cms-lightbox-icon cms-lightbox-nav cms-lightbox-nav-right"
+                aria-label="Next image"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  goToNextImage();
+                }}
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </>
+          )}
+
+          <div className="cms-lightbox-counter">
+            {lightboxIndex! + 1} / {imageBlocks.length}
+          </div>
+
+          <div className="cms-lightbox-content" onClick={(event) => event.stopPropagation()}>
+            <div className="cms-lightbox-figure">
+              <img
+                className="cms-lightbox-image"
+                src={activeImageUrl}
+                alt={activeImageBlock.alt || post.title}
+              />
+              {activeImageBlock.caption && (
+                <p className="cms-lightbox-caption">{activeImageBlock.caption}</p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </article>
   );
 }
