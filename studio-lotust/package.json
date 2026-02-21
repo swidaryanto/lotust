@@ -9,11 +9,11 @@
     "npm": ">=10"
   },
   "scripts": {
-    "dev": "sanity dev",
-    "start": "sanity start",
-    "build": "sanity build",
-    "deploy": "sanity deploy",
-    "deploy-graphql": "sanity graphql deploy"
+    "dev": "bash ./scripts/run-with-nvm.sh dev",
+    "start": "bash ./scripts/run-with-nvm.sh start",
+    "build": "bash ./scripts/run-with-nvm.sh build",
+    "deploy": "bash ./scripts/run-with-nvm.sh deploy",
+    "deploy-graphql": "bash ./scripts/run-with-nvm.sh deploy-graphql"
   },
   "keywords": [
     "sanity"
