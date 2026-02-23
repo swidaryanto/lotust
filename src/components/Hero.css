@@ -38,6 +38,12 @@
     gap: 0.45rem;
 }
 
+.nav-item-activity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 .nav-item:hover {
     color: #414141;
 }
