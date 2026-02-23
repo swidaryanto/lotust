@@ -54,8 +54,8 @@ function App() {
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
-      const isModifierPressed = event.metaKey || event.ctrlKey;
       const key = event.key.toLowerCase();
+      const isModifierPressed = event.metaKey || event.ctrlKey;
       const isResumeShortcut = isModifierPressed && key === 'k';
       const isActivityShortcut = isModifierPressed && key === 'l';
 

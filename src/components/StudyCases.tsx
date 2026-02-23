@@ -59,11 +59,15 @@ const staticExperiments: Case[] = [
 ];
 
 export default function StudyCases({ onPageChange }: StudyCasesProps) {
-    const [cases, setCases] = useState<Case[]>(staticCases);
-    const [experiments, setExperiments] = useState<Case[]>(staticExperiments);
+    const [cases, setCases] = useState<Case[]>([]);
+    const [experiments, setExperiments] = useState<Case[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         if (!sanityClient || !hasSanityConfig) {
+            setCases(staticCases);
+            setExperiments(staticExperiments);
+            setIsLoading(false);
             return;
         }
 
@@ -129,8 +133,11 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                 }
             })
             .catch(() => {
-                setCases(staticCases);
-                setExperiments(staticExperiments);
+                setCases([]);
+                setExperiments([]);
+            })
+            .finally(() => {
+                setIsLoading(false);
             });
     }, []);
 
@@ -150,6 +157,8 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
             </div>
 
             <div className="sc-list">
+                {isLoading && <p className="sc-item-subtitle">Loading projects...</p>}
+                {!isLoading && cases.length === 0 && <p className="sc-item-subtitle">No projects published yet.</p>}
                 {cases.map((item) => (
                     <div
                         key={item.id}
@@ -179,6 +188,8 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
             </div>
 
             <div className="sc-list">
+                {isLoading && <p className="sc-item-subtitle">Loading experiments...</p>}
+                {!isLoading && experiments.length === 0 && <p className="sc-item-subtitle">No experiments published yet.</p>}
                 {experiments.map((item) => (
                     <div
                         key={item.id}
