@@ -90,6 +90,24 @@ a.sc-item:active {
     gap: 0.35rem;
 }
 
+.activity-item-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.activity-item-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.activity-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
 .sc-item-title {
     font-size: 15px;
     font-weight: 500;
@@ -168,6 +186,15 @@ a.sc-item:active {
 
     .sc-item-date {
         font-size: 13px;
+    }
+
+    .activity-item-content {
+        gap: 12px;
+    }
+
+    .activity-item-icon {
+        width: 28px;
+        height: 28px;
     }
 }
 
