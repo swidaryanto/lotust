@@ -14,11 +14,11 @@ const experiences: Experience[] = [
         company: "Hypefast",
         roles: [
             {
-                title: "Senior Product Designer",
+                title: "Senior Product Designer (+ Vibecoder)",
                 period: "05/2025 - Present",
                 description: [
                     "Leveraged DeepSeek and Perplexity to accelerate copywriting and research velocity by over 80%, reducing content turnaround time from 6 hours to under 1 hour.",
-                    "Prototyped and shipped 1+ D2C admin features using Claude Code, reducing local-to-production dev cycle by 70% (from 1 week to just 2 days).",
+                    "Prototyped and shipped 3+ D2C admin UI improvements using Claude Code, reducing local-to-production dev cycle by 70% (from a week to just <1 day).",
                     "Building D2C Websites (0-1) for 3 Brands: Cessa, Bohopanna & Luxcrime from scratch and enhancing their UX.",
                     "Enhancing the Melaka B2B Dashboard & Catalog experience for HDN to support business operations."
                 ]
@@ -113,7 +113,36 @@ export default function Resume() {
             <div className="experience-list">
                 {experiences.map((exp, idx) => (
                     <div key={idx} className="experience-item">
-                        <h3 className="company-name">{exp.company}</h3>
+                        {exp.company === "Hypefast" ? (
+                            <div className="company-header">
+                                <a
+                                    className="company-name company-name-link"
+                                    href="https://www.hypefast.id/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <span>Hypefast</span>
+                                    <svg
+                                        className="company-link-icon"
+                                        width="14"
+                                        height="14"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="1.5"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M7 17L17 7"></path>
+                                        <path d="M7 7h10v10"></path>
+                                    </svg>
+                                </a>
+                                <p className="company-subtitle">Indonesia House of Brands. Building brands of Tomorrow.</p>
+                            </div>
+                        ) : (
+                            <h3 className="company-name">{exp.company}</h3>
+                        )}
                         {exp.roles.map((role, rIdx) => (
                             <div key={rIdx} className="role-item">
                                 <div className="role-header">

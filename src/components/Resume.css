@@ -75,6 +75,39 @@
     letter-spacing: -0.01em;
 }
 
+.company-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.company-name-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: fit-content;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.company-link-icon {
+    opacity: 0;
+    transform: translateY(1px);
+    transition: opacity 0.2s ease;
+}
+
+.company-name-link:hover .company-link-icon,
+.company-name-link:focus-visible .company-link-icon {
+    opacity: 1;
+}
+
+.company-subtitle {
+    margin: 0 0 0.5rem;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.01em;
+}
+
 .role-item {
     display: flex;
     flex-direction: column;
@@ -244,6 +277,10 @@
     .edu-title,
     .mentor-org {
         font-size: 13px;
+    }
+
+    .company-link-icon {
+        opacity: 1;
     }
 
     .role-period,
