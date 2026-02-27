@@ -4,7 +4,6 @@ import StudyCases from './components/StudyCases';
 import ComingSoon from './components/ComingSoon';
 import Resume from './components/Resume';
 import ActivitySpace from './components/ActivitySpace';
-import Flowchart from './components/Flowchart';
 import PromoVisibility from './components/PromoVisibility';
 import CmsPostPage from './components/CmsPostPage';
 
@@ -102,9 +101,6 @@ function App() {
     if (currentPage?.startsWith('cms-post:')) {
       const slug = currentPage.replace('cms-post:', '');
       return <CmsPostPage slug={slug} onBack={() => handlePageChange(null)} />;
-    }
-    if (currentPage === 'flowchart') {
-      return <Flowchart onBack={() => handlePageChange(null)} />;
     }
     if (currentPage === 'promo-visibility') {
       return <PromoVisibility onBack={() => handlePageChange(null)} />;
