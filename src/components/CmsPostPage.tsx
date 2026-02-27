@@ -232,7 +232,13 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   }
 
   if (loading) {
-    return <article className="project-page"><p>Loading case study...</p></article>;
+    return (
+      <article className="project-page">
+        <p className="project-loading">
+          Loading the content<span className="project-loading-dots" aria-hidden="true" />
+        </p>
+      </article>
+    );
   }
 
   if (!post) {
