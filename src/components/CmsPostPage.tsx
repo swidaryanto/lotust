@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useMemo, useState } from 'react';
 import { hasSanityConfig, sanityClient, urlFor } from '../lib/sanity';
 import PromoVisibility from './PromoVisibility';
 import './ProjectPage.css';
@@ -33,11 +33,19 @@ interface PortableTextBlock {
   };
   alt?: string;
   caption?: string;
+  displayMode?: 'default' | 'natural' | 'custom';
+  customWidth?: number;
+  customHeight?: number;
   markDefs?: PortableTextMarkDef[];
 }
 
 const isImageBlock = (block: PortableTextBlock) =>
   (block._type === 'image' || block._type === 'imageBlock') && Boolean(block.asset?._ref);
+
+const getImageDisplayMode = (block: PortableTextBlock) => {
+  if (block.displayMode === 'natural' || block.displayMode === 'custom') return block.displayMode;
+  return 'default';
+};
 
 interface CmsPost {
   _id: string;
@@ -265,16 +273,44 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
       flushList();
       const key = block._key || `image-${index}`;
       const imageIndex = imageBlocks.findIndex((img) => img._key === block._key);
+      const displayMode = getImageDisplayMode(block);
       const imageBuilder = urlFor(block);
-      const imageUrl = imageBuilder?.width(1400).fit('max').auto('format').url();
+      let imageUrl: string | undefined;
+      let imageStyle: CSSProperties | undefined;
+
+      if (displayMode === 'default') {
+        imageUrl = imageBuilder?.width(1400).fit('max').auto('format').url();
+      } else if (displayMode === 'natural') {
+        imageUrl = imageBuilder?.auto('format').url();
+      } else {
+        const customWidth = Number.isFinite(block.customWidth) ? Math.max(1, Math.round(block.customWidth!)) : undefined;
+        const customHeight = Number.isFinite(block.customHeight) ? Math.max(1, Math.round(block.customHeight!)) : undefined;
+        let customImageBuilder = imageBuilder;
+        if (customImageBuilder && customWidth) {
+          customImageBuilder = customImageBuilder.width(customWidth);
+        }
+        if (customImageBuilder && customHeight) {
+          customImageBuilder = customImageBuilder.height(customHeight);
+        }
+
+        imageUrl = customImageBuilder?.fit('max').auto('format').url();
+
+        if (customWidth || customHeight) {
+          imageStyle = {
+            width: customWidth ? `${customWidth}px` : undefined,
+            height: customHeight ? `${customHeight}px` : undefined,
+          };
+        }
+      }
 
       if (imageUrl) {
         rendered.push(
-          <figure key={key} className="cms-post-image-wrap">
+          <figure key={key} className={`cms-post-image-wrap cms-post-image-wrap--${displayMode}`}>
             <img
-              className="cms-post-image"
+              className={`cms-post-image cms-post-image--${displayMode}`}
               src={imageUrl}
               alt={block.alt || post.title}
+              style={imageStyle}
               loading="lazy"
               role="button"
               tabIndex={0}

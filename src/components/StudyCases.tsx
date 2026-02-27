@@ -37,7 +37,7 @@ const staticCases: Case[] = [
         title: "What is Flowchart?",
         subtitle: "A comprehensive guide to visualizing processes and logic.",
         date: "January 1, 2026",
-        page: "flowchart"
+        page: "cms-post:what-is-flowchart"
     },
     {
         id: 3,
@@ -95,7 +95,6 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
         const slugToPage = (slug?: string): string | undefined => {
             if (!slug) return undefined;
             const map: Record<string, string> = {
-                'what-is-flowchart': 'flowchart',
                 'integrate-chatgpt-to-melaka': 'chatgpt-coming-soon'
             };
             return map[slug] ?? `cms-post:${slug}`;
