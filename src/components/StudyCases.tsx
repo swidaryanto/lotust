@@ -5,8 +5,7 @@ import { hasSanityConfig, sanityClient } from '../lib/sanity';
 interface Case {
     id: number;
     title: string;
-    subtitle: string;
-    date: string;
+    year: string;
     page?: string;
 }
 
@@ -28,45 +27,41 @@ const staticCases: Case[] = [
     {
         id: 1,
         title: "Optimizing Promo Visibility for Melaka Catalog",
-        subtitle: "Enhancing merchant discovery through strategic layout improvements.",
-        date: "December 31, 2025",
+        year: "2025",
         page: "promo-visibility"
     },
     {
         id: 2,
         title: "What is Flowchart?",
-        subtitle: "A comprehensive guide to visualizing processes and logic.",
-        date: "January 1, 2026",
+        year: "2026",
         page: "cms-post:what-is-flowchart"
     },
     {
         id: 3,
         title: "Integrate ChatGPT to Melaka",
-        subtitle: "Leveraging AI to assist seamless merchant interactions.",
-        date: "January 16, 2026",
+        year: "2026",
         page: "chatgpt-coming-soon"
     }
 ];
 
-const staticExperiments: Case[] = [
+const staticWritings: Case[] = [
     {
         id: 1,
         title: "Try Ghostty",
-        subtitle: "Fast, feature-rich, and cross-platform terminal emulator.",
-        date: "February 16, 2016",
+        year: "2026",
         page: "chatgpt-coming-soon"
     }
 ];
 
 export default function StudyCases({ onPageChange }: StudyCasesProps) {
     const [cases, setCases] = useState<Case[]>([]);
-    const [experiments, setExperiments] = useState<Case[]>([]);
+    const [writings, setWritings] = useState<Case[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         if (!sanityClient || !hasSanityConfig) {
             setCases(staticCases);
-            setExperiments(staticExperiments);
+            setWritings(staticWritings);
             setIsLoading(false);
             return;
         }
@@ -81,15 +76,11 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
             "slug": slug.current
         }`;
 
-        const formatDate = (value?: string) => {
+        const formatYear = (value?: string) => {
             if (!value) return '';
             const date = new Date(value);
             if (Number.isNaN(date.getTime())) return '';
-            return new Intl.DateTimeFormat('en-US', {
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric'
-            }).format(date);
+            return String(date.getUTCFullYear());
         };
 
         const slugToPage = (slug?: string): string | undefined => {
@@ -100,11 +91,13 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
             return map[slug] ?? `cms-post:${slug}`;
         };
 
+        const isWritingItem = (item: CmsCase) =>
+            item._type === 'experiment' || item.category === 'Experiment' || item.category === 'Writing';
+
         const toCaseItem = (item: CmsCase, index: number): Case => ({
             id: index + 1,
             title: item.title,
-            subtitle: item.subtitle || '',
-            date: formatDate(item.publishedAt),
+            year: formatYear(item.publishedAt),
             page: slugToPage(item.slug)
         });
 
@@ -112,28 +105,28 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
             .then((items) => {
                 if (!items?.length) {
                     setCases(staticCases);
-                    setExperiments(staticExperiments);
+                    setWritings(staticWritings);
                     return;
                 }
 
-                const projectItems = items.filter((item) => item._type !== 'experiment' && item.category !== 'Experiment');
-                const experimentItems = items.filter((item) => item._type === 'experiment' || item.category === 'Experiment');
+                const projectItems = items.filter((item) => !isWritingItem(item));
+                const writingItems = items.filter((item) => isWritingItem(item));
 
                 if (projectItems.length) {
-                    setCases(projectItems.map(toCaseItem));
+                    setCases(projectItems.map((item, index) => toCaseItem(item, index)));
                 } else {
                     setCases(staticCases);
                 }
 
-                if (experimentItems.length) {
-                    setExperiments(experimentItems.map(toCaseItem));
+                if (writingItems.length) {
+                    setWritings(writingItems.map((item, index) => toCaseItem(item, index)));
                 } else {
-                    setExperiments(staticExperiments);
+                    setWritings(staticWritings);
                 }
             })
             .catch(() => {
                 setCases([]);
-                setExperiments([]);
+                setWritings([]);
             })
             .finally(() => {
                 setIsLoading(false);
@@ -165,6 +158,7 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                         onClick={() => handleItemClick(item)}
                     >
                         <div className="sc-item-header">
+                            <span className="sc-item-year">{item.year || '—'}</span>
                             <h3 className="sc-item-title">{item.title}</h3>
                             {item.page && (
                                 <svg className="external-link-icon internal-link" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -173,29 +167,28 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                                 </svg>
                             )}
                         </div>
-                        <p className="sc-item-subtitle">{item.subtitle}</p>
-                        <span className="sc-item-date">{item.date}</span>
                     </div>
                 ))}
             </div>
 
             <div className="sc-header-group sc-header-group-spaced">
                 <h2 className="sc-label">
-                    Experiments
+                    Writings
                 </h2>
                 <div className="sc-separator"></div>
             </div>
 
             <div className="sc-list">
-                {isLoading && <p className="sc-item-subtitle">Loading experiments...</p>}
-                {!isLoading && experiments.length === 0 && <p className="sc-item-subtitle">No experiments published yet.</p>}
-                {experiments.map((item) => (
+                {isLoading && <p className="sc-item-subtitle">Loading writings...</p>}
+                {!isLoading && writings.length === 0 && <p className="sc-item-subtitle">No writings published yet.</p>}
+                {writings.map((item) => (
                     <div
                         key={item.id}
                         className={`sc-item ${item.page ? 'sc-item-clickable' : ''}`}
                         onClick={() => handleItemClick(item)}
                     >
                         <div className="sc-item-header">
+                            <span className="sc-item-year">{item.year || '—'}</span>
                             <h3 className="sc-item-title">{item.title}</h3>
                             {item.page && (
                                 <svg className="external-link-icon internal-link" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -204,8 +197,6 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                                 </svg>
                             )}
                         </div>
-                        <p className="sc-item-subtitle">{item.subtitle}</p>
-                        <span className="sc-item-date">{item.date}</span>
                     </div>
                 ))}
             </div>
