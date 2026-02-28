@@ -9,6 +9,12 @@ interface Experience {
     }[];
 }
 
+const companySubtitles: Record<string, string> = {
+    Hypefast: "House of Brands. Monk's Hill-backed. Series A-funded ($103mio raised)",
+    PasarPolis: "Indonesia's Insurance Technology company. Series B-funded ($79mio raised)",
+    "Manuva (Formerly Tjetak)": "Indonesia's SME manufacturing platform."
+};
+
 const experiences: Experience[] = [
     {
         company: "Hypefast",
@@ -138,10 +144,15 @@ export default function Resume() {
                                         <path d="M7 7h10v10"></path>
                                     </svg>
                                 </a>
-                                <p className="company-subtitle">Indonesia House of Brands. Building brands of Tomorrow.</p>
+                                <p className="company-subtitle">{companySubtitles[exp.company]}</p>
                             </div>
                         ) : (
-                            <h3 className="company-name">{exp.company}</h3>
+                            <div className="company-header">
+                                <h3 className="company-name">{exp.company}</h3>
+                                {companySubtitles[exp.company] && (
+                                    <p className="company-subtitle">{companySubtitles[exp.company]}</p>
+                                )}
+                            </div>
                         )}
                         {exp.roles.map((role, rIdx) => (
                             <div key={rIdx} className="role-item">
