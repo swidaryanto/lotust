@@ -29,7 +29,7 @@
 }
 
 .sc-header-group {
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
 }
 
 .sc-header-group-spaced {
@@ -41,7 +41,7 @@
     font-size: var(--section-title-size);
     font-weight: 400;
     color: #414141;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
     letter-spacing: -0.01em;
 }
 
@@ -87,7 +87,7 @@ a.sc-item:active {
 .sc-item-header {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 12px;
 }
 
 .activity-item-content {
@@ -97,8 +97,8 @@ a.sc-item:active {
 }
 
 .activity-item-icon {
-    width: 48px;
-    height: 48px;
+    width: 32px;
+    height: 32px;
     flex-shrink: 0;
 }
 
@@ -113,7 +113,7 @@ a.sc-item:active {
     font-weight: 500;
     color: #414141;
     margin: 0;
-    flex: 1;
+    flex: 0 1 auto;
 }
 
 .sc-item-year {
