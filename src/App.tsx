@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Hero from './components/Hero';
 import StudyCases from './components/StudyCases';
 import ComingSoon from './components/ComingSoon';
@@ -17,6 +17,8 @@ function App() {
     if (typeof window === 'undefined') return false;
     return window.localStorage.getItem(MOBILE_THEME_STORAGE_KEY) === 'true';
   });
+  const hasMountedThemeRef = useRef(false);
+  const previousMobileThemeRef = useRef(isMobileDarkThemeEnabled);
 
   const [activeTab, setActiveTab] = useState(() => {
     const params = new URLSearchParams(window.location.search);
@@ -77,6 +79,36 @@ function App() {
     const shouldUseDarkTheme = isMobileViewport && isMobileDarkThemeEnabled;
     document.body.dataset.theme = shouldUseDarkTheme ? 'dark' : 'light';
   }, [isMobileViewport, isMobileDarkThemeEnabled]);
+
+  useEffect(() => {
+    if (!isMobileViewport) {
+      delete document.body.dataset.themeTransition;
+      delete document.body.dataset.themeDirection;
+      return;
+    }
+
+    if (!hasMountedThemeRef.current) {
+      hasMountedThemeRef.current = true;
+      previousMobileThemeRef.current = isMobileDarkThemeEnabled;
+      return;
+    }
+
+    const direction = isMobileDarkThemeEnabled ? 'to-dark' : 'to-light';
+    document.body.dataset.themeDirection = direction;
+    document.body.dataset.themeTransition = 'running';
+    const timer = window.setTimeout(() => {
+      delete document.body.dataset.themeTransition;
+      delete document.body.dataset.themeDirection;
+    }, 560);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [isMobileDarkThemeEnabled, isMobileViewport]);
+
+  useEffect(() => {
+    previousMobileThemeRef.current = isMobileDarkThemeEnabled;
+  }, [isMobileDarkThemeEnabled]);
 
   useEffect(() => {
     window.localStorage.setItem(
