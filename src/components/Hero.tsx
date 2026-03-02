@@ -4,9 +4,49 @@ interface HeroProps {
     activeTab: string;
     onTabChange: (tab: string) => void;
     runEntryMotion?: boolean;
+    isMobileDarkThemeEnabled: boolean;
+    isMobileViewport: boolean;
+    onToggleMobileTheme: () => void;
 }
 
-export default function Hero({ activeTab, onTabChange, runEntryMotion = false }: HeroProps) {
+function ThemeIcon({ isDark }: { isDark: boolean }) {
+    if (isDark) {
+        return (
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="3.2" stroke="currentColor" strokeWidth="1.8" />
+                <path d="M12 3.5v2.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M12 18.3v2.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M5.8 5.8l1.6 1.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M16.6 16.6l1.6 1.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M3.5 12h2.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M18.3 12h2.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M5.8 18.2l1.6-1.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M16.6 7.4l1.6-1.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+        );
+    }
+
+    return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+                d="M21 13.15A8.75 8.75 0 1 1 10.85 3 6.9 6.9 0 1 0 21 13.15Z"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+        </svg>
+    );
+}
+
+export default function Hero({
+    activeTab,
+    onTabChange,
+    runEntryMotion = false,
+    isMobileDarkThemeEnabled,
+    isMobileViewport,
+    onToggleMobileTheme,
+}: HeroProps) {
     return (
         <section className="container" style={{ paddingBottom: activeTab === 'home' ? '0rem' : '0' }}>
             <div className={runEntryMotion ? 'nav-wrapper entry-block entry-nav' : 'nav-wrapper'}>
@@ -51,6 +91,18 @@ export default function Hero({ activeTab, onTabChange, runEntryMotion = false }:
                         </div>
                     </div>
                 </nav>
+
+                <button
+                    type="button"
+                    className="mobile-theme-toggle"
+                    onClick={onToggleMobileTheme}
+                    aria-label={isMobileDarkThemeEnabled ? 'Switch to light theme' : 'Switch to dark theme'}
+                    aria-pressed={isMobileDarkThemeEnabled}
+                    aria-hidden={!isMobileViewport}
+                    tabIndex={isMobileViewport ? 0 : -1}
+                >
+                    <ThemeIcon isDark={isMobileDarkThemeEnabled} />
+                </button>
             </div>
 
             {activeTab === 'home' && (

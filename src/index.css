@@ -2,7 +2,6 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: 'Georgia', 'Times New Roman', Times, serif;
 
-  /* Light Mode Palette (Restored) */
   --color-bg: #fcfcfc;
   --color-text-primary: #111111;
   --color-text-secondary: #555555;
@@ -24,9 +23,37 @@ body {
   color: var(--color-text-primary);
   line-height: 1.6;
   font-size: 15px;
-  /* Unified base font size as requested */
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+@media (max-width: 768px) {
+  body[data-theme='dark'] {
+    --color-bg: #11151a;
+    --color-text-primary: #bcbcbc;
+    --color-text-secondary: #bcbcbc;
+    --color-border: rgba(255, 255, 255, 0.18);
+  }
+
+  body[data-theme='dark'] h1,
+  body[data-theme='dark'] h2,
+  body[data-theme='dark'] h3,
+  body[data-theme='dark'] h4,
+  body[data-theme='dark'] h5,
+  body[data-theme='dark'] h6,
+  body[data-theme='dark'] .sc-label,
+  body[data-theme='dark'] .sc-item-title,
+  body[data-theme='dark'] .resume-label,
+  body[data-theme='dark'] .company-name,
+  body[data-theme='dark'] .role-title,
+  body[data-theme='dark'] .edu-title,
+  body[data-theme='dark'] .mentor-org,
+  body[data-theme='dark'] .nav-item,
+  body[data-theme='dark'] .project-title,
+  body[data-theme='dark'] .project-section h3 {
+    color: #bcbcbc;
+  }
 }
 
 #root {
@@ -42,7 +69,6 @@ a {
   text-underline-offset: 2px;
 }
 
-/* Utilities */
 .container {
   max-width: 800px;
   margin: 0;
@@ -59,7 +85,6 @@ a {
   }
 }
 
-/* First-load entry motion */
 .app-entry .entry-block {
   opacity: 0;
   transform: translateY(14px);
@@ -84,6 +109,7 @@ a {
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

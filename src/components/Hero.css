@@ -22,7 +22,7 @@
     font-family: var(--font-serif);
     font-size: 18px;
     font-weight: 400;
-    color: #414141;
+    color: var(--color-text-primary);
     background: none;
     border: none;
     padding: 0;
@@ -45,21 +45,17 @@
 }
 
 .nav-item:hover {
-    color: #414141;
+    color: var(--color-text-primary);
 }
 
 .nav-item.active {
-    color: #414141;
+    color: var(--color-text-primary);
     text-decoration: underline;
     text-underline-offset: 8px;
     text-decoration-thickness: 1px;
 }
 
-.nav-item-with-shortcut.active {
-    text-decoration: none;
-}
-
-.nav-item-with-shortcut.active > .nav-item-label {
+.nav-item-with-shortcut.active>.nav-item-label {
     text-decoration: underline;
     text-underline-offset: 8px;
     text-decoration-thickness: 1px;
@@ -129,6 +125,39 @@
     margin-left: 0;
 }
 
+.mobile-theme-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    color: var(--color-text-primary);
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    margin-left: auto;
+    cursor: pointer;
+    border-radius: 999px;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-theme-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.mobile-theme-toggle[aria-pressed='false'] {
+    color: #6f6f6f;
+}
+
+.mobile-theme-toggle[aria-pressed='false'] svg {
+    width: 16px;
+    height: 16px;
+}
+
+.mobile-theme-toggle:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+}
 
 .shortcut-symbol {
     opacity: 1;
@@ -139,7 +168,6 @@
     .nav-item,
     .nav-separator {
         font-size: 16px;
-        /* -2px from 18px */
     }
 
     .portfolio-nav {
@@ -173,11 +201,43 @@
     .nav-shortcut-inline {
         display: none;
     }
+
+    .nav-wrapper {
+        gap: 0.55rem;
+        flex-wrap: nowrap;
+    }
+
+    .portfolio-nav {
+        min-width: 0;
+        flex: 1 1 auto;
+        gap: 0.75rem;
+    }
+
+    .mobile-theme-toggle {
+        display: inline-flex;
+    }
+}
+
+body[data-theme='dark'] .activity-space-dropdown,
+body[data-theme='dark'] .activity-space-dropdown::before {
+    background: #0f0f10;
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+body[data-theme='dark'] .activity-space-dropdown {
+    color: #d2d5db;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+body[data-theme='dark'] .nav-shortcut-inline {
+    background: #111113;
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #e7e7e7;
 }
 
 .intro-content {
     font-size: 15px;
-    color: #6B6A69;
+    color: var(--color-text-secondary);
     line-height: 1.8;
     max-width: 600px;
 }
@@ -192,7 +252,7 @@
 
 .intro-paragraph strong {
     font-weight: 600;
-    color: #000000;
+    color: var(--color-text-primary);
 }
 
 .intro-content a {

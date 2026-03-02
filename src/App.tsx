@@ -7,8 +7,16 @@ import ActivitySpace from './components/ActivitySpace';
 import PromoVisibility from './components/PromoVisibility';
 import CmsPostPage from './components/CmsPostPage';
 
+const MOBILE_BREAKPOINT = 768;
+const MOBILE_THEME_STORAGE_KEY = 'mobile-dark-theme-enabled';
+
 function App() {
   const [runEntryMotion, setRunEntryMotion] = useState(true);
+  const [isMobileViewport, setIsMobileViewport] = useState(() => window.innerWidth <= MOBILE_BREAKPOINT);
+  const [isMobileDarkThemeEnabled, setIsMobileDarkThemeEnabled] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.localStorage.getItem(MOBILE_THEME_STORAGE_KEY) === 'true';
+  });
 
   const [activeTab, setActiveTab] = useState(() => {
     const params = new URLSearchParams(window.location.search);
@@ -50,6 +58,32 @@ function App() {
       window.clearTimeout(timer);
     };
   }, []);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
+    const updateViewportMode = (event: MediaQueryListEvent | MediaQueryList) => {
+      setIsMobileViewport(event.matches);
+    };
+
+    updateViewportMode(mediaQuery);
+    mediaQuery.addEventListener('change', updateViewportMode);
+
+    return () => {
+      mediaQuery.removeEventListener('change', updateViewportMode);
+    };
+  }, []);
+
+  useEffect(() => {
+    const shouldUseDarkTheme = isMobileViewport && isMobileDarkThemeEnabled;
+    document.body.dataset.theme = shouldUseDarkTheme ? 'dark' : 'light';
+  }, [isMobileViewport, isMobileDarkThemeEnabled]);
+
+  useEffect(() => {
+    window.localStorage.setItem(
+      MOBILE_THEME_STORAGE_KEY,
+      String(isMobileDarkThemeEnabled),
+    );
+  }, [isMobileDarkThemeEnabled]);
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -146,6 +180,9 @@ function App() {
           activeTab={activeTab}
           onTabChange={handleTabChange}
           runEntryMotion={runEntryMotion}
+          isMobileDarkThemeEnabled={isMobileDarkThemeEnabled}
+          isMobileViewport={isMobileViewport}
+          onToggleMobileTheme={() => setIsMobileDarkThemeEnabled((prev) => !prev)}
         />
       )}
       <div
