@@ -18,7 +18,6 @@ function App() {
     return window.localStorage.getItem(MOBILE_THEME_STORAGE_KEY) === 'true';
   });
   const hasMountedThemeRef = useRef(false);
-  const previousMobileThemeRef = useRef(isMobileDarkThemeEnabled);
 
   const [activeTab, setActiveTab] = useState(() => {
     const params = new URLSearchParams(window.location.search);
@@ -89,7 +88,6 @@ function App() {
 
     if (!hasMountedThemeRef.current) {
       hasMountedThemeRef.current = true;
-      previousMobileThemeRef.current = isMobileDarkThemeEnabled;
       return;
     }
 
@@ -105,10 +103,6 @@ function App() {
       window.clearTimeout(timer);
     };
   }, [isMobileDarkThemeEnabled, isMobileViewport]);
-
-  useEffect(() => {
-    previousMobileThemeRef.current = isMobileDarkThemeEnabled;
-  }, [isMobileDarkThemeEnabled]);
 
   useEffect(() => {
     window.localStorage.setItem(
