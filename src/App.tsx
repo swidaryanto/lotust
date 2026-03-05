@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Hero from './components/Hero';
 import StudyCases from './components/StudyCases';
 import ComingSoon from './components/ComingSoon';
@@ -6,6 +6,7 @@ import Resume from './components/Resume';
 import ActivitySpace from './components/ActivitySpace';
 import PromoVisibility from './components/PromoVisibility';
 import CmsPostPage from './components/CmsPostPage';
+import { triggerSuccessHaptic } from './utils/haptics';
 
 const MOBILE_BREAKPOINT = 768;
 const MOBILE_THEME_STORAGE_KEY = 'mobile-dark-theme-enabled';
@@ -17,6 +18,7 @@ function App() {
     if (typeof window === 'undefined') return false;
     return window.localStorage.getItem(MOBILE_THEME_STORAGE_KEY) === 'true';
   });
+  const hasMountedThemeRef = useRef(false);
 
   const [activeTab, setActiveTab] = useState(() => {
     const params = new URLSearchParams(window.location.search);
@@ -79,6 +81,31 @@ function App() {
   }, [isMobileViewport, isMobileDarkThemeEnabled]);
 
   useEffect(() => {
+    if (!isMobileViewport) {
+      delete document.body.dataset.themeTransition;
+      delete document.body.dataset.themeDirection;
+      return;
+    }
+
+    if (!hasMountedThemeRef.current) {
+      hasMountedThemeRef.current = true;
+      return;
+    }
+
+    const direction = isMobileDarkThemeEnabled ? 'to-dark' : 'to-light';
+    document.body.dataset.themeDirection = direction;
+    document.body.dataset.themeTransition = 'running';
+    const timer = window.setTimeout(() => {
+      delete document.body.dataset.themeTransition;
+      delete document.body.dataset.themeDirection;
+    }, 560);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [isMobileDarkThemeEnabled, isMobileViewport]);
+
+  useEffect(() => {
     window.localStorage.setItem(
       MOBILE_THEME_STORAGE_KEY,
       String(isMobileDarkThemeEnabled),
@@ -97,6 +124,7 @@ function App() {
       }
 
       event.preventDefault();
+      triggerSuccessHaptic();
       const targetTab = isActivityShortcut ? 'activity' : 'resume';
       setActiveTab(targetTab);
       setCurrentPage(null);
