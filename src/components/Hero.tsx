@@ -1,4 +1,5 @@
 import './Hero.css';
+import { triggerSuccessHaptic } from '../utils/haptics';
 
 interface HeroProps {
     activeTab: string;
@@ -47,20 +48,25 @@ export default function Hero({
     isMobileViewport,
     onToggleMobileTheme,
 }: HeroProps) {
+    const handleMainMenuClick = (tab: string) => {
+        triggerSuccessHaptic();
+        onTabChange(tab);
+    };
+
     return (
         <section className="container" style={{ paddingBottom: activeTab === 'home' ? '0rem' : '0' }}>
             <div className={runEntryMotion ? 'nav-wrapper entry-block entry-nav' : 'nav-wrapper'}>
                 <nav className="portfolio-nav">
                     <button
                         className={`nav-item ${activeTab === 'home' ? 'active' : ''}`}
-                        onClick={() => onTabChange('home')}
+                        onClick={() => handleMainMenuClick('home')}
                     >
                         Home
                     </button>
                     <span className="nav-separator">/</span>
                     <button
                         className={`nav-item nav-item-with-shortcut nav-item-resume ${activeTab === 'resume' ? 'active' : ''}`}
-                        onClick={() => onTabChange('resume')}
+                        onClick={() => handleMainMenuClick('resume')}
                     >
                         <span className="nav-item-label">resume</span>
                         <span className="nav-shortcut-inline" aria-hidden="true">
@@ -72,7 +78,7 @@ export default function Hero({
                     <div className="nav-item-with-dropdown">
                         <button
                             className={`nav-item nav-item-with-shortcut ${activeTab === 'activity' ? 'active' : ''}`}
-                            onClick={() => onTabChange('activity')}
+                            onClick={() => handleMainMenuClick('activity')}
                             aria-describedby="activity-space-dropdown"
                         >
                             <span className="nav-item-label">Activity Space</span>

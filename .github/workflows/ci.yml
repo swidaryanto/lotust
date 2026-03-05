@@ -5,7 +5,10 @@ on:
     branches:
       - main
       - codex/**
+      - fix/**
+      - feat/**
   pull_request:
+  workflow_dispatch:
 
 jobs:
   lint:

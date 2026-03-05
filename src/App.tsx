@@ -6,6 +6,7 @@ import Resume from './components/Resume';
 import ActivitySpace from './components/ActivitySpace';
 import PromoVisibility from './components/PromoVisibility';
 import CmsPostPage from './components/CmsPostPage';
+import { triggerSuccessHaptic } from './utils/haptics';
 
 const MOBILE_BREAKPOINT = 768;
 const MOBILE_THEME_STORAGE_KEY = 'mobile-dark-theme-enabled';
@@ -123,6 +124,7 @@ function App() {
       }
 
       event.preventDefault();
+      triggerSuccessHaptic();
       const targetTab = isActivityShortcut ? 'activity' : 'resume';
       setActiveTab(targetTab);
       setCurrentPage(null);
