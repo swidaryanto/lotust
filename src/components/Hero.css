@@ -61,6 +61,15 @@
     text-decoration-thickness: 1px;
 }
 
+.nav-item-with-shortcut.active {
+    text-decoration: none;
+}
+
+.nav-item-with-shortcut .nav-shortcut-inline,
+.nav-item-with-shortcut.active .nav-shortcut-inline {
+    text-decoration: none;
+}
+
 .activity-space-dropdown {
     position: absolute;
     left: 50%;
@@ -138,11 +147,14 @@
     border-radius: 999px;
     align-items: center;
     justify-content: center;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mobile-theme-toggle svg {
     width: 18px;
     height: 18px;
+    transform-origin: 50% 50%;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
 }
 
 .mobile-theme-toggle[aria-pressed='false'] {
@@ -152,11 +164,52 @@
 .mobile-theme-toggle[aria-pressed='false'] svg {
     width: 16px;
     height: 16px;
+    transform: rotate(-16deg) scale(0.96);
+    opacity: 0.92;
+}
+
+.mobile-theme-toggle[aria-pressed='true'] svg {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
 }
 
 .mobile-theme-toggle:focus-visible {
     outline: 2px solid var(--color-text-primary);
     outline-offset: 2px;
+}
+
+body[data-theme-transition='running'] .mobile-theme-toggle[aria-pressed='true'] svg {
+    animation: themeSunPop 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body[data-theme-transition='running'] .mobile-theme-toggle[aria-pressed='false'] svg {
+    animation: themeMoonSettle 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes themeSunPop {
+    0% {
+        transform: rotate(-38deg) scale(0.68);
+        opacity: 0.35;
+    }
+    55% {
+        transform: rotate(10deg) scale(1.04);
+        opacity: 1;
+    }
+    100% {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes themeMoonSettle {
+    0% {
+        transform: rotate(20deg) scale(1.05);
+        opacity: 0.7;
+    }
+    100% {
+        transform: rotate(-16deg) scale(0.96);
+        opacity: 0.92;
+    }
 }
 
 .shortcut-symbol {
@@ -215,6 +268,18 @@
 
     .mobile-theme-toggle {
         display: inline-flex;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-theme-toggle,
+    .mobile-theme-toggle svg {
+        transition: none;
+    }
+
+    body[data-theme-transition='running'] .mobile-theme-toggle[aria-pressed='true'] svg,
+    body[data-theme-transition='running'] .mobile-theme-toggle[aria-pressed='false'] svg {
+        animation: none;
     }
 }
 
