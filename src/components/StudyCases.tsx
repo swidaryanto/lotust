@@ -125,8 +125,8 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                 }
             })
             .catch(() => {
-                setCases([]);
-                setWritings([]);
+                setCases(staticCases);
+                setWritings(staticWritings);
             })
             .finally(() => {
                 setIsLoading(false);
