@@ -1,15 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Hero from './components/Hero';
 import StudyCases from './components/StudyCases';
-import ComingSoon from './components/ComingSoon';
-import Resume from './components/Resume';
-import ActivitySpace from './components/ActivitySpace';
-import PromoVisibility from './components/PromoVisibility';
-import CmsPostPage from './components/CmsPostPage';
 import { triggerSuccessHaptic } from './utils/haptics';
 
 const MOBILE_BREAKPOINT = 768;
 const MOBILE_THEME_STORAGE_KEY = 'mobile-dark-theme-enabled';
+
+const ComingSoon = lazy(() => import('./components/ComingSoon'));
+const Resume = lazy(() => import('./components/Resume'));
+const ActivitySpace = lazy(() => import('./components/ActivitySpace'));
+const PromoVisibility = lazy(() => import('./components/PromoVisibility'));
+const CmsPostPage = lazy(() => import('./components/CmsPostPage'));
 
 function App() {
   const [runEntryMotion, setRunEntryMotion] = useState(true);
@@ -217,7 +218,9 @@ function App() {
         className={runEntryMotion ? 'container entry-block entry-content' : 'container'}
         style={{ paddingTop: currentPage ? '3rem' : 0 }}
       >
-        {renderContent()}
+        <Suspense fallback={<p>Loading...</p>}>
+          {renderContent()}
+        </Suspense>
       </div>
     </div>
   );
