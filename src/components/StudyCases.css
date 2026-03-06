@@ -84,6 +84,22 @@ a.sc-item:active {
     cursor: pointer;
 }
 
+button.sc-item {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+}
+
+button.sc-item:focus-visible {
+    outline: 2px solid var(--color-text-secondary);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
 .sc-item-header {
     display: flex;
     align-items: center;
