@@ -1,11 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Hero from './components/Hero';
 import StudyCases from './components/StudyCases';
-import ComingSoon from './components/ComingSoon';
-import Resume from './components/Resume';
-import ActivitySpace from './components/ActivitySpace';
-import PromoVisibility from './components/PromoVisibility';
-import CmsPostPage from './components/CmsPostPage';
 import { triggerSuccessHaptic } from './utils/haptics';
 
 const MOBILE_BREAKPOINT = 768;
