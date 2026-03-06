@@ -152,8 +152,9 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                 {isLoading && <p className="sc-item-subtitle">Loading projects...</p>}
                 {!isLoading && cases.length === 0 && <p className="sc-item-subtitle">No projects published yet.</p>}
                 {cases.map((item) => (
-                    <div
+                    <button
                         key={item.id}
+                        type="button"
                         className={`sc-item ${item.page ? 'sc-item-clickable' : ''}`}
                         onClick={() => handleItemClick(item)}
                     >
@@ -167,7 +168,7 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                                 </svg>
                             )}
                         </div>
-                    </div>
+                    </button>
                 ))}
             </div>
 
@@ -182,8 +183,9 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                 {isLoading && <p className="sc-item-subtitle">Loading writings...</p>}
                 {!isLoading && writings.length === 0 && <p className="sc-item-subtitle">No writings published yet.</p>}
                 {writings.map((item) => (
-                    <div
+                    <button
                         key={item.id}
+                        type="button"
                         className={`sc-item ${item.page ? 'sc-item-clickable' : ''}`}
                         onClick={() => handleItemClick(item)}
                     >
@@ -197,7 +199,7 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                                 </svg>
                             )}
                         </div>
-                    </div>
+                    </button>
                 ))}
             </div>
         </section>
