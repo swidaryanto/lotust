@@ -4,6 +4,7 @@ import { hasSanityConfig, sanityClient } from '../lib/sanity';
 
 interface Case {
     id: number;
+    reactKey: string;
     title: string;
     year: string;
     page?: string;
@@ -26,18 +27,21 @@ interface CmsCase {
 const staticCases: Case[] = [
     {
         id: 1,
+        reactKey: 'static-project-promo-visibility',
         title: "Optimizing Promo Visibility for Melaka Catalog",
         year: "2025",
         page: "promo-visibility"
     },
     {
         id: 2,
+        reactKey: 'static-project-what-is-flowchart',
         title: "What is Flowchart?",
         year: "2026",
         page: "cms-post:what-is-flowchart"
     },
     {
         id: 3,
+        reactKey: 'static-project-chatgpt-coming-soon',
         title: "Integrate ChatGPT to Melaka",
         year: "2026",
         page: "chatgpt-coming-soon"
@@ -47,6 +51,7 @@ const staticCases: Case[] = [
 const staticWritings: Case[] = [
     {
         id: 1,
+        reactKey: 'static-writing-try-ghostty',
         title: "Try Ghostty",
         year: "2026",
         page: "chatgpt-coming-soon"
@@ -96,6 +101,7 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
 
         const toCaseItem = (item: CmsCase, index: number): Case => ({
             id: index + 1,
+            reactKey: item._id || item.slug || `${item.title}-${index}`,
             title: item.title,
             year: formatYear(item.publishedAt),
             page: slugToPage(item.slug)
@@ -153,7 +159,7 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                 {!isLoading && cases.length === 0 && <p className="sc-item-subtitle">No projects published yet.</p>}
                 {cases.map((item) => (
                     <button
-                        key={item.id}
+                        key={item.reactKey}
                         type="button"
                         className={`sc-item ${item.page ? 'sc-item-clickable' : ''}`}
                         onClick={() => handleItemClick(item)}
@@ -184,7 +190,7 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                 {!isLoading && writings.length === 0 && <p className="sc-item-subtitle">No writings published yet.</p>}
                 {writings.map((item) => (
                     <button
-                        key={item.id}
+                        key={item.reactKey}
                         type="button"
                         className={`sc-item ${item.page ? 'sc-item-clickable' : ''}`}
                         onClick={() => handleItemClick(item)}
