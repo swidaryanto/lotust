@@ -5,6 +5,15 @@ import { triggerSuccessHaptic } from './utils/haptics';
 
 const MOBILE_BREAKPOINT = 768;
 const MOBILE_THEME_STORAGE_KEY = 'mobile-dark-theme-enabled';
+const VALID_TABS = new Set(['home', 'resume', 'activity']);
+
+const getNavigationStateFromUrl = () => {
+  const params = new URLSearchParams(window.location.search);
+  const tabParam = params.get('tab') || 'home';
+  const tab = VALID_TABS.has(tabParam) ? tabParam : 'home';
+  const page = params.get('page') || null;
+  return { tab, page };
+};
 
 const ComingSoon = lazy(() => import('./components/ComingSoon'));
 const Resume = lazy(() => import('./components/Resume'));
@@ -21,15 +30,9 @@ function App() {
   });
   const hasMountedThemeRef = useRef(false);
 
-  const [activeTab, setActiveTab] = useState(() => {
-    const params = new URLSearchParams(window.location.search);
-    return params.get('tab') || 'home';
-  });
+  const [activeTab, setActiveTab] = useState(() => getNavigationStateFromUrl().tab);
 
-  const [currentPage, setCurrentPage] = useState<string | null>(() => {
-    const params = new URLSearchParams(window.location.search);
-    return params.get('page') || null;
-  });
+  const [currentPage, setCurrentPage] = useState<string | null>(() => getNavigationStateFromUrl().page);
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
@@ -139,6 +142,19 @@ function App() {
     window.addEventListener('keydown', handleShortcut);
     return () => {
       window.removeEventListener('keydown', handleShortcut);
+    };
+  }, []);
+
+  useEffect(() => {
+    const syncStateFromUrl = () => {
+      const { tab, page } = getNavigationStateFromUrl();
+      setActiveTab(tab);
+      setCurrentPage(page);
+    };
+
+    window.addEventListener('popstate', syncStateFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncStateFromUrl);
     };
   }, []);
 
