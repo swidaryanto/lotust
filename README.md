@@ -4,9 +4,9 @@ Personal portfolio site for Septian Widaryanto, built with React + TypeScript + 
 
 ## Project Structure
 
-- `/Users/hypefast/lotust/src`: Frontend app (portfolio pages, project listing, CMS post renderer)
-- `/Users/hypefast/lotust/src/lib/sanity.ts`: Sanity client setup for the frontend
-- `/Users/hypefast/lotust/studio-lotust`: Sanity Studio (content editing workspace)
+- `./src`: Frontend app (portfolio pages, project listing, CMS post renderer)
+- `./src/lib/sanity.ts`: Sanity client setup for the frontend
+- `./studio-lotust`: Sanity Studio (content editing workspace)
 
 ## Requirements
 
@@ -19,7 +19,7 @@ node -v
 npm -v
 ```
 
-## Frontend Setup (`/Users/hypefast/lotust`)
+## Frontend Setup (`.`)
 
 1. Create local env file:
 
@@ -30,8 +30,8 @@ cp .env.example .env
 2. Confirm env values:
 
 ```env
-VITE_SANITY_PROJECT_ID=de5ja4lp
-VITE_SANITY_DATASET=production
+VITE_SANITY_PROJECT_ID=your-project-id
+VITE_SANITY_DATASET=your-dataset
 VITE_SANITY_API_VERSION=2025-01-01
 ```
 
@@ -42,10 +42,10 @@ npm install
 npm run dev
 ```
 
-## Sanity Studio Setup (`/Users/hypefast/lotust/studio-lotust`)
+## Sanity Studio Setup (`./studio-lotust`)
 
 ```bash
-cd /Users/hypefast/lotust/studio-lotust
+cd studio-lotust
 nvm use
 npm install
 npm run dev
@@ -60,8 +60,8 @@ npm run dev
 ## Production Checklist
 
 1. Frontend env vars in hosting match:
-   - `VITE_SANITY_PROJECT_ID=de5ja4lp`
-   - `VITE_SANITY_DATASET=production`
+   - `VITE_SANITY_PROJECT_ID=your-project-id`
+   - `VITE_SANITY_DATASET=your-dataset`
    - `VITE_SANITY_API_VERSION=2025-01-01`
 2. Published content exists in Sanity dataset.
 3. Sanity CORS includes:
@@ -70,7 +70,7 @@ npm run dev
 
 ## Useful Commands
 
-From `/Users/hypefast/lotust`:
+From `.`:
 
 ```bash
 npm run dev
@@ -79,7 +79,7 @@ npm run build
 npm run preview
 ```
 
-From `/Users/hypefast/lotust/studio-lotust`:
+From `./studio-lotust`:
 
 ```bash
 npm run dev
