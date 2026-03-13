@@ -208,6 +208,15 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                     </button>
                 ))}
             </div>
+
+            <div className="home-cta">
+                <p className="home-cta-title">Want to work together?</p>
+                <p className="home-cta-body">
+                    I’m open to full-time roles, and available for freelance or mentoring.
+                    Reach me at <a href="mailto:septianwidaryanto@gmail.com">septianwidaryanto@gmail.com</a> or
+                    <a href="https://linkedin.com/in/septianwidaryanto"> LinkedIn</a>.
+                </p>
+            </div>
         </section>
     );
 }

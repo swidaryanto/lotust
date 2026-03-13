@@ -66,6 +66,26 @@
     gap: 1rem;
 }
 
+.home-cta {
+    margin-top: 4rem;
+}
+
+.home-cta-title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 400;
+    color: #414141;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+}
+
+.home-cta-body {
+    font-size: 15px;
+    color: #6B6A69;
+    line-height: 1.6;
+    max-width: 520px;
+}
+
 /* Link reset - remove all underlines and borders */
 a.sc-item,
 a.sc-item:link,
@@ -217,6 +237,18 @@ button.sc-item:focus-visible {
     }
 
     .sc-item-date {
+        font-size: 13px;
+    }
+
+    .home-cta {
+        margin-top: 3rem;
+    }
+
+    .home-cta-title {
+        font-size: 15px;
+    }
+
+    .home-cta-body {
         font-size: 13px;
     }
 
