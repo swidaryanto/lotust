@@ -66,39 +66,24 @@
     gap: 1rem;
 }
 
-.collab-footer {
+.home-cta {
     margin-top: 4rem;
 }
 
-.resume-collab {
+.home-cta-title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 400;
+    color: #414141;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+}
+
+.home-cta-body {
     font-size: 15px;
     color: #6B6A69;
-    line-height: 1.8;
-    border-left: 2px solid #E0DED9;
-    padding-left: 1.25rem;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.resume-collab p {
-    margin: 0;
-}
-
-.resume-collab strong {
-    font-weight: 600;
-    color: #6B6A69;
-}
-
-.resume-collab a {
-    color: #6B6A69;
-    text-underline-offset: 6px;
-    transition: opacity 0.2s ease;
-}
-
-.resume-collab a:hover {
-    opacity: 0.5;
+    line-height: 1.6;
+    max-width: 520px;
 }
 
 /* Link reset - remove all underlines and borders */
@@ -255,11 +240,15 @@ button.sc-item:focus-visible {
         font-size: 13px;
     }
 
-    .collab-footer {
+    .home-cta {
         margin-top: 3rem;
     }
 
-    .resume-collab {
+    .home-cta-title {
+        font-size: 15px;
+    }
+
+    .home-cta-body {
         font-size: 13px;
     }
 
