@@ -25,7 +25,7 @@ npm run preview      # Preview production build locally
 ### Navigation System
 The app uses client-side routing with `window.history.pushState()` to manage state:
 - **URL param `?tab=`**: Controls which main tab is displayed (`home`, `resume`, `activity`)
-- **URL param `?page=`**: Controls detailed page views within tabs (e.g., `flowchart`, `promo-visibility`, `chatgpt-coming-soon`)
+- **URL param `?page=`**: Controls detailed page views within tabs (e.g., `promo-visibility`, `chatgpt-coming-soon`, `cms-post:what-is-flowchart`)
 - **Logic**: When a page is selected, the Hero component is hidden and only the page content is shown. Clicking "Back to Projects" clears the page param.
 
 ### Component Organization
@@ -34,11 +34,15 @@ Located in `src/components/`:
 - **StudyCases.tsx** – Home tab, displays project cards
 - **Resume.tsx** – Resume tab content
 - **ActivitySpace.tsx** – Activity Space tab content
-- **Flowchart.tsx** – Detailed project page for the flowchart project
 - **PromoVisibility.tsx** – Detailed project page for the promo visibility project
+- **CmsPostPage.tsx** – Renders CMS-driven posts (Sanity), with a fallback to Promo Visibility for the promo slug
 - **ComingSoon.tsx** – Placeholder for upcoming content
 
 Each component with visual styling has a corresponding `.css` file (e.g., `Hero.tsx` has `Hero.css`).
+
+### CMS Content (Sanity)
+- **Sanity posts** are fetched in `CmsPostPage.tsx` using the `cms-post:` prefix in `?page=`.
+- If Sanity is not configured, CMS pages show a "Post not found or not published" message, except the promo slug which falls back to `PromoVisibility`.
 
 ### Styling
 - **Global styles**: `src/index.css` – defines CSS variables (fonts, colors), utilities (`.container` class with responsive padding)

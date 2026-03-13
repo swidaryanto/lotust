@@ -155,6 +155,17 @@ export default function ActivitySpace() {
                 <div className="sc-separator"></div>
             </div>
             {renderList(coworkingSpace)}
+
+            <div className="collab-footer">
+                <blockquote className="resume-collab">
+                    <p><strong>Got a project in mind? Let's talk.</strong></p>
+                    <p>I'm always up for collaborating with fellow creators, thinkers, and builders. Whether you need a design perspective or just want to bounce ideas, my inbox is open.</p>
+                    <p>
+                        Say hello at: <a href="mailto:septianwidaryanto@gmail.com">septianwidaryanto@gmail.com</a> or my
+                        <a href="https://www.linkedin.com/in/mseptianwidaryanto/"> LinkedIn</a>
+                    </p>
+                </blockquote>
+            </div>
         </section>
     );
 }
