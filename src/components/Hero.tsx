@@ -114,8 +114,9 @@ export default function Hero({
             {activeTab === 'home' && (
                 <div className={runEntryMotion ? 'intro-content entry-block entry-intro' : 'intro-content'}>
                     <p className="intro-paragraph">
-                        Hej! I’m Septian Widaryanto, and I am a designer at <a href="https://www.hypefast.id/" className="hypefast-link"><strong>Hypefast</strong></a>,
-                        helping their 5+ brands shine. You can explore my current project at <a href="https://dashboard.melaka.app/login">Melaka.app</a> and <a href="?tab=activity#d2c-projects">D2C Website</a>
+                        Hej! I’m Septian Widaryanto, a Senior Product Designer at <a href="https://www.hypefast.id/" className="hypefast-link"><strong>Hypefast</strong></a>{' '}
+                        focused on B2B dashboards and operational apps, D2C commerce, and Design Systems. I help 3+ Hypefast brands grow &amp; you can explore my current work on
+                        <a href="https://dashboard.melaka.app/login"> Melaka.app</a> and the <a href="?tab=activity#d2c-projects">D2C Website</a>.
                     </p>
 
                     <p className="intro-paragraph">
