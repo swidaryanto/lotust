@@ -23,10 +23,8 @@ const experiences: Experience[] = [
                 title: "Senior Product Designer (+ Vibecoder)",
                 period: "06/2025 - Present",
                 description: [
-                    "Leveraged DeepSeek and Perplexity to accelerate copywriting and research velocity by over 80%, reducing content turnaround time from 6 hours to under 1 hour.",
-                    "Prototyped and shipped 5+ D2C admin UI improvements using Claude Code, reducing local-to-production dev cycle by 70% (from a week to just <1 day).",
-                    "Building D2C Websites (0-1) for 3 Brands: Cessa, Bohopanna & Luxcrime from scratch and enhancing their UX.",
-                    "Enhancing the Melaka B2B Dashboard & Catalog experience for HDN to support business operations."
+                    "Built 3 D2C websites from 0→1, shipped admin features and improvements for D2C Websites using Claude Code, slashing dev cycles by 70% (from 1 week to 2 days).",
+                    "Leveraged AI tools to cut copywriting and research time by 80% (6 hrs → <1 hr), while streamlining Webflow management to reduce engineering effort on landing pages."
                 ]
             },
             {
