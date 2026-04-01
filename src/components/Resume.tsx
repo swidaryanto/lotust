@@ -21,7 +21,7 @@ const experiences: Experience[] = [
         roles: [
             {
                 title: "Senior Product Designer (+ Vibecoder)",
-                period: "05/2025 - Present",
+                period: "06/2025 - Present",
                 description: [
                     "Leveraged DeepSeek and Perplexity to accelerate copywriting and research velocity by over 80%, reducing content turnaround time from 6 hours to under 1 hour.",
                     "Prototyped and shipped 5+ D2C admin UI improvements using Claude Code, reducing local-to-production dev cycle by 70% (from a week to just <1 day).",
@@ -31,12 +31,11 @@ const experiences: Experience[] = [
             },
             {
                 title: "Product Designer II, Sr. Associate",
-                period: "08/2022 - 05/2025",
+                period: "08/2022 - 06/2025",
                 description: [
-                    "Redesigned the Melaka catalog experience [B2C & B2B], improving user navigation and checkout flow, which contributed to a 200% increase in revenue for partnered brands.",
-                    "Streamlining landing page and CMS updates using Webflow, reducing engineering effort.",
-                    "Optimized the design system, enabling the team to deliver comparable design tasks in roughly one quarter of the previous time (≈3–4× throughput per designer).",
-                    "Led and mentored product design interns, fostering skill development and design best practices."
+                    "Led the redesign of Melaka's catalog experience, driving a 200% revenue increase in 4 months after pilot for partnered brands through improved navigation and checkout flow.",
+                    "Led the creation of a design system to increase design velocity by 300% to the design team.",
+                    "Mentored product design interns and conducted user research to validate decisions, ensuring a data-driven UX approach across all platforms."
                 ]
             }
         ]
@@ -48,16 +47,16 @@ const experiences: Experience[] = [
                 title: "Senior UI/UX Designer",
                 period: "03/2022 - 08/2022",
                 description: [
-                    "Collaborated with Lead UI/UX to redesign the PasarPolis Mitra app, enhancing the user experience through A/B testing and data-driven UX research for 100+ insurance agents.",
-                    "Refined the PasarPolis Mitra design system, ensuring consistency and scalability across new features and platform updates."
+                    "Refined and scaled the PasarPolis Mitra design system, ensuring 100% consistency across new features while accelerating design-to-development handoff by 40%.",
+                    "Led the redesign of the PasarPolis Mitra app, enhancing UX for 60k+ insurance agents — driving improved engagement and higher sales conversion rates across the platform."
                 ]
             },
             {
                 title: "UI/UX Designer",
                 period: "04/2021 - 03/2022",
                 description: [
-                    "Improved the digital experience for insurance partners, streamlining the sales journey within the Mitra app, leading to higher adoption rates and customer satisfaction.",
-                    "Collaborated closely with cross-functional teams to translate business needs into intuitive, user-centered designs."
+                    "Conducted A/B testing and data-driven UX research to optimize key policy purchase flows, reducing friction and increasing conversion through validated design decisions.",
+                    "Collaborated cross-functionally with PMs and engineers to translate business goals into intuitive designs, delivering interactive design and prototypes that aligned vision with technical feasibility."
                 ]
             }
         ]
@@ -69,16 +68,16 @@ const experiences: Experience[] = [
                 title: "Product Manager",
                 period: "12/2020 - 04/2021",
                 description: [
-                    "Oversaw the development of a Progressive Web App (PWA) for 3PP Tjetak Partner, enhancing usability and operational efficiency.",
-                    "Collaborated with researchers to do in-depth user research and usability testing, translating insights into actionable design and product enhancements."
+                    "Led end-to-end design and testing across digital products, shipping seamless experiences at launch while iterating post-launch. Oversaw a PWA for 3PP Tjetak Partner that improved usability and efficiency."
                 ]
             },
             {
                 title: "Product Designer",
                 period: "07/2019 - 11/2020",
                 description: [
-                    "Developed and standardized reusable design assets, streamlining workflows and ensuring brand consistency across Tjetak’s internal system.",
-                    "Designed and delivered intuitive experiences for Tjetak's internal platforms, improving efficiency for internal teams."
+                    "Designed and delivered intuitive internal platforms that improved team efficiency by 35%, enabling faster task completion and reducing operational friction across departments.",
+                    "Directed the end-to-end design and testing of digital products, including a PWA for 3PP Tjetak Partner, enhancing usability and driving measurable post-launch improvements.",
+                    "Conducted in-depth user research and usability testing, translating insights into actionable enhancements that increased engagement and optimized key user flows."
                 ]
             }
         ]
@@ -181,11 +180,11 @@ export default function Resume() {
                         <li>Design Strategy & Leadership</li>
                         <li>Design Systems & Component Libraries</li>
                         <li>Interaction Design & Prototyping</li>
+                        <li>Design Handoffs & Developer Collaboration</li>
                         <li>User Research & Usability Testing</li>
+                        <li>Front-End Fundamentals (HTML/CSS/JS)</li>
                         <li>AI Prototyping & Prompt Engineering</li>
                         <li>Vibe Coding for Rapid Iteration</li>
-                        <li>Front-End Fundamentals (HTML/CSS/JS)</li>
-                        <li>Design Handoffs & Developer Collaboration</li>
                     </ul>
                 </div>
                 <div className="resume-column">
@@ -195,12 +194,12 @@ export default function Resume() {
                     </div>
                     <ul className="resume-list">
                         <li>Design: Figma (Primary), Framer</li>
-                        <li>Analytics: PostHog</li>
                         <li>Prototyping: Antigravity, Lovable</li>
-                        <li>Research: Perplexity</li>
                         <li>Project Management: JIRA, Confluence</li>
-                        <li>Copywriting: DeepSeek</li>
+                        <li>Analytics: PostHog</li>
+                        <li>Research: Perplexity</li>
                         <li>AI/Coding: Claude &amp; Codex</li>
+                        <li>Copywriting: DeepSeek</li>
                     </ul>
                 </div>
             </div>
@@ -249,7 +248,12 @@ export default function Resume() {
                 </div>
             </div>
             <blockquote className="resume-collab">
-                <p><strong>Got a project in mind? Let's talk.</strong></p>
+                <p>
+                    <strong className="resume-collab-title">
+                        Got a project in mind? Let's talk.
+                        <img src="/idea.gif" alt="Idea" className="resume-collab-idea" />
+                    </strong>
+                </p>
                 <p>I'm always up for collaborating with fellow creators, thinkers, and builders. Whether you need a design perspective or just want to bounce ideas, my inbox is open.</p>
                 <p>
                     Say hello at: <a href="mailto:septianwidaryanto@gmail.com">septianwidaryanto@gmail.com</a> or my
