@@ -145,7 +145,7 @@
 
 .role-description li {
     font-size: 15px;
-    color: #6B6A69;
+    color: var(--color-text-secondary);
     line-height: 1.6;
     position: relative;
     padding-left: 1rem;
@@ -276,7 +276,7 @@
     .role-title,
     .edu-title,
     .mentor-org {
-        font-size: 13px;
+        font-size: 14px;
     }
 
     .company-link-icon {
@@ -288,7 +288,7 @@
     .resume-list li,
     .edu-school,
     .mentor-role {
-        font-size: 13px;
+        font-size: 14px;
     }
 
     .languages-header-group {
@@ -298,9 +298,9 @@
 
 .resume-collab {
     font-size: 15px;
-    color: #6B6A69;
+    color: var(--color-text-secondary);
     line-height: 1.8;
-    border-left: 2px solid #E0DED9;
+    border-left: 2px solid var(--color-border);
     padding-left: 1.25rem;
     margin: 0;
     display: flex;
@@ -314,26 +314,12 @@
 
 .resume-collab strong {
     font-weight: 600;
-    color: #6B6A69;
+    color: var(--color-text-primary);
 }
 
-
-.resume-collab-title {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-}
-
-.resume-collab-idea {
-    width: 28px;
-    height: 28px;
-    object-fit: contain;
-    transform: rotate(20deg) translateY(0);
-    transform-origin: center;
-}
 
 .resume-collab a {
-    color: #6B6A69;
+    color: var(--color-text-secondary);
     text-underline-offset: 6px;
     transition: opacity 0.2s ease;
 }
@@ -344,6 +330,6 @@
 
 @media (max-width: 768px) {
     .resume-collab {
-        font-size: 13px;
+        font-size: 14px;
     }
 }
