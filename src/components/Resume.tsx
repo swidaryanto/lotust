@@ -210,7 +210,11 @@ export default function Resume() {
                     </div>
                     <div className="mentorship-item">
                         <p className="mentor-org">DBS Foundation by Dicoding</p>
-                        <p className="mentor-role">Non-Tech Advisor (UI/UX), 2025</p>
+                        <p className="mentor-role">Capstone Project Advisor (UI/UX), 2026</p>
+                    </div>
+                    <div className="mentorship-item">
+                        <p className="mentor-org">DBS Foundation by Dicoding</p>
+                        <p className="mentor-role">Capstone Project Advisor (UI/UX), 2025</p>
                     </div>
                     <div className="mentorship-item">
                         <p className="mentor-org">Bangkit Academy</p>
