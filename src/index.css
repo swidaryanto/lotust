@@ -86,8 +86,8 @@ body::before {
 
   body[data-theme='dark'] {
     --color-bg: #11151a;
-    --color-text-primary: #bcbcbc;
-    --color-text-secondary: #bcbcbc;
+    --color-text-primary: #cfd4db;
+    --color-text-secondary: #a8afb8;
     --color-border: rgba(255, 255, 255, 0.18);
   }
 
@@ -107,7 +107,7 @@ body::before {
   body[data-theme='dark'] .nav-item,
   body[data-theme='dark'] .project-title,
   body[data-theme='dark'] .project-section h3 {
-    color: #bcbcbc;
+    color: var(--color-text-primary);
   }
 }
 
@@ -164,6 +164,10 @@ a {
   text-decoration-color: #0c0a0933;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
+}
+
+body[data-theme='dark'] a {
+  text-decoration-color: rgba(188, 188, 188, 0.45);
 }
 
 .container {
