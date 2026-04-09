@@ -23,10 +23,9 @@ const experiences: Experience[] = [
                 title: "Senior Product Designer (+ Vibecoder)",
                 period: "06/2025 - Present",
                 description: [
-                    "Leveraged DeepSeek and Perplexity to accelerate copywriting and research velocity by over 80%, reducing content turnaround time from 6 hours to under 1 hour.",
-                    "Prototyped and shipped 5+ D2C admin UI improvements using Claude Code, reducing local-to-production dev cycle by 70% (from a week to just <1 day).",
-                    "Building D2C Websites (0-1) for 3 Brands: Cessa, Bohopanna & Luxcrime from scratch and enhancing their UX.",
-                    "Enhancing the Melaka B2B Dashboard & Catalog experience for HDN to support business operations."
+                    "Built 3 D2C websites from 0→1, shipped admin features and improvements for D2C Websites using Claude Code, slashing dev cycles by 70% (from 1 week to 2 days).",
+                    "Built an AI‑powered B2B SaaS workflow using Figma and MCP design, cutting page creation time from a day to under 1 hour per page in localhost and Figma for rapid prototyping and reducing design–dev cycles by 90%.",
+                    "Leveraged AI tools to cut copywriting and research time by 80% (6 hrs → <1 hr), while streamlining Webflow management to reduce engineering effort on landing pages."
                 ]
             },
             {
@@ -212,7 +211,11 @@ export default function Resume() {
                     </div>
                     <div className="mentorship-item">
                         <p className="mentor-org">DBS Foundation by Dicoding</p>
-                        <p className="mentor-role">Non-Tech Advisor (UI/UX), 2025</p>
+                        <p className="mentor-role">Capstone Project Advisor (UI/UX), 2026</p>
+                    </div>
+                    <div className="mentorship-item">
+                        <p className="mentor-org">DBS Foundation by Dicoding</p>
+                        <p className="mentor-role">Capstone Project Advisor (UI/UX), 2025</p>
                     </div>
                     <div className="mentorship-item">
                         <p className="mentor-org">Bangkit Academy</p>
@@ -248,12 +251,7 @@ export default function Resume() {
                 </div>
             </div>
             <blockquote className="resume-collab">
-                <p>
-                    <strong className="resume-collab-title">
-                        Got a project in mind? Let's talk.
-                        <img src="/idea.gif" alt="Idea" className="resume-collab-idea" />
-                    </strong>
-                </p>
+                <p><strong>Got a project in mind? Let's talk.</strong></p>
                 <p>I'm always up for collaborating with fellow creators, thinkers, and builders. Whether you need a design perspective or just want to bounce ideas, my inbox is open.</p>
                 <p>
                     Say hello at: <a href="mailto:septianwidaryanto@gmail.com">septianwidaryanto@gmail.com</a> or my
