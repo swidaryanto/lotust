@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {ImageUploadIcon} from './icons/ImageUploadIcon'
+import {VideoIcon} from './icons/VideoIcon'
 
 export const eventType = defineType({
   name: 'post',
@@ -11,12 +12,6 @@ export const eventType = defineType({
       title: 'Title',
       type: 'string',
       validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: 'subtitle',
-      title: 'Subtitle',
-      type: 'text',
-      rows: 2,
     }),
     defineField({
       name: 'slug',
@@ -43,12 +38,6 @@ export const eventType = defineType({
         ],
       },
       validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: 'excerpt',
-      title: 'Excerpt',
-      type: 'text',
-      rows: 3,
     }),
     defineField({
       name: 'body',
@@ -103,6 +92,7 @@ export const eventType = defineType({
             }),
           ],
         }),
+        {type: 'mux.video', title: 'Video', icon: VideoIcon},
       ],
     }),
   ],
