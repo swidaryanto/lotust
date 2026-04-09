@@ -318,6 +318,20 @@
 }
 
 
+.resume-collab-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.resume-collab-idea {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    transform: rotate(20deg) translateY(0);
+    transform-origin: center;
+}
+
 .resume-collab a {
     color: var(--color-text-secondary);
     text-underline-offset: 6px;
