@@ -20,6 +20,14 @@ interface Activity {
 
 const activities: Activity[] = [
     {
+        id: 5,
+        title: "Curated Animation",
+        subtitle: "A collection of motion experiments exploring timing, easing, and visual rhythm.",
+        link: "https://about-motion.vercel.app/",
+        category: "AI Exploration",
+        icon: CuratedAnimationImage
+    },
+    {
         id: 1,
         title: "Ilo Journal",
         subtitle: "A digital journaling experience focused on simplicity and mindfulness.",
@@ -50,14 +58,6 @@ const activities: Activity[] = [
         link: "https://emboss-mocha-80930300.figma.site",
         category: "AI Exploration",
         icon: AnimatedGradientImage
-    },
-    {
-        id: 5,
-        title: "Curated Animation",
-        subtitle: "A collection of motion experiments exploring timing, easing, and visual rhythm.",
-        link: "#",
-        category: "AI Exploration",
-        icon: CuratedAnimationImage
     },
     {
         id: 6,

@@ -70,6 +70,12 @@
     text-decoration: none;
 }
 
+.nav-item-with-shortcut.active .nav-shortcut-inline {
+    border-color: #5C5EF4;
+    background: #D7D8FF;
+    color: #5C5EF4;
+}
+
 .activity-space-dropdown {
     position: absolute;
     left: 50%;
@@ -214,6 +220,12 @@ body[data-theme-transition='running'] .mobile-theme-toggle[aria-pressed='false']
 
 .shortcut-symbol {
     opacity: 1;
+}
+
+/* When Mac ⌘ key is held: keep grey stroke, add blue bg, turn symbol + letter blue */
+.cmd-pressed .nav-shortcut-inline {
+    background: #D7D8FF;
+    color: #5C5EF4;
 }
 
 @media (max-width: 480px) {
