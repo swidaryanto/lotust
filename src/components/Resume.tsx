@@ -182,8 +182,7 @@ export default function Resume() {
                         <li>Design Handoffs & Developer Collaboration</li>
                         <li>User Research & Usability Testing</li>
                         <li>Front-End Fundamentals (HTML/CSS/JS)</li>
-                        <li>AI Prototyping & Prompt Engineering</li>
-                        <li>Vibe Coding for Rapid Iteration</li>
+                        <li>AI-Integrated Product Design</li>
                     </ul>
                 </div>
                 <div className="resume-column">
@@ -193,11 +192,10 @@ export default function Resume() {
                     </div>
                     <ul className="resume-list">
                         <li>Design: Figma (Primary), Framer</li>
-                        <li>Prototyping: Antigravity, Lovable</li>
+                        <li>AI Coding & Prototyping: Claude & Codex</li>
                         <li>Project Management: JIRA, Confluence</li>
                         <li>Analytics: PostHog</li>
                         <li>Research: Perplexity</li>
-                        <li>AI/Coding: Claude &amp; Codex</li>
                         <li>Copywriting: DeepSeek</li>
                     </ul>
                 </div>
@@ -251,12 +249,7 @@ export default function Resume() {
                 </div>
             </div>
             <blockquote className="resume-collab">
-                <p><strong>Got a project in mind? Let's talk.</strong></p>
-                <p>I'm always up for collaborating with fellow creators, thinkers, and builders. Whether you need a design perspective or just want to bounce ideas, my inbox is open.</p>
-                <p>
-                    Say hello at: <a href="mailto:septianwidaryanto@gmail.com">septianwidaryanto@gmail.com</a> or my
-                    <a href="https://www.linkedin.com/in/mseptianwidaryanto/"> LinkedIn</a>
-                </p>
+                <p><em>I love partnering with founders and teams to ship real products, fast. If you'd like to collaborate, validate an idea, or refine a product experience, connect with me on <a href="https://www.linkedin.com/in/mseptianwidaryanto/">LinkedIn</a>.</em></p>
             </blockquote>
         </section>
     );
