@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import './Hero.css';
 import { triggerSuccessHaptic } from '../utils/haptics';
 
@@ -48,6 +49,19 @@ export default function Hero({
     isMobileViewport,
     onToggleMobileTheme,
 }: HeroProps) {
+    const [cmdPressed, setCmdPressed] = useState(false);
+
+    useEffect(() => {
+        const onKeyDown = (e: KeyboardEvent) => { if (e.key === 'Meta') setCmdPressed(true); };
+        const onKeyUp = (e: KeyboardEvent) => { if (e.key === 'Meta') setCmdPressed(false); };
+        window.addEventListener('keydown', onKeyDown);
+        window.addEventListener('keyup', onKeyUp);
+        return () => {
+            window.removeEventListener('keydown', onKeyDown);
+            window.removeEventListener('keyup', onKeyUp);
+        };
+    }, []);
+
     const handleMainMenuClick = (tab: string) => {
         triggerSuccessHaptic();
         onTabChange(tab);
@@ -56,7 +70,7 @@ export default function Hero({
     return (
         <section className="container" style={{ paddingBottom: activeTab === 'home' ? '0rem' : '0' }}>
             <div className={runEntryMotion ? 'nav-wrapper entry-block entry-nav' : 'nav-wrapper'}>
-                <nav className="portfolio-nav">
+                <nav className={`portfolio-nav${cmdPressed ? ' cmd-pressed' : ''}`}>
                     <button
                         className={`nav-item ${activeTab === 'home' ? 'active' : ''}`}
                         onClick={() => handleMainMenuClick('home')}
@@ -114,9 +128,12 @@ export default function Hero({
             {activeTab === 'home' && (
                 <div className={runEntryMotion ? 'intro-content entry-block entry-intro' : 'intro-content'}>
                     <p className="intro-paragraph">
-                        Hej! I’m Septian Widaryanto, a Senior Product Designer at <a href="https://www.hypefast.id/" className="hypefast-link"><strong>Hypefast</strong></a>{' '}
-                        focused on B2B dashboards and operational apps, D2C commerce, and Design Systems. I help 3+ Hypefast brands grow &amp; you can explore my current work on
-                        <a href="https://dashboard.melaka.app/login"> Melaka.app</a> and the <a href="?tab=activity#d2c-projects">D2C Website</a>.
+                        Hej! I&apos;m Septian Widaryanto, a Senior Product Designer at <a href="https://www.hypefast.id/" className="hypefast-link"><strong>Hypefast</strong></a>{" "}
+                        focused on B2B dashboards and operational apps, D2C commerce, and Design Systems.
+                    </p>
+                    <p className="intro-paragraph">
+                        I help 3+ Hypefast brands grow &amp; you can explore my current work on
+                        <a href="https://dashboard.melaka.app/login"> Melaka.app</a> and the <a href="?tab=activity#d2c-projects">D2C Website</a> and Internal Web (to save around ~6k/year from Retool!).
                     </p>
 
                     <p className="intro-paragraph">
