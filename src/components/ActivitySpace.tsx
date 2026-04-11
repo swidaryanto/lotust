@@ -7,6 +7,7 @@ import IloJournalImage from '../assets/ilo-journal.png';
 import PomodoroLofiImage from '../assets/pomodoro-lofi.png';
 import LovableImage from '../assets/lovable.png';
 import AnimatedGradientImage from '../assets/animated-gradient.png';
+import CuratedAnimationImage from '../assets/curated-animation.png';
 
 interface Activity {
     id: number;
@@ -49,6 +50,14 @@ const activities: Activity[] = [
         link: "https://emboss-mocha-80930300.figma.site",
         category: "AI Exploration",
         icon: AnimatedGradientImage
+    },
+    {
+        id: 5,
+        title: "Curated Animation",
+        subtitle: "A collection of motion experiments exploring timing, easing, and visual rhythm.",
+        link: "#",
+        category: "AI Exploration",
+        icon: CuratedAnimationImage
     },
     {
         id: 6,
@@ -158,17 +167,7 @@ export default function ActivitySpace() {
 
             <div className="collab-footer">
                 <blockquote className="resume-collab">
-                    <p>
-                        <strong className="resume-collab-title">
-                            Got a project in mind? Let's talk.
-                            <img src="/idea.gif" alt="Idea" className="resume-collab-idea" />
-                        </strong>
-                    </p>
-                    <p>I'm always up for collaborating with fellow creators, thinkers, and builders. Whether you need a design perspective or just want to bounce ideas, my inbox is open.</p>
-                    <p>
-                        Say hello at: <a href="mailto:septianwidaryanto@gmail.com">septianwidaryanto@gmail.com</a> or my
-                        <a href="https://www.linkedin.com/in/mseptianwidaryanto/"> LinkedIn</a>
-                    </p>
+                    <p><em>I love partnering with founders and teams to ship real products, fast. If you'd like to collaborate, validate an idea, or refine a product experience, connect with me on <a href="https://www.linkedin.com/in/mseptianwidaryanto/">LinkedIn</a>.</em></p>
                 </blockquote>
             </div>
         </section>
