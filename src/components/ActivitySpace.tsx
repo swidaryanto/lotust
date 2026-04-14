@@ -24,7 +24,7 @@ const activities: Activity[] = [
         title: "Curated Animation",
         subtitle: "A collection of motion experiments exploring timing, easing, and visual rhythm.",
         link: "https://about-motion.vercel.app/",
-        category: "AI Exploration",
+        category: "Vibe Code Product",
         icon: CuratedAnimationImage
     },
     {
@@ -32,23 +32,15 @@ const activities: Activity[] = [
         title: "Ilo Journal",
         subtitle: "A digital journaling experience focused on simplicity and mindfulness.",
         link: "https://ilo-ten.vercel.app/",
-        category: "AI Exploration",
+        category: "Vibe Code Product",
         icon: IloJournalImage
-    },
-    {
-        id: 2,
-        title: "My Lovable Profile",
-        subtitle: "Check my lovable profile to learn hiragana, check weather, etc.",
-        link: "https://lovable.dev/@widar",
-        category: "AI Exploration",
-        icon: LovableImage
     },
     {
         id: 3,
         title: "Pomodoro Lofi (Figma Make)",
         subtitle: "A productivity tool combining Pomodoro technique with relaxing lofi aesthetics.",
         link: "https://berry-throb-71228815.figma.site/",
-        category: "AI Exploration",
+        category: "Vibe Code Product",
         icon: PomodoroLofiImage
     },
     {
@@ -56,8 +48,16 @@ const activities: Activity[] = [
         title: "Animated Gradient (Figma Make)",
         subtitle: "Experimenting with smooth, dynamic gradient transitions for web interfaces.",
         link: "https://emboss-mocha-80930300.figma.site",
-        category: "AI Exploration",
+        category: "Vibe Code Product",
         icon: AnimatedGradientImage
+    },
+    {
+        id: 2,
+        title: "My Lovable Profile",
+        subtitle: "Check my lovable profile to learn hiragana, check weather, etc.",
+        link: "https://lovable.dev/@widar",
+        category: "Vibe Code Product",
+        icon: LovableImage
     },
     {
         id: 6,
@@ -94,7 +94,7 @@ const activities: Activity[] = [
 ];
 
 export default function ActivitySpace() {
-    const aiExploration = activities.filter(a => a.category === "AI Exploration");
+    const vibeCodeProducts = activities.filter(a => a.category === "Vibe Code Product");
     const d2cWebsites = activities.filter(a => a.category === "D2C Website");
     const coworkingSpace = activities.filter(a => a.category === "Coworking Space");
 
@@ -136,16 +136,16 @@ export default function ActivitySpace() {
     return (
         <section className="study-cases-section activity-space-entry">
             <div className="sc-header-group">
-                <h2 className="sc-label">AI Exploration</h2>
-                <div className="sc-separator"></div>
-            </div>
-            {renderList(aiExploration)}
-
-            <div className="sc-header-group sc-header-group-spaced">
-                <h2 className="sc-label" id="d2c-projects">D2C Projects</h2>
+                <h2 className="sc-label" id="d2c-projects">D2C Website Project</h2>
                 <div className="sc-separator"></div>
             </div>
             {renderList(d2cWebsites)}
+
+            <div className="sc-header-group sc-header-group-spaced">
+                <h2 className="sc-label">Vibe Code Product</h2>
+                <div className="sc-separator"></div>
+            </div>
+            {renderList(vibeCodeProducts)}
 
             <div className="sc-header-group sc-header-group-spaced">
                 <h2 className="sc-label">Coworking Space</h2>

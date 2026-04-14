@@ -120,144 +120,16 @@ const renderSpans = (spans: PortableTextSpan[] = [], markDefs: PortableTextMarkD
     return <span key={key}>{rendered}</span>;
   });
 
-export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
-  const [post, setPost] = useState<CmsPost | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [failed, setFailed] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-
-  const shouldFallbackToStaticPromo = failed && slug === promoSlug;
-
-  useEffect(() => {
-    if (post?.title) {
-      document.title = `${post.title} - Septian Widaryanto`;
-      return;
-    }
-
-    document.title = defaultDocumentTitle;
-  }, [post?.title]);
-
-  useEffect(() => () => {
-    document.title = defaultDocumentTitle;
-  }, []);
-
-  useEffect(() => {
-    if (!sanityClient || !hasSanityConfig) {
-      setFailed(true);
-      setLoading(false);
-      return;
-    }
-
-    const query = `*[_type == "post" && slug.current == $slug][0]{
-      _id,
-      title,
-      subtitle,
-      publishedAt,
-      body
-    }`;
-
-    sanityClient
-      .fetch<CmsPost | null>(query, { slug })
-      .then((result) => {
-        if (!result) {
-          setFailed(true);
-          return;
-        }
-        setPost(result);
-      })
-      .catch(() => setFailed(true))
-      .finally(() => setLoading(false));
-  }, [slug]);
-
-  const blocks = useMemo(() => post?.body || [], [post]);
-  const imageBlocks = useMemo(() => blocks.filter(isImageBlock), [blocks]);
-
-  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
-  const goToNextImage = useCallback(() => {
-    setLightboxIndex((prev) => {
-      if (prev === null || !imageBlocks.length) return prev;
-      return (prev + 1) % imageBlocks.length;
-    });
-  }, [imageBlocks.length]);
-  const goToPrevImage = useCallback(() => {
-    setLightboxIndex((prev) => {
-      if (prev === null || !imageBlocks.length) return prev;
-      return (prev - 1 + imageBlocks.length) % imageBlocks.length;
-    });
-  }, [imageBlocks.length]);
-
-  useEffect(() => {
-    if (lightboxIndex === null) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        closeLightbox();
-      }
-      if (event.key === 'ArrowRight') {
-        goToNextImage();
-      }
-      if (event.key === 'ArrowLeft') {
-        goToPrevImage();
-      }
-    };
-
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [closeLightbox, goToNextImage, goToPrevImage, lightboxIndex]);
-
-  useEffect(() => {
-    if (lightboxIndex === null) {
-      document.body.style.overflow = '';
-      return;
-    }
-
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [lightboxIndex]);
-
-  useEffect(() => {
-    if (lightboxIndex === null) return;
-    if (!imageBlocks.length) {
-      setLightboxIndex(null);
-      return;
-    }
-    if (lightboxIndex > imageBlocks.length - 1) {
-      setLightboxIndex(imageBlocks.length - 1);
-    }
-  }, [imageBlocks.length, lightboxIndex]);
-
-  if (shouldFallbackToStaticPromo) {
-    return <PromoVisibility onBack={onBack} />;
-  }
-
-  if (loading) {
-    return (
-      <article className="project-page">
-        <p className="project-loading">
-          Loading the content<span className="project-loading-dots" aria-hidden="true" />
-        </p>
-      </article>
-    );
-  }
-
-  if (!post) {
-    return (
-      <article className="project-page">
-        <button className="project-back" onClick={onBack}>
-          <BackArrowIcon />
-          Back to Projects
-        </button>
-        <p>Post not found or not published in Sanity Studio yet.</p>
-      </article>
-    );
-  }
-
+const renderBlocks = (
+  blocks: PortableTextBlock[],
+  imageBlocks: PortableTextBlock[],
+  postTitle: string,
+  onImageClick: (index: number) => void,
+): JSX.Element[] => {
   let listBuffer: PortableTextBlock[] = [];
   let listType: 'bullet' | 'number' | null = null;
-
   const rendered: JSX.Element[] = [];
+
   const flushList = () => {
     if (!listBuffer.length || !listType) return;
     const ListTag = listType === 'number' ? 'ol' : 'ul';
@@ -290,15 +162,9 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
         const customWidth = Number.isFinite(block.customWidth) ? Math.max(1, Math.round(block.customWidth!)) : undefined;
         const customHeight = Number.isFinite(block.customHeight) ? Math.max(1, Math.round(block.customHeight!)) : undefined;
         let customImageBuilder = imageBuilder;
-        if (customImageBuilder && customWidth) {
-          customImageBuilder = customImageBuilder.width(customWidth);
-        }
-        if (customImageBuilder && customHeight) {
-          customImageBuilder = customImageBuilder.height(customHeight);
-        }
-
+        if (customImageBuilder && customWidth) customImageBuilder = customImageBuilder.width(customWidth);
+        if (customImageBuilder && customHeight) customImageBuilder = customImageBuilder.height(customHeight);
         imageUrl = customImageBuilder?.fit('max').auto('format').url();
-
         if (customWidth || customHeight) {
           imageStyle = {
             width: customWidth ? `${customWidth}px` : undefined,
@@ -313,16 +179,16 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
             <img
               className={`cms-post-image cms-post-image--${displayMode}`}
               src={imageUrl}
-              alt={block.alt || post.title}
+              alt={block.alt || postTitle}
               style={imageStyle}
               loading="lazy"
               role="button"
               tabIndex={0}
-              onClick={() => setLightboxIndex(imageIndex >= 0 ? imageIndex : null)}
+              onClick={() => onImageClick(imageIndex >= 0 ? imageIndex : 0)}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
                   event.preventDefault();
-                  setLightboxIndex(imageIndex >= 0 ? imageIndex : null);
+                  onImageClick(imageIndex >= 0 ? imageIndex : 0);
                 }
               }}
             />
@@ -336,9 +202,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
     if (block._type !== 'block') return;
 
     if (block.listItem) {
-      if (!listType) {
-        listType = block.listItem;
-      }
+      if (!listType) listType = block.listItem;
       if (listType !== block.listItem) {
         flushList();
         listType = block.listItem;
@@ -351,25 +215,15 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
 
     const key = block._key || `block-${index}`;
     const content = renderSpans(block.children, block.markDefs);
-    const plainText = (block.children || [])
-      .map((child) => child.text || '')
-      .join('')
-      .trim();
+    const plainText = (block.children || []).map((child) => child.text || '').join('').trim();
 
     if (!plainText) {
       rendered.push(<div key={key} className="cms-post-spacer" aria-hidden="true" />);
       return;
     }
 
-    if (
-      block.style === 'h2' ||
-      block.style === 'h3' ||
-      block.style === 'h4' ||
-      block.style === 'h5' ||
-      block.style === 'h6'
-    ) {
-      const headingTag = block.style as 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-      const HeadingTag = headingTag;
+    if (block.style === 'h2' || block.style === 'h3' || block.style === 'h4' || block.style === 'h5' || block.style === 'h6') {
+      const HeadingTag = block.style as 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
       rendered.push(<HeadingTag key={key} className="cms-post-heading">{content}</HeadingTag>);
       return;
     }
@@ -378,16 +232,134 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   });
 
   flushList();
+  return rendered;
+};
+
+const useLightbox = (imageBlocks: PortableTextBlock[]) => {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+  const goToNextImage = useCallback(() => {
+    setLightboxIndex((prev) => {
+      if (prev === null || !imageBlocks.length) return prev;
+      return (prev + 1) % imageBlocks.length;
+    });
+  }, [imageBlocks.length]);
+  const goToPrevImage = useCallback(() => {
+    setLightboxIndex((prev) => {
+      if (prev === null || !imageBlocks.length) return prev;
+      return (prev - 1 + imageBlocks.length) % imageBlocks.length;
+    });
+  }, [imageBlocks.length]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowRight') goToNextImage();
+      if (event.key === 'ArrowLeft') goToPrevImage();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [closeLightbox, goToNextImage, goToPrevImage, lightboxIndex]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) {
+      document.body.style.overflow = '';
+      return;
+    }
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = ''; };
+  }, [lightboxIndex]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    if (!imageBlocks.length) { setLightboxIndex(null); return; }
+    if (lightboxIndex > imageBlocks.length - 1) setLightboxIndex(imageBlocks.length - 1);
+  }, [imageBlocks.length, lightboxIndex]);
+
+  return { lightboxIndex, setLightboxIndex, closeLightbox, goToNextImage, goToPrevImage };
+};
+
+export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
+  const [post, setPost] = useState<CmsPost | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+
+  const shouldFallbackToStaticPromo = failed && slug === promoSlug;
+
+  useEffect(() => {
+    if (post?.title) {
+      document.title = `${post.title} - Septian Widaryanto`;
+      return;
+    }
+    document.title = defaultDocumentTitle;
+  }, [post?.title]);
+
+  useEffect(() => () => { document.title = defaultDocumentTitle; }, []);
+
+  useEffect(() => {
+    if (!sanityClient || !hasSanityConfig) {
+      setFailed(true);
+      setLoading(false);
+      return;
+    }
+
+    const query = `*[_type == "post" && slug.current == $slug][0]{
+      _id,
+      title,
+      subtitle,
+      publishedAt,
+      body
+    }`;
+
+    sanityClient
+      .fetch<CmsPost | null>(query, { slug })
+      .then((result) => {
+        if (!result) { setFailed(true); return; }
+        setPost(result);
+      })
+      .catch(() => setFailed(true))
+      .finally(() => setLoading(false));
+  }, [slug]);
+
+  const blocks = useMemo(() => post?.body || [], [post]);
+  const imageBlocks = useMemo(() => blocks.filter(isImageBlock), [blocks]);
+
+  const { lightboxIndex, setLightboxIndex, closeLightbox, goToNextImage, goToPrevImage } = useLightbox(imageBlocks);
+
+  if (shouldFallbackToStaticPromo) return <PromoVisibility onBack={onBack} />;
+
+  if (loading) {
+    return (
+      <article className="project-page">
+        <p className="project-loading">
+          Loading the content<span className="project-loading-dots" aria-hidden="true" />
+        </p>
+      </article>
+    );
+  }
+
+  if (!post) {
+    return (
+      <article className="project-page">
+        <button className="project-back" onClick={onBack}>
+          <BackArrowIcon />
+          Back to Projects
+        </button>
+        <p>Post not found or not published in Sanity Studio yet.</p>
+      </article>
+    );
+  }
+
+  const rendered = renderBlocks(blocks, imageBlocks, post.title, setLightboxIndex);
   const activeImageBlock = lightboxIndex !== null ? imageBlocks[lightboxIndex] : null;
   const activeImageUrl = activeImageBlock ? urlFor(activeImageBlock)?.width(2200).fit('max').auto('format').url() : null;
 
   return (
     <article className="project-page">
       <button className="project-back" onClick={onBack}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M19 12H5"></path>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
+        <BackArrowIcon />
         Back to Projects
       </button>
 
@@ -404,6 +376,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
         )}
         <section className="project-section cms-post-body">{rendered}</section>
       </div>
+
       {activeImageBlock && activeImageUrl && (
         <div
           className="cms-lightbox"
@@ -428,10 +401,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
               <button
                 className="cms-lightbox-icon cms-lightbox-nav cms-lightbox-nav-left"
                 aria-label="Previous image"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  goToPrevImage();
-                }}
+                onClick={(event) => { event.stopPropagation(); goToPrevImage(); }}
               >
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="15 18 9 12 15 6"></polyline>
@@ -440,10 +410,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
               <button
                 className="cms-lightbox-icon cms-lightbox-nav cms-lightbox-nav-right"
                 aria-label="Next image"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  goToNextImage();
-                }}
+                onClick={(event) => { event.stopPropagation(); goToNextImage(); }}
               >
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="9 18 15 12 9 6"></polyline>
