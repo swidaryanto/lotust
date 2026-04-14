@@ -4,6 +4,27 @@ import StudyCases from './components/StudyCases';
 import { triggerSuccessHaptic } from './utils/haptics';
 
 const MOBILE_BREAKPOINT = 768;
+
+const playThemeSound = (toDark: boolean) => {
+  const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+  const notes = toDark
+    ? [523, 415, 330, 262] // C5 → Ab4 → E4 → C4 (descending, moody)
+    : [262, 330, 415, 523]; // C4 → E4 → Ab4 → C5 (ascending, bright)
+  let time = ctx.currentTime;
+  notes.forEach((freq) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(freq, time);
+    gain.gain.setValueAtTime(0.08, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.12);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(time);
+    osc.stop(time + 0.12);
+    time += 0.1;
+  });
+};
 const MOBILE_THEME_STORAGE_KEY = 'mobile-dark-theme-enabled';
 const VALID_TABS = new Set(['home', 'resume', 'activity']);
 
@@ -96,6 +117,7 @@ function App() {
       return;
     }
 
+    playThemeSound(isMobileDarkThemeEnabled);
     const direction = isMobileDarkThemeEnabled ? 'to-dark' : 'to-light';
     document.body.dataset.themeDirection = direction;
     document.body.dataset.themeTransition = 'running';
