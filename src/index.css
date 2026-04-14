@@ -100,6 +100,7 @@ body::before {
   body[data-theme='dark'] .sc-label,
   body[data-theme='dark'] .sc-item-title,
   body[data-theme='dark'] .resume-label,
+  body[data-theme='dark'] .work-experience-label,
   body[data-theme='dark'] .company-name,
   body[data-theme='dark'] .role-title,
   body[data-theme='dark'] .edu-title,
