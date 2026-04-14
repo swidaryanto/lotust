@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Hero from './components/Hero';
 import StudyCases from './components/StudyCases';
+import BackArrowIcon from './components/BackArrowIcon';
 import { triggerSuccessHaptic } from './utils/haptics';
 
 const MOBILE_BREAKPOINT = 768;
@@ -214,10 +215,7 @@ function App() {
             onClick={() => handlePageChange(null)}
             style={{ marginBottom: '2rem' }} // Ensure consistent spacing
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M19 12H5"></path>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
+            <BackArrowIcon />
             Back to Projects
           </button>
           <ComingSoon />
