@@ -108,27 +108,15 @@ export default function ActivitySpace() {
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    {item.icon ? (
-                        <div className="activity-item-content">
+                    <div className="activity-item-content">
+                        {item.icon && (
                             <img
                                 src={item.icon}
                                 alt={item.title}
                                 className="activity-item-icon"
                             />
-                            <div className="activity-item-text">
-                                <div className="sc-item-header">
-                                    <h3 className="sc-item-title">{item.title}</h3>
-                                    <svg className="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                        <polyline points="15 3 21 3 21 9"></polyline>
-                                        <line x1="10" y1="14" x2="21" y2="3"></line>
-                                    </svg>
-                                </div>
-                                <p className="sc-item-subtitle">{item.subtitle}</p>
-                            </div>
-                        </div>
-                    ) : (
-                        <>
+                        )}
+                        <div className="activity-item-text">
                             <div className="sc-item-header">
                                 <h3 className="sc-item-title">{item.title}</h3>
                                 <svg className="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -138,8 +126,8 @@ export default function ActivitySpace() {
                                 </svg>
                             </div>
                             <p className="sc-item-subtitle">{item.subtitle}</p>
-                        </>
-                    )}
+                        </div>
+                    </div>
                 </a>
             ))}
         </div>
