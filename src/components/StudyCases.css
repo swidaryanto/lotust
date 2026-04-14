@@ -159,12 +159,6 @@ button.sc-item:focus-visible {
     max-width: 500px;
 }
 
-.sc-item-date {
-    font-size: 0.85rem;
-    color: var(--color-text-secondary);
-    opacity: 0.6;
-}
-
 /* Hover Effect - Desktop Only */
 @media (min-width: 1024px) {
     .sc-list:hover .sc-item {
@@ -217,10 +211,6 @@ button.sc-item:focus-visible {
     }
 
     .sc-item-subtitle {
-        font-size: 14px;
-    }
-
-    .sc-item-date {
         font-size: 14px;
     }
 
