@@ -8,19 +8,8 @@
 .resume-entry {
     opacity: 0;
     transform: translateY(14px);
-    animation: resumeEntryReveal 850ms cubic-bezier(0.22, 1, 0.36, 1) 90ms forwards;
+    animation: entryReveal 850ms cubic-bezier(0.22, 1, 0.36, 1) 90ms forwards;
     will-change: opacity, transform;
-}
-
-@keyframes resumeEntryReveal {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 .resume-tagline {
