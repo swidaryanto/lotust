@@ -1,6 +1,7 @@
 import { type CSSProperties, useCallback, useEffect, useMemo, useState } from 'react';
 import { hasSanityConfig, sanityClient, urlFor } from '../lib/sanity';
 import PromoVisibility from './PromoVisibility';
+import BackArrowIcon from './BackArrowIcon';
 import './ProjectPage.css';
 
 interface CmsPostPageProps {
@@ -245,10 +246,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
     return (
       <article className="project-page">
         <button className="project-back" onClick={onBack}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M19 12H5"></path>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
+          <BackArrowIcon />
           Back to Projects
         </button>
         <p>Post not found or not published in Sanity Studio yet.</p>

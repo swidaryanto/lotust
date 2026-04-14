@@ -256,29 +256,6 @@
     letter-spacing: 0.01em;
 }
 
-.project-references {
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--color-border);
-}
-
-.project-references h4 {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-text-primary);
-    margin-bottom: 1rem;
-}
-
-.project-references ul {
-    list-style: none;
-    padding: 0;
-}
-
-.project-references li {
-    font-size: 13px;
-    color: var(--color-text-secondary);
-    margin-bottom: 0.5rem;
-}
 
 @media (max-width: 768px) {
     .project-date {
@@ -293,14 +270,6 @@
     .project-section ul,
     .project-section ol {
         font-size: 13px;
-    }
-
-    .project-references h4 {
-        font-size: 13px;
-    }
-
-    .project-references li {
-        font-size: 12px;
     }
 
     .cms-lightbox {
@@ -339,15 +308,4 @@
     .cms-lightbox-nav {
         display: none;
     }
-}
-
-.project-references a {
-    color: var(--color-text-secondary);
-    border-bottom: 1px solid var(--color-border);
-    transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.project-references a:hover {
-    color: var(--color-text-primary);
-    border-bottom-color: var(--color-text-primary);
 }
