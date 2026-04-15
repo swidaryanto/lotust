@@ -95,7 +95,7 @@ button.sc-item:focus-visible {
 
 .sc-item-header {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 12px;
 }
 
