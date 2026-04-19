@@ -107,7 +107,7 @@ export default function Hero({
                             role="note"
                             aria-label="Activity Space description"
                         >
-                            My activity outside working hours. Currently, exploring many things in AI.
+                            My projects at work and vibe code in weekends.
                         </div>
                     </div>
                 </nav>
