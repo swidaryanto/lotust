@@ -28,3 +28,6 @@ dist-ssr
 
 # local content drafts
 content/
+
+# local docs/notes
+docs/
