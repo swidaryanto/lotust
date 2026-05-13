@@ -3,6 +3,7 @@ import './StudyCases.css';
 import { hasSanityConfig, sanityClient } from '../lib/sanity';
 
 interface Case {
+    id: number;
     reactKey: string;
     title: string;
     year: string;
@@ -17,6 +18,7 @@ interface CmsCase {
     _id: string;
     _type: string;
     title: string;
+    subtitle?: string;
     publishedAt?: string;
     category?: string;
     slug?: string;
@@ -24,18 +26,21 @@ interface CmsCase {
 
 const staticCases: Case[] = [
     {
+        id: 1,
         reactKey: 'static-project-promo-visibility',
         title: "Optimizing Promo Visibility for Melaka Catalog",
         year: "2025",
         page: "promo-visibility"
     },
     {
+        id: 2,
         reactKey: 'static-project-what-is-flowchart',
         title: "What is Flowchart?",
         year: "2026",
         page: "cms-post:what-is-flowchart"
     },
     {
+        id: 3,
         reactKey: 'static-project-chatgpt-coming-soon',
         title: "Integrate ChatGPT to Melaka",
         year: "2026",
@@ -45,6 +50,7 @@ const staticCases: Case[] = [
 
 const staticWritings: Case[] = [
     {
+        id: 1,
         reactKey: 'static-writing-try-ghostty',
         title: "Try Ghostty",
         year: "2026",
@@ -69,6 +75,7 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
             _id,
             _type,
             title,
+            subtitle,
             publishedAt,
             category,
             "slug": slug.current
@@ -93,6 +100,7 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
             item._type === 'experiment' || item.category === 'Experiment' || item.category === 'Writing';
 
         const toCaseItem = (item: CmsCase, index: number): Case => ({
+            id: index + 1,
             reactKey: item._id || item.slug || `${item.title}-${index}`,
             title: item.title,
             year: formatYear(item.publishedAt),
