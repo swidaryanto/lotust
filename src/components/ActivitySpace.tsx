@@ -1,5 +1,4 @@
 import './StudyCases.css';
-import TeracyImage from '../assets/teracy.png';
 import LuxcrimeImage from '../assets/luxcrime.png';
 import CessaImage from '../assets/cessa.png';
 import BohopannaImage from '../assets/bohopanna.png';
@@ -82,21 +81,12 @@ const activities: Activity[] = [
         link: "https://cessanatural.com/",
         category: "D2C Website",
         icon: CessaImage
-    },
-    {
-        id: 9,
-        title: "Teracy (Alone Together)",
-        subtitle: "An online coworking space for remote workers and freelancers.",
-        link: "https://app.teracy.io/invite/u5zvarB2ZUS9wXKvhpCV7b",
-        category: "Coworking Space",
-        icon: TeracyImage
     }
 ];
 
 export default function ActivitySpace() {
     const vibeCodeProducts = activities.filter(a => a.category === "Vibe Code Product");
     const d2cWebsites = activities.filter(a => a.category === "D2C Website");
-    const coworkingSpace = activities.filter(a => a.category === "Coworking Space");
 
     const renderList = (items: Activity[]) => (
         <div className="sc-list">
@@ -142,16 +132,10 @@ export default function ActivitySpace() {
             {renderList(d2cWebsites)}
 
             <div className="sc-header-group sc-header-group-spaced">
-                <h2 className="sc-label">Vibe Code Product</h2>
+                <h2 className="sc-label">Experiment</h2>
                 <div className="sc-separator"></div>
             </div>
             {renderList(vibeCodeProducts)}
-
-            <div className="sc-header-group sc-header-group-spaced">
-                <h2 className="sc-label">Coworking Space</h2>
-                <div className="sc-separator"></div>
-            </div>
-            {renderList(coworkingSpace)}
 
             <div className="collab-footer">
                 <blockquote className="resume-collab">
