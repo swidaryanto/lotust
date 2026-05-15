@@ -132,7 +132,7 @@ export default function Hero({
                         focused on B2B dashboards and operational apps, D2C commerce, and Design Systems.
                     </p>
                     <p className="intro-paragraph">
-                        I help 3+ Hypefast brands portfolio through building their <a href="?tab=activity#d2c-projects">D2C Website</a> experience. My current work is <a href="https://dashboard.melaka.app/login">Melaka</a> (B2B SaaS), and Internal Tools (building 0-1 internal tools to save ~$4K/year from Retool).
+                        Currently, I&apos;m helping 3+ Hypefast brands portfolio through building their <a href="?tab=activity#d2c-projects">D2C Website</a> experience. My current work is <a href="https://dashboard.melaka.app/login">Melaka</a> (B2B SaaS), and Internal Tools (building 0-1 internal tools to save ~$4K/year from Retool).
                     </p>
 
                 </div>
