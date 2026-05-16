@@ -176,7 +176,7 @@ button.sc-item:focus-visible {
     font-size: 15px;
     color: var(--color-text-secondary);
     line-height: 1.5;
-    max-width: 500px;
+    max-width: none;
 }
 
 /* Hover Effect - Desktop Only */
@@ -268,5 +268,108 @@ button.sc-item:focus-visible {
     .sc-item-clickable:hover .internal-link {
         opacity: 1;
         transform: translateX(2px);
+    }
+}
+
+.activity-space-entry .activity-v1-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.4rem;
+}
+
+.activity-space-entry .activity-v1-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.88rem;
+    text-decoration: none !important;
+    border-bottom: none !important;
+}
+
+.activity-space-entry .activity-v1-item:link,
+.activity-space-entry .activity-v1-item:visited,
+.activity-space-entry .activity-v1-item:hover,
+.activity-space-entry .activity-v1-item:active {
+    text-decoration: none !important;
+    border-bottom: none !important;
+}
+
+.activity-space-entry .activity-v1-card {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 28px;
+    border: 0.5px solid rgba(0, 0, 0, 0.08);
+    background: none;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+
+.activity-space-entry .activity-v1-pill {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 1;
+    border-radius: 10px;
+    padding: 7px 12px;
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    font-size: 14px;
+    line-height: 1;
+    color: #242424;
+    max-width: calc(100% - 56px);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.activity-space-entry .activity-v1-icon {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.28s ease-in-out, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.activity-space-entry .activity-v1-subtitle {
+    margin: 0;
+    font-size: 15px;
+    color: #1f1f1f;
+    line-height: 1.48;
+    text-decoration: none;
+}
+
+@media (min-width: 1024px) {
+    .activity-space-entry .activity-v1-item {
+        transition: transform 0.2s ease;
+    }
+
+    .activity-space-entry .activity-v1-item:hover {
+        transform: translateY(-2px);
+    }
+
+    .activity-space-entry .activity-v1-item:hover .activity-v1-icon {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 900px) {
+    .activity-space-entry .activity-v1-grid {
+        grid-template-columns: 1fr;
     }
 }

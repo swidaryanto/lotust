@@ -177,9 +177,28 @@ body[data-theme='dark'] a {
   padding: 3rem 4rem;
 }
 
+.container-home {
+  max-width: 1200px;
+  margin-inline: auto;
+  --home-column-width: 760px;
+}
+
+.container-home .nav-wrapper,
+.container-home .intro-content,
+.container-home .study-cases-section.study-cases-entry,
+.container-home .resume-section.resume-entry,
+.container-home .study-cases-section.activity-space-entry {
+  max-width: var(--home-column-width);
+  margin-inline: auto;
+}
+
 @media (max-width: 768px) {
   .container {
     padding: 3rem 1.5rem;
+  }
+
+  .container-home {
+    --home-column-width: 100%;
   }
 
   :root {
@@ -222,6 +241,76 @@ body[data-theme='dark'] a {
   .app-entry .entry-block {
     animation: none;
     opacity: 1;
+    transform: none;
+  }
+}
+
+.page-loading {
+  min-height: 220px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.page-loading--page {
+  min-height: 56vh;
+}
+
+.page-loading-text {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+.page-loading-dot-matrix {
+  --dot-size: 2px;
+  --dot-gap: 2px;
+  --dot-color: #6f6f6f;
+  display: grid;
+  grid-template-columns: repeat(2, var(--dot-size));
+  grid-template-rows: repeat(4, var(--dot-size));
+  gap: var(--dot-gap);
+}
+
+.page-loading-dot-matrix span {
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 1px;
+  background: var(--dot-color);
+  opacity: 0;
+  animation: dotMatrixScan 0.9s linear infinite;
+}
+
+.page-loading-dot-matrix span:nth-child(1) { animation-delay: 0s; }     /* top-left */
+.page-loading-dot-matrix span:nth-child(2) { animation-delay: 0.12s; }  /* top-right */
+.page-loading-dot-matrix span:nth-child(4) { animation-delay: 0.24s; }  /* right down 1 */
+.page-loading-dot-matrix span:nth-child(6) { animation-delay: 0.36s; }  /* right down 2 */
+.page-loading-dot-matrix span:nth-child(8) { animation-delay: 0.48s; }  /* bottom-right */
+.page-loading-dot-matrix span:nth-child(7) { animation-delay: 0.6s; }   /* bottom-left */
+.page-loading-dot-matrix span:nth-child(5) { animation-delay: 0.72s; }  /* left up 1 */
+.page-loading-dot-matrix span:nth-child(3) { animation-delay: 0.84s; }  /* left up 2 */
+
+@keyframes dotMatrixScan {
+  0%, 18%, 100% {
+    opacity: 0;
+  }
+  19%, 44% {
+    opacity: 1;
+  }
+}
+
+body[data-theme='dark'] .page-loading-dot-matrix {
+  --dot-color: #e6edf3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loading-dot-matrix span {
+    animation: none;
+    opacity: 0.48;
     transform: none;
   }
 }

@@ -333,9 +333,19 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   if (loading) {
     return (
       <article className="project-page">
-        <p className="project-loading">
-          Loading the content<span className="project-loading-dots" aria-hidden="true" />
-        </p>
+        <div className="page-loading page-loading--page" role="status" aria-live="polite" aria-label="Loading content">
+          <div className="page-loading-dot-matrix" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <p className="page-loading-text">Loading the content</p>
+        </div>
       </article>
     );
   }

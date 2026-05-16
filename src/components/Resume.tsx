@@ -192,11 +192,11 @@ export default function Resume() {
                         <div className="resume-separator"></div>
                     </div>
                     <ul className="resume-list">
-                        <li>Design: Figma & Cursor</li>
-                        <li>AI Coding & Prototyping: Claude & Codex</li>
+                        <li>Design: Figma, Cursor</li>
+                        <li>AI Coding & Prototyping: Claude, Codex</li>
                         <li>Project Management: JIRA, Confluence</li>
-                        <li>Analytics: PostHog</li>
-                        <li>Research: Perplexity</li>
+                        <li>Analytics: Amplitude, PostHog</li>
+                        <li>Research: Perplexity, GPT</li>
                         <li>Copywriting: DeepSeek</li>
                     </ul>
                 </div>
@@ -209,20 +209,51 @@ export default function Resume() {
                         <div className="resume-separator"></div>
                     </div>
                     <div className="mentorship-item">
-                        <p className="mentor-org">DBS Foundation by Dicoding - 2026</p>
+                        <p className="mentor-org">DBS Foundation by Dicoding 2026</p>
                         <p className="mentor-role">UI/UX Project Advisor - University</p>
                     </div>
                     <div className="mentorship-item">
-                        <p className="mentor-org">DBS Foundation by Dicoding - 2026</p>
+                        <p className="mentor-org">DBS Foundation by Dicoding 2026</p>
                         <p className="mentor-role">UI/UX Project Advisor - High School</p>
                     </div>
                     <div className="mentorship-item">
-                        <p className="mentor-org">DBS Foundation by Dicoding - 2025</p>
+                        <p className="mentor-org">DBS Foundation by Dicoding 2025</p>
                         <p className="mentor-role">UI/UX Project Advisor - University</p>
                     </div>
                     <div className="mentorship-item">
-                        <p className="mentor-org">Bangkit Academy - 2024</p>
+                        <p className="mentor-org">Bangkit Academy 2024</p>
                         <p className="mentor-role">Non-Tech Advisor (UI/UX) - University</p>
+                    </div>
+                </div>
+                <div className="resume-column">
+                    <div className="resume-header-group">
+                        <h2 className="resume-label">Speaker</h2>
+                        <div className="resume-separator"></div>
+                    </div>
+                    <div className="edu-item">
+                        <p className="edu-title">PIDI Digdaya x Hackathon 2026</p>
+                        <p className="edu-school">Design Thinking Trainer</p>
+                    </div>
+                    <div className="edu-item">
+                        <p className="edu-title">Alumni Mengajar Series ITTP 2021</p>
+                        <p className="edu-school">Introduction to Product Management</p>
+                    </div>
+                </div>
+            </div>
+
+            <div className="resume-grid resume-grid-secondary">
+                <div className="resume-column">
+                    <div className="resume-header-group">
+                        <h2 className="resume-label">Education</h2>
+                        <div className="resume-separator"></div>
+                    </div>
+                    <div className="edu-item">
+                        <p className="edu-title">Business Management, Master’s Degree</p>
+                        <p className="edu-school">Telkom University</p>
+                    </div>
+                    <div className="edu-item">
+                        <p className="edu-title">Computer Science, Bachelor Degree</p>
+                        <p className="edu-school">Telkom University Purwokerto</p>
                     </div>
                 </div>
                 <div className="resume-column">
@@ -235,23 +266,6 @@ export default function Resume() {
                         <li>English (Professional)</li>
                         <li>Japanese (Beginner)</li>
                     </ul>
-                </div>
-            </div>
-
-            <div className="resume-grid resume-grid-single">
-                <div className="resume-column">
-                    <div className="resume-header-group">
-                        <h2 className="resume-label">Education</h2>
-                        <div className="resume-separator"></div>
-                    </div>
-                    <div className="edu-item">
-                        <p className="edu-title">Business Administration & Management, Master’s Degree</p>
-                        <p className="edu-school">Telkom University</p>
-                    </div>
-                    <div className="edu-item">
-                        <p className="edu-title">Computer Science, Bachelor Degree</p>
-                        <p className="edu-school">Telkom University Purwokerto</p>
-                    </div>
                 </div>
             </div>
             <blockquote className="resume-collab">

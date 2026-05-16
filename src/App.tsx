@@ -251,10 +251,24 @@ function App() {
         />
       )}
       <div
-        className={runEntryMotion ? 'container entry-block entry-content' : 'container'}
+        className={`${runEntryMotion ? 'container entry-block entry-content' : 'container'}${currentPage || (!currentPage && (activeTab === 'home' || activeTab === 'resume' || activeTab === 'activity')) ? ' container-home' : ''}`}
         style={{ paddingTop: currentPage ? '3rem' : 0 }}
       >
-        <Suspense fallback={<p>Loading...</p>}>
+        <Suspense fallback={(
+          <div className="page-loading" role="status" aria-live="polite" aria-label="Loading content">
+            <div className="page-loading-dot-matrix" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <p className="page-loading-text">Loading the content</p>
+          </div>
+        )}>
           {renderContent()}
         </Suspense>
       </div>
