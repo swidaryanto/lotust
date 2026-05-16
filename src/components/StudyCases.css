@@ -150,7 +150,7 @@ button.sc-item:focus-visible {
 
 .sc-item-title {
     font-size: 15px;
-    font-weight: 500;
+    font-weight: 400;
     color: #414141;
     margin: 0;
     flex: 0 1 auto;
@@ -357,6 +357,10 @@ button.sc-item:focus-visible {
     text-decoration: none;
 }
 
+body[data-theme='dark'] .activity-space-entry .activity-v1-subtitle {
+    color: var(--color-text-secondary);
+}
+
 @media (min-width: 1024px) {
     .activity-space-entry .activity-v1-item {
         transition: transform 0.2s ease;
@@ -375,5 +379,9 @@ button.sc-item:focus-visible {
 @media (max-width: 900px) {
     .activity-space-entry .activity-v1-grid {
         grid-template-columns: 1fr;
+    }
+
+    body[data-theme='dark'] .activity-space-entry .activity-v1-pill {
+        color: #111111;
     }
 }

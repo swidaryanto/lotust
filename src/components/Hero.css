@@ -150,27 +150,28 @@
     transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mobile-theme-toggle svg {
-    width: 18px;
-    height: 18px;
+.mobile-theme-icon {
+    width: 24px;
+    height: 24px;
     transform-origin: 50% 50%;
-    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+    backface-visibility: hidden;
+    transition: transform 680ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 520ms cubic-bezier(0.22, 0.61, 0.36, 1), filter 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .mobile-theme-toggle[aria-pressed='false'] {
     color: #6f6f6f;
 }
 
-.mobile-theme-toggle[aria-pressed='false'] svg {
-    width: 16px;
-    height: 16px;
-    transform: rotate(-16deg) scale(0.96);
-    opacity: 0.92;
+.mobile-theme-toggle[aria-pressed='false'] .mobile-theme-icon {
+    transform: rotate(-6deg) scale(0.995);
+    opacity: 0.96;
+    filter: saturate(0.96);
 }
 
-.mobile-theme-toggle[aria-pressed='true'] svg {
+.mobile-theme-toggle[aria-pressed='true'] .mobile-theme-icon {
     transform: rotate(0deg) scale(1);
     opacity: 1;
+    filter: saturate(1);
 }
 
 .mobile-theme-toggle:focus-visible {
@@ -178,21 +179,21 @@
     outline-offset: 2px;
 }
 
-body[data-theme-transition='running'] .mobile-theme-toggle[aria-pressed='true'] svg {
-    animation: themeSunPop 520ms cubic-bezier(0.22, 1, 0.36, 1);
+body[data-theme-transition='running'] .mobile-theme-toggle[aria-pressed='true'] .mobile-theme-icon {
+    animation: themeSunPop 760ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-body[data-theme-transition='running'] .mobile-theme-toggle[aria-pressed='false'] svg {
-    animation: themeMoonSettle 520ms cubic-bezier(0.22, 1, 0.36, 1);
+body[data-theme-transition='running'] .mobile-theme-toggle[aria-pressed='false'] .mobile-theme-icon {
+    animation: themeMoonSettle 760ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @keyframes themeSunPop {
     0% {
-        transform: rotate(-38deg) scale(0.68);
-        opacity: 0.35;
+        transform: rotate(-8deg) scale(0.94);
+        opacity: 0.55;
     }
-    55% {
-        transform: rotate(10deg) scale(1.04);
+    58% {
+        transform: rotate(2deg) scale(1.01);
         opacity: 1;
     }
     100% {
@@ -203,12 +204,12 @@ body[data-theme-transition='running'] .mobile-theme-toggle[aria-pressed='false']
 
 @keyframes themeMoonSettle {
     0% {
-        transform: rotate(20deg) scale(1.05);
-        opacity: 0.7;
+        transform: rotate(6deg) scale(1.02);
+        opacity: 0.88;
     }
     100% {
-        transform: rotate(-16deg) scale(0.96);
-        opacity: 0.92;
+        transform: rotate(-6deg) scale(0.995);
+        opacity: 0.96;
     }
 }
 
@@ -279,7 +280,7 @@ body[data-theme-transition='running'] .mobile-theme-toggle[aria-pressed='false']
 
 @media (prefers-reduced-motion: reduce) {
     .mobile-theme-toggle,
-    .mobile-theme-toggle svg {
+    .mobile-theme-icon {
         transition: none;
     }
 
