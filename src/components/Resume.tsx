@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './Resume.css';
 
 interface Experience {
@@ -109,65 +110,115 @@ const experiences: Experience[] = [
 ];
 
 export default function Resume() {
+    const [isExpanded, setIsExpanded] = useState(false);
+    const hiddenExperienceRef = useRef<HTMLDivElement | null>(null);
+    const [collapseHeight, setCollapseHeight] = useState(0);
+
+    useEffect(() => {
+        const updateHeight = () => {
+            setCollapseHeight(hiddenExperienceRef.current?.scrollHeight || 0);
+        };
+
+        updateHeight();
+        window.addEventListener('resize', updateHeight);
+        return () => {
+            window.removeEventListener('resize', updateHeight);
+        };
+    }, []);
+
+    const renderExperienceItem = (exp: Experience, idx: number) => (
+        <div key={`${exp.company}-${idx}`} className="experience-item">
+            {exp.company === "Hypefast" ? (
+                <div className="company-header">
+                    <a
+                        className="company-name company-name-link"
+                        href="https://www.hypefast.id/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span>Hypefast</span>
+                        <svg
+                            className="company-link-icon"
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M7 17L17 7"></path>
+                            <path d="M7 7h10v10"></path>
+                        </svg>
+                    </a>
+                    <p className="company-subtitle">{companySubtitles[exp.company]}</p>
+                </div>
+            ) : (
+                <div className="company-header">
+                    <h3 className="company-name">{exp.company}</h3>
+                    {companySubtitles[exp.company] && (
+                        <p className="company-subtitle">{companySubtitles[exp.company]}</p>
+                    )}
+                </div>
+            )}
+            {exp.roles.map((role, rIdx) => (
+                <div key={rIdx} className="role-item">
+                    <div className="role-header">
+                        <span className="role-title">{role.title}</span>
+                        <span className="role-period">{role.period}</span>
+                    </div>
+                    <ul className="role-description">
+                        {role.description.map((desc, dIdx) => (
+                            <li key={dIdx}>{desc}</li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </div>
+    );
+
     return (
         <section className="resume-section resume-entry">
             <div className="experience-list">
-                <p className="work-experience-label">Work Experience</p>
-                {experiences.map((exp, idx) => (
-                    <div key={idx} className="experience-item">
-                        {exp.company === "Hypefast" ? (
-                            <div className="company-header">
-                                <a
-                                    className="company-name company-name-link"
-                                    href="https://www.hypefast.id/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <span>Hypefast</span>
-                                    <svg
-                                        className="company-link-icon"
-                                        width="14"
-                                        height="14"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.5"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M7 17L17 7"></path>
-                                        <path d="M7 7h10v10"></path>
-                                    </svg>
-                                </a>
-                                <p className="company-subtitle">{companySubtitles[exp.company]}</p>
-                            </div>
-                        ) : (
-                            <div className="company-header">
-                                <h3 className="company-name">{exp.company}</h3>
-                                {companySubtitles[exp.company] && (
-                                    <p className="company-subtitle">{companySubtitles[exp.company]}</p>
-                                )}
-                            </div>
-                        )}
-                        {exp.roles.map((role, rIdx) => (
-                            <div key={rIdx} className="role-item">
-                                <div className="role-header">
-                                    <span className="role-title">{role.title}</span>
-                                    <span className="role-period">{role.period}</span>
-                                </div>
-                                <ul className="role-description">
-                                    {role.description.map((desc, dIdx) => (
-                                        <li key={dIdx}>{desc}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
+                <div className="work-experience-header">
+                    <p className="work-experience-label">Work Experience</p>
+                </div>
+                {experiences.slice(0, 1).map((exp, idx) => renderExperienceItem(exp, idx))}
+                <button
+                    type="button"
+                    className={`resume-experience-toggle${isExpanded ? ' expanded' : ''}`}
+                    onClick={() => setIsExpanded((prev) => !prev)}
+                    aria-expanded={isExpanded}
+                    aria-controls="resume-more-experience"
+                    aria-label={isExpanded ? 'Collapse experience' : 'Expand experience'}
+                >
+                    <span className="resume-experience-toggle-text">Show more experience</span>
+                    <svg
+                        className="resume-experience-chevron"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </button>
+                <div
+                    id="resume-more-experience"
+                    className={`experience-collapse${isExpanded ? ' expanded' : ''}`}
+                    style={{ '--collapse-height': `${collapseHeight}px` } as CSSProperties}
+                >
+                    <div ref={hiddenExperienceRef} className="experience-collapse-inner">
+                        {experiences.slice(1).map((exp, idx) => renderExperienceItem(exp, idx + 1))}
                     </div>
-                ))}
-                <p className="resume-tagline">
-                    7+ years&rsquo; experience designing consumer websites, business tools, and new product launches.
-                </p>
+                </div>
             </div>
 
             <div className="resume-grid">
