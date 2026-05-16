@@ -86,7 +86,6 @@ const activities: Activity[] = [
 
 export default function ActivitySpace() {
     const vibeCodeProducts = activities.filter(a => a.category === "Vibe Code Product");
-    const d2cWebsites = activities.filter(a => a.category === "D2C Website");
 
     const renderList = (items: Activity[]) => (
         <div className="sc-list">
@@ -125,13 +124,7 @@ export default function ActivitySpace() {
 
     return (
         <section className="study-cases-section activity-space-entry">
-            <div className="sc-header-group">
-                <h2 className="sc-label" id="d2c-projects">D2C Website Project</h2>
-                <div className="sc-separator"></div>
-            </div>
-            {renderList(d2cWebsites)}
-
-            <div className="sc-header-group sc-header-group-spaced">
+            <div className="sc-header-group sc-header-group">
                 <h2 className="sc-label">Experiment</h2>
                 <div className="sc-separator"></div>
             </div>
