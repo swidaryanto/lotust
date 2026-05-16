@@ -1,5 +1,6 @@
 .project-page {
-    max-width: 700px;
+    max-width: 920px;
+    margin-inline: auto;
 }
 
 .project-loading {

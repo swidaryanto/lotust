@@ -1,112 +1,106 @@
 import './StudyCases.css';
-import IloJournalImage from '../assets/ilo-journal.png';
-import PomodoroLofiImage from '../assets/pomodoro-lofi.png';
-import LovableImage from '../assets/lovable.png';
-import AnimatedGradientImage from '../assets/animated-gradient.png';
-import CuratedAnimationImage from '../assets/curated-animation.png';
+import MdToPptCardImage from '../assets/md to ppt.png';
+import IloJournalCardImage from '../assets/ilo-journal-2.png';
+import PomodoroCardImage from '../assets/pomodoro.png';
+import GradientCardImage from '../assets/gradient.png';
+import HiraCardImage from '../assets/hira.png';
+import CookieCardImage from '../assets/cookie.png';
 
 interface Activity {
     id: number;
     title: string;
     subtitle: string;
     link: string;
-    category: string;
-    icon?: string;
+    image?: string;
+    imageSize?: 'cover' | 'contain';
+    imagePosition?: string;
 }
 
 const activities: Activity[] = [
     {
         id: 5,
-        title: "Curated Animation",
-        subtitle: "A collection of motion experiments exploring timing, easing, and visual rhythm.",
-        link: "https://about-motion.vercel.app/",
-        category: "Vibe Code Product",
-        icon: CuratedAnimationImage
+        title: "MD to PPT",
+        subtitle: "A free tool to convert MD to PPT, with no login required.",
+        link: "https://emditoppt.vercel.app/?theme=nocturne&slide=6",
+        image: MdToPptCardImage,
+        imageSize: 'cover',
+        imagePosition: 'center'
     },
     {
         id: 1,
         title: "Ilo Journal",
         subtitle: "A digital journaling experience focused on simplicity and mindfulness.",
-        link: "https://ilo-ten.vercel.app/",
-        category: "Vibe Code Product",
-        icon: IloJournalImage
+        link: "https://ilojournal.vercel.app/",
+        image: IloJournalCardImage,
+        imageSize: 'cover',
+        imagePosition: 'center'
     },
     {
         id: 3,
         title: "Pomodoro Lofi (Figma Make)",
         subtitle: "A productivity tool combining Pomodoro technique with relaxing lofi aesthetics.",
         link: "https://berry-throb-71228815.figma.site/",
-        category: "Vibe Code Product",
-        icon: PomodoroLofiImage
+        image: PomodoroCardImage,
+        imageSize: 'cover',
+        imagePosition: 'center'
     },
     {
         id: 4,
         title: "Animated Gradient (Figma Make)",
         subtitle: "Experimenting with smooth, dynamic gradient transitions for web interfaces.",
         link: "https://emboss-mocha-80930300.figma.site",
-        category: "Vibe Code Product",
-        icon: AnimatedGradientImage
+        image: GradientCardImage,
+        imageSize: 'cover',
+        imagePosition: 'center'
     },
     {
         id: 2,
-        title: "My Lovable Profile",
-        subtitle: "Check my lovable profile to learn hiragana, check weather, etc.",
-        link: "https://lovable.dev/@widar",
-        category: "Vibe Code Product",
-        icon: LovableImage
+        title: "Hiragana Practice",
+        subtitle: "A simple app to practice hiragana quickly.",
+        link: "https://hiraganaseptian.lovable.app/",
+        image: HiraCardImage,
+        imageSize: 'cover',
+        imagePosition: 'center'
+    },
+    {
+        id: 6,
+        title: "Cursor Cookie",
+        subtitle: "A playful cursor-driven cookie focused on motion.",
+        link: "https://cookieee.lovable.app/",
+        image: CookieCardImage,
+        imageSize: 'cover',
+        imagePosition: 'center'
     }
 ];
 
 export default function ActivitySpace() {
-    const vibeCodeProducts = activities.filter(a => a.category === "Vibe Code Product");
-
-    const renderList = (items: Activity[]) => (
-        <div className="sc-list">
-            {items.map((item) => (
-                <a
-                    key={item.id}
-                    href={item.link}
-                    className="sc-item activity-item"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    <div className="activity-item-content">
-                        {item.icon && (
-                            <img
-                                src={item.icon}
-                                alt={item.title}
-                                className="activity-item-icon"
-                            />
-                        )}
-                        <div className="activity-item-text">
-                            <div className="sc-item-header">
-                                <h3 className="sc-item-title">{item.title}</h3>
-                                <svg className="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                    <polyline points="15 3 21 3 21 9"></polyline>
-                                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                                </svg>
-                            </div>
-                            <p className="sc-item-subtitle">{item.subtitle}</p>
-                        </div>
-                    </div>
-                </a>
-            ))}
-        </div>
-    );
-
     return (
         <section className="study-cases-section activity-space-entry">
-            <div className="sc-header-group">
-                <h2 className="sc-label">Experiment</h2>
-                <div className="sc-separator"></div>
-            </div>
-            {renderList(vibeCodeProducts)}
-
-            <div className="collab-footer">
-                <blockquote className="resume-collab">
-                    <p><em>I love partnering with founders and teams to ship real products, fast. If you'd like to collaborate, validate an idea, or refine a product experience, connect with me on <a href="https://www.linkedin.com/in/mseptianwidaryanto/">LinkedIn</a>.</em></p>
-                </blockquote>
+            <div className="activity-v1-grid">
+                {activities.map((item) => (
+                    <a
+                        key={item.id}
+                        href={item.link}
+                        className="activity-v1-item"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <div
+                            className="activity-v1-card"
+                            style={item.image ? {
+                                backgroundImage: `url(${item.image})`,
+                                backgroundSize: item.imageSize || 'cover',
+                                backgroundPosition: item.imagePosition || 'center',
+                            } : undefined}
+                        >
+                            <span className="activity-v1-pill">{item.title}</span>
+                            <span className="activity-v1-icon" aria-hidden="true">
+                                ↗
+                            </span>
+                        </div>
+                        <p className="activity-v1-subtitle">{item.subtitle}</p>
+                    </a>
+                ))}
             </div>
         </section>
     );

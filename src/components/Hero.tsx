@@ -68,7 +68,7 @@ export default function Hero({
     };
 
     return (
-        <section className="container" style={{ paddingBottom: activeTab === 'home' ? '0rem' : '0' }}>
+        <section className={`container${activeTab === 'home' || activeTab === 'resume' || activeTab === 'activity' ? ' container-home' : ''}`} style={{ paddingBottom: activeTab === 'home' ? '0rem' : '0' }}>
             <div className={runEntryMotion ? 'nav-wrapper entry-block entry-nav' : 'nav-wrapper'}>
                 <nav className={`portfolio-nav${cmdPressed ? ' cmd-pressed' : ''}`}>
                     <button
