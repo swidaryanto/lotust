@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import './Hero.css';
 import { triggerSuccessHaptic } from '../utils/haptics';
+import sunIcon from '../assets/sun.svg';
+import fullMoonIcon from '../assets/full-moon.svg';
 
 interface HeroProps {
     activeTab: string;
@@ -12,32 +14,13 @@ interface HeroProps {
 }
 
 function ThemeIcon({ isDark }: { isDark: boolean }) {
-    if (isDark) {
-        return (
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="3.2" stroke="currentColor" strokeWidth="1.8" />
-                <path d="M12 3.5v2.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                <path d="M12 18.3v2.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                <path d="M5.8 5.8l1.6 1.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                <path d="M16.6 16.6l1.6 1.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                <path d="M3.5 12h2.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                <path d="M18.3 12h2.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                <path d="M5.8 18.2l1.6-1.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                <path d="M16.6 7.4l1.6-1.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-            </svg>
-        );
-    }
-
     return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-                d="M21 13.15A8.75 8.75 0 1 1 10.85 3 6.9 6.9 0 1 0 21 13.15Z"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-            />
-        </svg>
+        <img
+            className="mobile-theme-icon"
+            src={isDark ? fullMoonIcon : sunIcon}
+            alt=""
+            aria-hidden="true"
+        />
     );
 }
 
@@ -128,11 +111,11 @@ export default function Hero({
             {activeTab === 'home' && (
                 <div className={runEntryMotion ? 'intro-content entry-block entry-intro' : 'intro-content'}>
                     <p className="intro-paragraph">
-                        Hej! I&apos;m Septian Widaryanto, a Senior Product Designer at <a href="https://www.hypefast.id/" className="hypefast-link"><strong>Hypefast</strong></a>{" "}
-                        focused on B2B dashboards and operational apps, D2C commerce, and Design Systems.
+                        Hej! I&apos;m Septian, a Sr. Product Designer at <a href="https://www.hypefast.id/" className="hypefast-link"><strong>Hypefast</strong></a>{" "}
+                        focused on Design Systems, B2B dashboards, Operational apps, and D2C commerce.
                     </p>
                     <p className="intro-paragraph">
-                        Currently, I&apos;m helping 3+ Hypefast brands portfolio through building their <a href="?tab=activity#d2c-projects">D2C Website</a> experience. My current work is <a href="https://dashboard.melaka.app/login">Melaka</a> (B2B SaaS), and Internal Tools (building 0-1 internal tools to save ~$4K/year from Retool).
+                        Currently, building Internal Tools with vibe coding to save ~$4K/year from Reto** Subs.
                     </p>
 
                 </div>

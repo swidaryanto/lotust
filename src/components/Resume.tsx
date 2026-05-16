@@ -21,9 +21,10 @@ const experiences: Experience[] = [
         company: "Hypefast",
         roles: [
             {
-                title: "Senior Product Designer (+ Vibecoder)",
+                title: "Senior Product Designer / Early Developer",
                 period: "06/2025 - Present",
                 description: [
+                    "Built Internal tools use Copilot (Vibe Coding).",
                     "Built 3 D2C websites from 0→1, shipped admin features and improvements for D2C Websites using Claude Code, slashing dev cycles by 70% (from 1 week to 2 days).",
                     "Built an AI‑powered B2B SaaS workflow using Figma and MCP design, cutting page creation time from a day to under 1 hour per page in localhost and Figma for rapid prototyping and reducing design–dev cycles by 90%.",
                     "Leveraged AI tools to cut copywriting and research time by 80% (6 hrs → <1 hr), while streamlining Webflow management to reduce engineering effort on landing pages."
