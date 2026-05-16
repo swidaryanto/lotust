@@ -350,6 +350,10 @@ body[data-theme='dark'] .nav-shortcut-inline {
 
 @media (max-width: 768px) {
     .intro-content {
-        font-size: 13px;
+        font-size: 15px;
+    }
+
+    .intro-paragraph {
+        margin-bottom: 1.1rem;
     }
 }
