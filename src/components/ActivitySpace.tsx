@@ -1,7 +1,4 @@
 import './StudyCases.css';
-import LuxcrimeImage from '../assets/luxcrime.png';
-import CessaImage from '../assets/cessa.png';
-import BohopannaImage from '../assets/bohopanna.png';
 import IloJournalImage from '../assets/ilo-journal.png';
 import PomodoroLofiImage from '../assets/pomodoro-lofi.png';
 import LovableImage from '../assets/lovable.png';
@@ -57,36 +54,11 @@ const activities: Activity[] = [
         link: "https://lovable.dev/@widar",
         category: "Vibe Code Product",
         icon: LovableImage
-    },
-    {
-        id: 6,
-        title: "Bohopanna",
-        subtitle: "D2C website design for a modern children's clothing brand.",
-        link: "https://bohopanna.com/",
-        category: "D2C Website",
-        icon: BohopannaImage
-    },
-    {
-        id: 7,
-        title: "Luxcrime",
-        subtitle: "Enhancing the digital shopping experience for a leading beauty brand.",
-        link: "https://luxcrime.com/",
-        category: "D2C Website",
-        icon: LuxcrimeImage
-    },
-    {
-        id: 8,
-        title: "Cessa",
-        subtitle: "Designing a seamless D2C platform for natural health products.",
-        link: "https://cessanatural.com/",
-        category: "D2C Website",
-        icon: CessaImage
     }
 ];
 
 export default function ActivitySpace() {
     const vibeCodeProducts = activities.filter(a => a.category === "Vibe Code Product");
-    const d2cWebsites = activities.filter(a => a.category === "D2C Website");
 
     const renderList = (items: Activity[]) => (
         <div className="sc-list">
@@ -126,12 +98,6 @@ export default function ActivitySpace() {
     return (
         <section className="study-cases-section activity-space-entry">
             <div className="sc-header-group">
-                <h2 className="sc-label" id="d2c-projects">D2C Website Project</h2>
-                <div className="sc-separator"></div>
-            </div>
-            {renderList(d2cWebsites)}
-
-            <div className="sc-header-group sc-header-group-spaced">
                 <h2 className="sc-label">Experiment</h2>
                 <div className="sc-separator"></div>
             </div>
