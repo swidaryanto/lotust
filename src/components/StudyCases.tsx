@@ -154,7 +154,7 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                 <div className="sc-separator"></div>
             </div>
 
-            <div className="sc-list">
+            <div className="sc-list sc-list-achievements">
                 {isLoading && <p className="sc-item-subtitle">Loading projects...</p>}
                 {!isLoading && cases.length === 0 && <p className="sc-item-subtitle">No projects published yet.</p>}
                 {cases.map((item) => (
@@ -169,8 +169,8 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                             <h3 className="sc-item-title">{item.title}</h3>
                             {item.page && (
                                 <svg className="external-link-icon internal-link" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M5 12h14"></path>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                    <path d="M7 17L17 7"></path>
+                                    <path d="M7 7h10v10"></path>
                                 </svg>
                             )}
                         </div>
@@ -185,7 +185,7 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                 <div className="sc-separator"></div>
             </div>
 
-            <div className="sc-list">
+            <div className="sc-list sc-list-writings">
                 {isLoading && <p className="sc-item-subtitle">Loading writings...</p>}
                 {!isLoading && writings.length === 0 && <p className="sc-item-subtitle">No writings published yet.</p>}
                 {writings.map((item) => (
@@ -200,8 +200,8 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
                             <h3 className="sc-item-title">{item.title}</h3>
                             {item.page && (
                                 <svg className="external-link-icon internal-link" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M5 12h14"></path>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                    <path d="M7 17L17 7"></path>
+                                    <path d="M7 7h10v10"></path>
                                 </svg>
                             )}
                         </div>
