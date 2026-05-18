@@ -16,6 +16,12 @@ const companySubtitles: Record<string, string> = {
     "Manuva (Formerly Tjetak)": "Indonesia's SME manufacturing platform."
 };
 
+const companyLinks: Record<string, string> = {
+    Hypefast: "https://www.hypefast.id/",
+    PasarPolis: "https://pasarpolis.io/",
+    "Manuva (Formerly Tjetak)": "https://manuva.com/id"
+};
+
 const experiences: Experience[] = [
     {
         company: "Hypefast",
@@ -129,15 +135,15 @@ export default function Resume() {
 
     const renderExperienceItem = (exp: Experience, idx: number) => (
         <div key={`${exp.company}-${idx}`} className="experience-item">
-            {exp.company === "Hypefast" ? (
+            {companyLinks[exp.company] ? (
                 <div className="company-header">
                     <a
                         className="company-name company-name-link"
-                        href="https://www.hypefast.id/"
+                        href={companyLinks[exp.company]}
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        <span>Hypefast</span>
+                        <span>{exp.company}</span>
                         <svg
                             className="company-link-icon"
                             width="14"
