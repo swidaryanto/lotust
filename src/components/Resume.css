@@ -139,7 +139,12 @@
     gap: 0.35rem;
     width: fit-content;
     text-decoration: none;
-    transition: opacity 0.2s ease;
+    transition: color 0.2s ease;
+}
+
+.company-name-link:hover,
+.company-name-link:focus-visible {
+    color: #5C5EF4;
 }
 
 .company-link-icon {
@@ -456,11 +461,12 @@
 .resume-collab a {
     color: var(--color-text-secondary);
     text-underline-offset: 6px;
-    transition: opacity 0.2s ease;
+    transition: color 0.2s ease;
 }
 
 .resume-collab a:hover {
-    opacity: 0.5;
+    color: #5C5EF4;
+    opacity: 1;
 }
 
 @media (max-width: 768px) {

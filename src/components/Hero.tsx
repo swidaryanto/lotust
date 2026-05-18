@@ -78,7 +78,7 @@ export default function Hero({
                             onClick={() => handleMainMenuClick('activity')}
                             aria-describedby="activity-space-dropdown"
                         >
-                            <span className="nav-item-label">Activity Space</span>
+                            <span className="nav-item-label">projects</span>
                             <span className="nav-shortcut-inline" aria-hidden="true">
                                 <span className="shortcut-symbol">⌘</span>
                                 <span>L</span>
@@ -88,9 +88,9 @@ export default function Hero({
                             id="activity-space-dropdown"
                             className="activity-space-dropdown"
                             role="note"
-                            aria-label="Activity Space description"
+                            aria-label="Projects description"
                         >
-                            My projects at work and vibe code in weekends.
+                            My vibe code projects.
                         </div>
                     </div>
                 </nav>
@@ -115,7 +115,7 @@ export default function Hero({
                         focused on Design Systems, B2B dashboards, Operational apps, and D2C commerce.
                     </p>
                     <p className="intro-paragraph">
-                        Currently, building Internal Tools with vibe coding to save ~$4K/year from Reto** Subs.
+                        Currently, building Internal Tools with vibe coding to save ~$4K/year from Retool Subscription.
                     </p>
 
                 </div>
