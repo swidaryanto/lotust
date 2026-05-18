@@ -149,7 +149,7 @@ export default function StudyCases({ onPageChange }: StudyCasesProps) {
         <section className="study-cases-section study-cases-entry">
             <div className="sc-header-group">
                 <h2 className="sc-label">
-                    at Works
+                    Work Achievements
                 </h2>
                 <div className="sc-separator"></div>
             </div>
