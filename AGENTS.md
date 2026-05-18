@@ -30,3 +30,30 @@ git push -u origin <type>/<short-name>
 Rules for assistants in this repo:
 - Never run `git push origin main`
 - Always stop after branch push and share PR link
+
+## Keyword Workflow: `push to gh`
+
+When user says `push to gh`, assistants must treat it as a release-ready handoff command.
+
+Required sequence before pushing:
+
+1. Confirm work is fully done
+- Re-check all requested UI/content/behavior changes are implemented.
+- Re-check nothing requested is missing or reverted.
+
+2. Verify working tree
+- Run `git status --short`.
+- If there are intended unstaged changes, stage them.
+- If there are unexpected changes, pause and ask user.
+
+3. Commit complete scope
+- Commit all requested changes for that task (not partial leftovers).
+- Use clear commit message describing full task scope.
+
+4. Push branch and provide PR-ready output
+- Push current branch (never `main`).
+- Share branch name, commit hash, and PR link.
+- State clearly: “Ready to merge with squash.”
+
+Definition of done for `push to gh`:
+- User should only need to open GitHub and click **Merge (Squash)**.
