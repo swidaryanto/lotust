@@ -139,6 +139,24 @@ a.sc-item:active {
     background: #FFFBB1;
 }
 
+body[data-theme='dark'] .study-cases-entry .sc-list-achievements .sc-item {
+    background: #333333;
+}
+
+body[data-theme='dark'] .study-cases-entry .sc-list-achievements .sc-item .sc-item-title,
+body[data-theme='dark'] .study-cases-entry .sc-list-achievements .sc-item .sc-item-year {
+    color: #FFFFFF;
+}
+
+body[data-theme='dark'] .study-cases-entry .sc-list-writings .sc-item {
+    background: #FFF261;
+}
+
+body[data-theme='dark'] .study-cases-entry .sc-list-writings .sc-item .sc-item-title,
+body[data-theme='dark'] .study-cases-entry .sc-list-writings .sc-item .sc-item-year {
+    color: #393939;
+}
+
 button.sc-item {
     width: 100%;
     padding: 0;
@@ -267,12 +285,8 @@ button.sc-item:focus-visible {
     }
 
     .study-cases-entry .sc-item-header {
-        flex-direction: column;
+        flex-direction: column-reverse;
         gap: 0.75rem;
-    }
-
-    .study-cases-entry .sc-item-year {
-        margin-top: auto;
     }
 
     .study-cases-section:not(.activity-space-entry) .sc-header-group-spaced {
