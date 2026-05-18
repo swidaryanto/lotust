@@ -115,7 +115,7 @@ export default function Hero({
                         focused on Design Systems, B2B dashboards, Operational apps, and D2C commerce.
                     </p>
                     <p className="intro-paragraph">
-                        Currently, building Internal Tools with vibe coding to save ~$4K/year from Retool Subscription.
+                        Currently, I build an Internal Tools with Figma, Copilot & Codex to save ~$4K/year from Retool Subscription.
                     </p>
 
                 </div>

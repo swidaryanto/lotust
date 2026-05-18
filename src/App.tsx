@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Hero from './components/Hero';
 import StudyCases from './components/StudyCases';
 import BackArrowIcon from './components/BackArrowIcon';
+import MedusaeBackground from './components/MedusaeBackground';
 import { triggerSuccessHaptic } from './utils/haptics';
 
 const MOBILE_BREAKPOINT = 768;
@@ -55,6 +56,7 @@ function App() {
   const [activeTab, setActiveTab] = useState(() => getNavigationStateFromUrl().tab);
 
   const [currentPage, setCurrentPage] = useState<string | null>(() => getNavigationStateFromUrl().page);
+  const isDarkThemeActive = isMobileViewport && isMobileDarkThemeEnabled;
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
@@ -240,6 +242,7 @@ function App() {
       className={runEntryMotion ? 'app-entry' : undefined}
       style={{ minHeight: '100vh' }}
     >
+      {!currentPage && activeTab === 'home' && <MedusaeBackground isDark={isDarkThemeActive} />}
       {!currentPage && (
         <Hero
           activeTab={activeTab}
