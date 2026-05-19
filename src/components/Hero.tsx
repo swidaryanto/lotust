@@ -110,7 +110,7 @@ export default function Hero({
 
             {activeTab === 'home' && (
                 <div className={runEntryMotion ? 'intro-content entry-block entry-intro' : 'intro-content'}>
-                    <p className="intro-paragraph">
+                    <p className="intro-paragraph intro-title">
                         Hej! I&apos;m Septian, a Sr. Product Designer at <a href="https://www.hypefast.id/" className="hypefast-link"><strong>Hypefast</strong></a>{" "}
                         focused on Design Systems, B2B dashboards, Operational apps, and D2C commerce.
                     </p>

@@ -320,13 +320,17 @@ body[data-theme='dark'] .nav-shortcut-inline {
     margin-bottom: 1.5rem;
 }
 
+.intro-title {
+    color: #393E46;
+}
+
 .intro-paragraph:last-child {
     margin-bottom: 3rem;
 }
 
 .intro-paragraph strong {
     font-weight: 600;
-    color: var(--color-text-primary);
+    color: #00ADB5;
 }
 
 .intro-content a {
@@ -335,8 +339,17 @@ body[data-theme='dark'] .nav-shortcut-inline {
 }
 
 .intro-content a:hover {
-    color: #5C5EF4;
+    color: #00ADB5;
     opacity: 1;
+}
+
+body[data-theme='dark'] .intro-title {
+    color: var(--color-text-primary);
+}
+
+body[data-theme='dark'] .intro-paragraph strong,
+body[data-theme='dark'] .intro-content a:hover {
+    color: #FFD152;
 }
 
 .hypefast-link {
