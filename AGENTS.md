@@ -30,6 +30,7 @@ git push -u origin <type>/<short-name>
 Rules for assistants in this repo:
 - Never run `git push origin main`
 - Always stop after branch push and share PR link
+- If user says "create new branch", do only branch creation first, then stop and wait next instruction.
 
 ## Keyword Workflow: `push to gh`
 
