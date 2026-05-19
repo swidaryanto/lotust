@@ -115,13 +115,13 @@ function MedusaeParticles({ isDark }: { isDark: boolean }) {
             float alpha = 1.0 - smoothstep(0.8, 1.0, d);
             if (alpha < 0.01) discard;
 
-            vec3 lightIdle = vec3(0.08, 0.08, 0.1);
+            vec3 lightIdle = vec3(0.133, 0.157, 0.192);
             vec3 darkIdle = vec3(0.75, 0.78, 0.86);
             vec3 idle = mix(lightIdle, darkIdle, uTheme);
 
-            vec3 lightBlue = vec3(0.26, 0.52, 0.96);
-            vec3 lightRed = vec3(0.92, 0.26, 0.21);
-            vec3 lightYellow = vec3(0.98, 0.73, 0.01);
+            vec3 lightBlue = vec3(0.224, 0.243, 0.275);
+            vec3 lightRed = vec3(0.0, 0.678, 0.71);
+            vec3 lightYellow = vec3(0.933, 0.933, 0.933);
 
             vec3 darkBlue = vec3(0.45, 0.62, 1.0);
             vec3 darkRed = vec3(1.0, 0.48, 0.42);
