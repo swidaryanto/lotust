@@ -188,9 +188,10 @@ export default function Resume() {
 
     return (
         <section className="resume-section resume-entry">
+            <h1 className="sr-only">Resume</h1>
             <div className="experience-list">
                 <div className="work-experience-header">
-                    <p className="work-experience-label">Work Experience</p>
+                    <h2 className="work-experience-label">Work Experience</h2>
                 </div>
                 {experiences.slice(0, 1).map((exp, idx) => renderExperienceItem(exp, idx))}
                 <button

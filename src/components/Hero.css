@@ -116,8 +116,7 @@
 .nav-separator {
     font-family: var(--font-serif);
     font-size: 18px;
-    color: var(--color-border);
-    opacity: 0.5;
+    color: #747474;
 }
 
 .nav-shortcut-inline {
@@ -309,6 +308,10 @@ body[data-theme='dark'] .nav-shortcut-inline {
     color: #e7e7e7;
 }
 
+body[data-theme='dark'] .nav-separator {
+    color: #8b939c;
+}
+
 .intro-content {
     font-size: 15px;
     color: var(--color-text-secondary);
@@ -322,6 +325,9 @@ body[data-theme='dark'] .nav-shortcut-inline {
 
 .intro-title {
     color: #393E46;
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0;
 }
 
 .intro-paragraph:last-child {

@@ -110,10 +110,10 @@ export default function Hero({
 
             {activeTab === 'home' && (
                 <div className={runEntryMotion ? 'intro-content entry-block entry-intro' : 'intro-content'}>
-                    <p className="intro-paragraph intro-title">
+                    <h1 className="intro-paragraph intro-title">
                         Hej! I&apos;m Septian, a Sr. Product Designer at <a href="https://www.hypefast.id/" className="hypefast-link"><strong>Hypefast</strong></a>{" "}
                         focused on Design Systems, B2B dashboards, Operational apps, and D2C commerce.
-                    </p>
+                    </h1>
                     <p className="intro-paragraph">
                         Currently, I build an Internal Tools with Figma, Copilot & Codex to save ~$4K/year from Retool Subscription.
                     </p>
