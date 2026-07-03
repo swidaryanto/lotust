@@ -253,7 +253,8 @@ function App() {
           onToggleMobileTheme={() => setIsMobileDarkThemeEnabled((prev) => !prev)}
         />
       )}
-      <div
+      <main
+        id="main-content"
         className={`${runEntryMotion ? 'container entry-block entry-content' : 'container'}${currentPage || (!currentPage && (activeTab === 'home' || activeTab === 'resume' || activeTab === 'activity')) ? ' container-home' : ''}`}
         style={{ paddingTop: currentPage ? '3rem' : 0 }}
       >
@@ -274,7 +275,7 @@ function App() {
         )}>
           {renderContent()}
         </Suspense>
-      </div>
+      </main>
     </div>
   );
 }

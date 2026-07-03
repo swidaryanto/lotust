@@ -76,6 +76,7 @@ const activities: Activity[] = [
 export default function ActivitySpace() {
     return (
         <section className="study-cases-section activity-space-entry">
+            <h1 className="sr-only">Projects</h1>
             <div className="activity-v1-grid">
                 {activities.map((item) => (
                     <a
