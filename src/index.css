@@ -7,6 +7,11 @@
   --color-text-secondary: #555555;
   --color-border: #e6e6e6;
 
+  --focus-ring-color: #5c5ef4;
+  --focus-ring-width: 1px;
+  --focus-ring-offset: 6px;
+  --focus-ring-radius: 6px;
+
   --spacing-section: 6rem;
   --section-title-size: 18px;
 }
@@ -156,6 +161,20 @@ body::before {
 
 #root {
   width: 100%;
+}
+
+.nav-item:focus-visible,
+button.sc-item:focus-visible,
+.project-back:focus-visible,
+.resume-experience-toggle:focus-visible,
+.company-name-link:focus-visible,
+.activity-space-entry .activity-v1-item:focus-visible,
+.mobile-theme-toggle:focus-visible,
+.cms-post-image:focus-visible,
+.cms-lightbox-icon:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--focus-ring-radius);
 }
 
 .sr-only {
