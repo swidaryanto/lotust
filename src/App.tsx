@@ -29,6 +29,26 @@ const playThemeSound = (toDark: boolean) => {
 };
 const MOBILE_THEME_STORAGE_KEY = 'mobile-dark-theme-enabled';
 const VALID_TABS = new Set(['home', 'resume', 'activity']);
+const DEFAULT_DOCUMENT_TITLE = 'Septian Widaryanto - Design & Development Portfolio';
+
+const TAB_TITLES: Record<string, string> = {
+  home: DEFAULT_DOCUMENT_TITLE,
+  resume: 'Resume - Septian Widaryanto',
+  activity: 'Projects - Septian Widaryanto',
+};
+
+const TAB_ANNOUNCEMENTS: Record<string, string> = {
+  home: 'Home loaded',
+  resume: 'Resume loaded',
+  activity: 'Projects loaded',
+};
+
+const getPageAnnouncement = (page: string) => {
+  if (page === 'promo-visibility') return 'Project page loaded';
+  if (page === 'chatgpt-coming-soon') return 'Coming soon page loaded';
+  if (page.startsWith('cms-post:')) return 'Article loaded';
+  return 'Page loaded';
+};
 
 const getNavigationStateFromUrl = () => {
   const params = new URLSearchParams(window.location.search);
@@ -52,6 +72,8 @@ function App() {
     return window.localStorage.getItem(MOBILE_THEME_STORAGE_KEY) === 'true';
   });
   const hasMountedThemeRef = useRef(false);
+  const isFirstNavigationRef = useRef(true);
+  const [routeAnnouncement, setRouteAnnouncement] = useState('');
 
   const [activeTab, setActiveTab] = useState(() => getNavigationStateFromUrl().tab);
 
@@ -200,6 +222,24 @@ function App() {
     requestAnimationFrame(scrollToTop);
   }, [activeTab, currentPage]);
 
+  useEffect(() => {
+    if (currentPage?.startsWith('cms-post:')) return;
+    document.title = currentPage ? DEFAULT_DOCUMENT_TITLE : (TAB_TITLES[activeTab] || DEFAULT_DOCUMENT_TITLE);
+  }, [activeTab, currentPage]);
+
+  useEffect(() => {
+    if (isFirstNavigationRef.current) {
+      isFirstNavigationRef.current = false;
+      return;
+    }
+
+    const announcement = currentPage
+      ? getPageAnnouncement(currentPage)
+      : (TAB_ANNOUNCEMENTS[activeTab] || 'Page loaded');
+
+    setRouteAnnouncement(announcement);
+  }, [activeTab, currentPage]);
+
   const renderContent = () => {
     // If a specific page is selected, render it
     if (currentPage?.startsWith('cms-post:')) {
@@ -242,6 +282,9 @@ function App() {
       className={runEntryMotion ? 'app-entry' : undefined}
       style={{ minHeight: '100vh' }}
     >
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {routeAnnouncement}
+      </div>
       {!currentPage && activeTab === 'home' && <MedusaeBackground isDark={isDarkThemeActive} />}
       {!currentPage && (
         <Hero

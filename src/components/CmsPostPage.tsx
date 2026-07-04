@@ -1,4 +1,4 @@
-import { type CSSProperties, useCallback, useEffect, useMemo, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { hasSanityConfig, sanityClient, urlFor } from '../lib/sanity';
 import PromoVisibility from './PromoVisibility';
 import BackArrowIcon from './BackArrowIcon';
@@ -174,16 +174,18 @@ const renderBlocks = (
       }
 
       if (imageUrl) {
+        const imageAlt = block.alt || postTitle;
         rendered.push(
           <figure key={key} className={`cms-post-image-wrap cms-post-image-wrap--${displayMode}`}>
             <img
               className={`cms-post-image cms-post-image--${displayMode}`}
               src={imageUrl}
-              alt={block.alt || postTitle}
+              alt={imageAlt}
               style={imageStyle}
               loading="lazy"
               role="button"
               tabIndex={0}
+              aria-label={`View enlarged image: ${imageAlt}`}
               onClick={() => onImageClick(imageIndex >= 0 ? imageIndex : 0)}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
@@ -326,7 +328,52 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   const blocks = useMemo(() => post?.body || [], [post]);
   const imageBlocks = useMemo(() => blocks.filter(isImageBlock), [blocks]);
 
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const lightboxTriggerRef = useRef<HTMLElement | null>(null);
+
   const { lightboxIndex, setLightboxIndex, closeLightbox, goToNextImage, goToPrevImage } = useLightbox(imageBlocks);
+
+  const openLightbox = useCallback((index: number) => {
+    lightboxTriggerRef.current = document.activeElement as HTMLElement;
+    setLightboxIndex(index);
+  }, [setLightboxIndex]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) {
+      lightboxTriggerRef.current?.focus();
+      lightboxTriggerRef.current = null;
+      return;
+    }
+
+    closeButtonRef.current?.focus();
+
+    const dialog = lightboxRef.current;
+    if (!dialog) return;
+
+    const getFocusableElements = () =>
+      Array.from(dialog.querySelectorAll<HTMLElement>(
+        'button, [href], [tabindex]:not([tabindex="-1"])',
+      )).filter((el) => !el.hasAttribute('disabled'));
+
+    const onTabKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+      const focusables = getFocusableElements();
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onTabKeyDown);
+    return () => document.removeEventListener('keydown', onTabKeyDown);
+  }, [lightboxIndex]);
 
   if (shouldFallbackToStaticPromo) return <PromoVisibility onBack={onBack} />;
 
@@ -362,7 +409,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
     );
   }
 
-  const rendered = renderBlocks(blocks, imageBlocks, post.title, setLightboxIndex);
+  const rendered = renderBlocks(blocks, imageBlocks, post.title, openLightbox);
   const activeImageBlock = lightboxIndex !== null ? imageBlocks[lightboxIndex] : null;
   const activeImageUrl = activeImageBlock ? urlFor(activeImageBlock)?.width(2200).fit('max').auto('format').url() : null;
 
@@ -389,6 +436,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
 
       {activeImageBlock && activeImageUrl && (
         <div
+          ref={lightboxRef}
           className="cms-lightbox"
           role="dialog"
           aria-modal="true"
@@ -396,6 +444,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
           onClick={closeLightbox}
         >
           <button
+            ref={closeButtonRef}
             className="cms-lightbox-icon cms-lightbox-close"
             aria-label="Close image viewer"
             onClick={closeLightbox}
@@ -429,8 +478,8 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
             </>
           )}
 
-          <div className="cms-lightbox-counter">
-            {lightboxIndex! + 1} / {imageBlocks.length}
+          <div className="cms-lightbox-counter" aria-live="polite" aria-atomic="true">
+            Image {lightboxIndex! + 1} of {imageBlocks.length}
           </div>
 
           <div className="cms-lightbox-content" onClick={(event) => event.stopPropagation()}>

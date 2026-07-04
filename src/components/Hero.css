@@ -175,11 +175,6 @@
     filter: saturate(1);
 }
 
-.mobile-theme-toggle:focus-visible {
-    outline: 2px solid var(--color-text-primary);
-    outline-offset: 2px;
-}
-
 body[data-theme-transition='running'] .mobile-theme-toggle[aria-pressed='true'] .mobile-theme-icon {
     animation: themeSunPop 760ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }

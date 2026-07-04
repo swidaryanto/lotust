@@ -106,12 +106,6 @@
     transform: rotate(180deg);
 }
 
-.resume-experience-toggle:focus-visible {
-    outline: 2px solid var(--color-text-secondary);
-    outline-offset: 3px;
-    border-radius: 4px;
-}
-
 .experience-item {
     display: flex;
     flex-direction: column;

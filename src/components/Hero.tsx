@@ -57,6 +57,7 @@ export default function Hero({
                     <button
                         className={`nav-item ${activeTab === 'home' ? 'active' : ''}`}
                         onClick={() => handleMainMenuClick('home')}
+                        aria-current={activeTab === 'home' ? 'page' : undefined}
                     >
                         Home
                     </button>
@@ -64,6 +65,7 @@ export default function Hero({
                     <button
                         className={`nav-item nav-item-with-shortcut nav-item-resume ${activeTab === 'resume' ? 'active' : ''}`}
                         onClick={() => handleMainMenuClick('resume')}
+                        aria-current={activeTab === 'resume' ? 'page' : undefined}
                     >
                         <span className="nav-item-label">resume</span>
                         <span className="nav-shortcut-inline" aria-hidden="true">
@@ -77,6 +79,7 @@ export default function Hero({
                             className={`nav-item nav-item-with-shortcut ${activeTab === 'activity' ? 'active' : ''}`}
                             onClick={() => handleMainMenuClick('activity')}
                             aria-describedby="activity-space-dropdown"
+                            aria-current={activeTab === 'activity' ? 'page' : undefined}
                         >
                             <span className="nav-item-label">projects</span>
                             <span className="nav-shortcut-inline" aria-hidden="true">
