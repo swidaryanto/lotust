@@ -1,5 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
+import posthog from 'posthog-js'
+import { PostHogProvider } from '@posthog/react'
 import App from './App.tsx'
 import './index.css'
 
@@ -25,8 +27,20 @@ if (import.meta.env.DEV) {
     })
 }
 
+const posthogToken = import.meta.env.VITE_POSTHOG_PROJECT_TOKEN
+const posthogHost = import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com'
+
+if (posthogToken) {
+  posthog.init(posthogToken, {
+    api_host: posthogHost,
+    defaults: '2026-05-30',
+  })
+}
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <PostHogProvider client={posthog}>
+      <App />
+    </PostHogProvider>
   </React.StrictMode>,
 )

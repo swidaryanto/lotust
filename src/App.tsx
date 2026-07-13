@@ -3,6 +3,7 @@ import Hero from './components/Hero';
 import StudyCases from './components/StudyCases';
 import BackArrowIcon from './components/BackArrowIcon';
 import MedusaeBackground from './components/MedusaeBackground';
+import PeerPushBadge from './components/PeerPushBadge';
 import { triggerSuccessHaptic } from './utils/haptics';
 
 const MOBILE_BREAKPOINT = 768;
@@ -285,6 +286,7 @@ function App() {
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {routeAnnouncement}
       </div>
+      <PeerPushBadge />
       {!currentPage && activeTab === 'home' && <MedusaeBackground isDark={isDarkThemeActive} />}
       {!currentPage && (
         <Hero

@@ -171,7 +171,8 @@ button.sc-item:focus-visible,
 .activity-space-entry .activity-v1-item:focus-visible,
 .mobile-theme-toggle:focus-visible,
 .cms-post-image:focus-visible,
-.cms-lightbox-icon:focus-visible {
+.cms-lightbox-icon:focus-visible,
+.peerpush-badge a:focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: var(--focus-ring-offset);
   border-radius: var(--focus-ring-radius);
@@ -197,7 +198,7 @@ button.sc-item:focus-visible,
   opacity: 0.210;
 }
 
-#root > div > *:not(.medusae-background) {
+#root > div > *:not(.medusae-background):not(.peerpush-badge) {
   position: relative;
   z-index: 1;
 }
