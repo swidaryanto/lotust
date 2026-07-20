@@ -1,0 +1,63 @@
+src/App.tsx
+  s_df6acda7a73b90::t_ee0383aac2e34a 6
+  s_df6acda7a73b90::t_0d6ce22b1d6388 67,69,75-76,137,147,158,166-184,186-190
+package.json
+  s_df6acda7a73b90::t_1cdfe496639fce 17-18
+src/main.tsx
+  s_f51f5e5f7d9322::t_ef18da7aa84e0d 5
+src/index.css
+  s_df6acda7a73b90::t_5ad8e50b9886b1 257
+  s_df6acda7a73b90::t_42a975f33ecfd3 203-210,220-221
+  s_df6acda7a73b90::t_f9737c24762ca2 211-219,222-223
+  s_f51f5e5f7d9322::t_ef18da7aa84e0d 2
+  s_df6acda7a73b90::t_2f3a6f621a5272 37-41
+src/components/Hero.css
+  s_f51f5e5f7d9322::t_ef18da7aa84e0d 127
+  s_f51f5e5f7d9322::t_cad2217a30919f 130
+  s_f51f5e5f7d9322::t_e659b35d72639f 128-129,131-132
+  s_f51f5e5f7d9322::t_67d7a1743252e2 134-135
+  s_f51f5e5f7d9322::t_e5b3a1287d10c4 38,56,59-60,62-65,73,75-76,78-79,82-84,86,89-91,93
+  s_f51f5e5f7d9322::t_e8db5955cc2657 66-72,74,77,81,85,92
+  s_f51f5e5f7d9322::t_45a9add145ffff 27-34,227-228,232,234-238,241-242,245-258,261-262,265-266,269-273,276-281,284-285,288-289,292-293,306-307
+  s_df6acda7a73b90::t_9a5f0ecd3b24e6 4,7-11,13-17,23,42-43,48,52,99,105,112-113,115,118-119,124-126,136,158-163,167-168,186,218-220,222-223,229,297,301-302,304-305,310-311
+  s_f51f5e5f7d9322::t_b166b433977613 133
+  s_f51f5e5f7d9322::t_58b8f6ece08e52 139-145,147-154
+  s_f51f5e5f7d9322::t_06219fb1607583 137,178-179,181,189-206,210-213
+  s_df6acda7a73b90::t_32a154ee82ff4a 1-3,6,24,39,41,51,96-98,100,103-104,108,117,120,123,157,166,169,172-173,176-177,180,184-185,217,296,300
+  s_f51f5e5f7d9322::t_315ca8354bd0b0 80
+  s_f51f5e5f7d9322::t_5e8466930108eb 138
+  s_df6acda7a73b90::t_ca0a77632d20ab 216
+src/components/Hero.tsx
+  s_f51f5e5f7d9322::t_45a9add145ffff 1,15,23-26,28-32,35-39,41-46,48-56
+  s_f51f5e5f7d9322::t_c3afe7ceb5efe6 76-77
+  s_df6acda7a73b90::t_f4cf29d952b53b 18-19,61-75,78-80
+  s_df6acda7a73b90::t_2d6afe6bd6b428 20,22
+src/components/MedusaeBackground.tsx
+  s_df6acda7a73b90::t_5f78ba710530ce 3-6
+package-lock.json
+  s_df6acda7a73b90::t_33947984a78523 11-12,864-881
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "6d5f696282f725f78e99d6c477d495b67e74a8e2",
+  "prompts": {},
+  "sessions": {
+    "s_df6acda7a73b90": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "9b090afa-db85-4339-b42f-b47bcf6d5143",
+        "model": "default"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    },
+    "s_f51f5e5f7d9322": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f70cf-2394-7cc0-91bc-5f69d0de5afa",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
