@@ -14,6 +14,8 @@
     "preview": "bash ./scripts/run-with-nvm.sh preview"
   },
   "dependencies": {
+    "@fontsource-variable/google-sans-flex": "^5.2.3",
+    "@fontsource/google-sans-code": "^5.2.4",
     "@posthog/react": "^1.10.3",
     "@react-three/fiber": "^8.17.10",
     "@sanity/client": "^7.15.0",

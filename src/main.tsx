@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import posthog from 'posthog-js'
 import { PostHogProvider } from '@posthog/react'
+import '@fontsource-variable/google-sans-flex'
 import App from './App.tsx'
 import './index.css'
 
