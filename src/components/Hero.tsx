@@ -1,128 +1,84 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import './Hero.css';
-import { triggerSuccessHaptic } from '../utils/haptics';
-import sunIcon from '../assets/sun.svg';
-import fullMoonIcon from '../assets/full-moon.svg';
 
 interface HeroProps {
     activeTab: string;
     onTabChange: (tab: string) => void;
     runEntryMotion?: boolean;
-    isMobileDarkThemeEnabled: boolean;
-    isMobileViewport: boolean;
-    onToggleMobileTheme: () => void;
-}
-
-function ThemeIcon({ isDark }: { isDark: boolean }) {
-    return (
-        <img
-            className="mobile-theme-icon"
-            src={isDark ? fullMoonIcon : sunIcon}
-            alt=""
-            aria-hidden="true"
-        />
-    );
 }
 
 export default function Hero({
     activeTab,
     onTabChange,
     runEntryMotion = false,
-    isMobileDarkThemeEnabled,
-    isMobileViewport,
-    onToggleMobileTheme,
 }: HeroProps) {
-    const [cmdPressed, setCmdPressed] = useState(false);
-
-    useEffect(() => {
-        const onKeyDown = (e: KeyboardEvent) => { if (e.key === 'Meta') setCmdPressed(true); };
-        const onKeyUp = (e: KeyboardEvent) => { if (e.key === 'Meta') setCmdPressed(false); };
-        window.addEventListener('keydown', onKeyDown);
-        window.addEventListener('keyup', onKeyUp);
-        return () => {
-            window.removeEventListener('keydown', onKeyDown);
-            window.removeEventListener('keyup', onKeyUp);
-        };
-    }, []);
-
-    const handleMainMenuClick = (tab: string) => {
-        triggerSuccessHaptic();
-        onTabChange(tab);
-    };
+    const [menuOpen, setMenuOpen] = useState(false);
 
     return (
-        <section className={`container${activeTab === 'home' || activeTab === 'resume' || activeTab === 'activity' ? ' container-home' : ''}`} style={{ paddingBottom: activeTab === 'home' ? '0rem' : '0' }}>
-            <div className={runEntryMotion ? 'nav-wrapper entry-block entry-nav' : 'nav-wrapper'}>
-                <nav className={`portfolio-nav${cmdPressed ? ' cmd-pressed' : ''}`}>
+        <section className="landing-hero">
+            <div className={runEntryMotion ? 'landing-stack entry-block entry-nav' : 'landing-stack'}>
+                <nav className="portfolio-nav" aria-label="Primary">
                     <button
-                        className={`nav-item ${activeTab === 'home' ? 'active' : ''}`}
-                        onClick={() => handleMainMenuClick('home')}
-                        aria-current={activeTab === 'home' ? 'page' : undefined}
+                        type="button"
+                        className="mobile-menu-toggle"
+                        aria-expanded={menuOpen}
+                        aria-controls="portfolio-nav-links"
+                        onClick={() => setMenuOpen((isOpen) => !isOpen)}
                     >
-                        Home
-                    </button>
-                    <span className="nav-separator">/</span>
-                    <button
-                        className={`nav-item nav-item-with-shortcut nav-item-resume ${activeTab === 'resume' ? 'active' : ''}`}
-                        onClick={() => handleMainMenuClick('resume')}
-                        aria-current={activeTab === 'resume' ? 'page' : undefined}
-                    >
-                        <span className="nav-item-label">resume</span>
-                        <span className="nav-shortcut-inline" aria-hidden="true">
-                            <span className="shortcut-symbol">⌘</span>
-                            <span>K</span>
+                        <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
+                        <span aria-hidden="true" className="mobile-menu-icon">
+                            <span />
+                            <span />
+                            <span />
                         </span>
                     </button>
-                    <span className="nav-separator">/</span>
-                    <div className="nav-item-with-dropdown">
+
+                    <div
+                        id="portfolio-nav-links"
+                        className={`portfolio-nav-links${menuOpen ? ' is-open' : ''}`}
+                    >
                         <button
-                            className={`nav-item nav-item-with-shortcut ${activeTab === 'activity' ? 'active' : ''}`}
-                            onClick={() => handleMainMenuClick('activity')}
-                            aria-describedby="activity-space-dropdown"
-                            aria-current={activeTab === 'activity' ? 'page' : undefined}
+                            className={`nav-item ${activeTab === 'home' ? 'active' : ''}`}
+                            onClick={() => {
+                                onTabChange('home');
+                                setMenuOpen(false);
+                            }}
+                            aria-current={activeTab === 'home' ? 'page' : undefined}
                         >
-                            <span className="nav-item-label">projects</span>
-                            <span className="nav-shortcut-inline" aria-hidden="true">
-                                <span className="shortcut-symbol">⌘</span>
-                                <span>L</span>
-                            </span>
+                            Home
                         </button>
-                        <div
-                            id="activity-space-dropdown"
-                            className="activity-space-dropdown"
-                            role="note"
-                            aria-label="Projects description"
-                        >
-                            My vibe code projects.
-                        </div>
+                        <button type="button" className="nav-item nav-item-soon" disabled aria-disabled="true">
+                            <span className="nav-item-label">Resume</span>
+                            <span className="nav-soon-pill">(coming soon)</span>
+                        </button>
+                        <button type="button" className="nav-item nav-item-soon" disabled aria-disabled="true">
+                            <span className="nav-item-label">AI Product</span>
+                            <span className="nav-soon-pill">(coming soon)</span>
+                        </button>
                     </div>
                 </nav>
 
-                <button
-                    type="button"
-                    className="mobile-theme-toggle"
-                    onClick={onToggleMobileTheme}
-                    aria-label={isMobileDarkThemeEnabled ? 'Switch to light theme' : 'Switch to dark theme'}
-                    aria-pressed={isMobileDarkThemeEnabled}
-                    aria-hidden={!isMobileViewport}
-                    tabIndex={isMobileViewport ? 0 : -1}
-                >
-                    <ThemeIcon isDark={isMobileDarkThemeEnabled} />
-                </button>
+                {activeTab === 'home' && (
+                    <div className={runEntryMotion ? 'intro-card entry-block entry-intro' : 'intro-card'}>
+                        <h1 className="intro-paragraph intro-title">
+                            Hej! I&apos;m Septian, a Sr. Product Designer at{' '}
+                            <a
+                                href="https://www.hypefast.id/"
+                                className="hypefast-link"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Hypefast
+                            </a>{' '}
+                            focused on B2B SaaS, Operational apps, and D2C commerce.
+                        </h1>
+                        <p className="intro-paragraph">
+                            Currently, I am building a Melaka Internal Platform as Solo Designer &amp; Developer (I used AI).
+                            Back then, we used Retool for around 2 years and decided to saved some costs from Retool Subscription around ~$4K/year.
+                        </p>
+                    </div>
+                )}
             </div>
-
-            {activeTab === 'home' && (
-                <div className={runEntryMotion ? 'intro-content entry-block entry-intro' : 'intro-content'}>
-                    <h1 className="intro-paragraph intro-title">
-                        Hej! I&apos;m Septian, a Sr. Product Designer at <a href="https://www.hypefast.id/" className="hypefast-link"><strong>Hypefast</strong></a>{" "}
-                        focused on Design Systems, B2B dashboards, Operational apps, and D2C commerce.
-                    </h1>
-                    <p className="intro-paragraph">
-                        Currently, I build an Internal Tools with Figma, Copilot & Codex to save ~$4K/year from Retool Subscription.
-                    </p>
-
-                </div>
-            )}
         </section>
     );
 }
