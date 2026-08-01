@@ -1,0 +1,27 @@
+src/components/Hero.css
+  s_df6acda7a73b90::t_1578957e4f7606 129-131,137,151,184
+  s_df6acda7a73b90::t_c3d4799b2c4475 157,178
+src/components/Hero.tsx
+  h_a14969ac431535 68,77,80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.19",
+  "base_commit_sha": "06dc08a85c62370cc62a7b3c8b1ddb551b3cd5da",
+  "prompts": {},
+  "humans": {
+    "h_a14969ac431535": {
+      "author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_df6acda7a73b90": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "9b090afa-db85-4339-b42f-b47bcf6d5143",
+        "model": "default"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
