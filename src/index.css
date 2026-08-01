@@ -1,5 +1,5 @@
 :root {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: 'Georgia', 'Times New Roman', Times, serif;
 
   --color-bg: #fcfcfc;
@@ -24,7 +24,7 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-bg);
+  background-color: #6eb0e8;
   color: var(--color-text-primary);
   line-height: 1.6;
   font-size: 15px;
@@ -32,6 +32,11 @@ body {
   min-height: 100vh;
   transition: background-color 0.22s ease, color 0.22s ease;
   position: relative;
+}
+
+body.landing-page {
+  background-color: #6eb0e8;
+  color: #ffffff;
 }
 
 body::before {
@@ -171,7 +176,8 @@ button.sc-item:focus-visible,
 .activity-space-entry .activity-v1-item:focus-visible,
 .mobile-theme-toggle:focus-visible,
 .cms-post-image:focus-visible,
-.cms-lightbox-icon:focus-visible {
+.cms-lightbox-icon:focus-visible,
+.peerpush-badge a:focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: var(--focus-ring-offset);
   border-radius: var(--focus-ring-radius);
@@ -194,10 +200,30 @@ button.sc-item:focus-visible,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.210;
+  background-color: #6eb0e8;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(255, 255, 255, 0.2) 100%
+    ),
+    url('/portfolio-background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-#root > div > *:not(.medusae-background) {
+.medusae-background--dark {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.35) 0%,
+      rgba(255, 255, 255, 0.12) 100%
+    ),
+    url('/portfolio-background.png');
+}
+
+#root > div > *:not(.medusae-background):not(.peerpush-badge) {
   position: relative;
   z-index: 1;
 }
@@ -228,6 +254,7 @@ body[data-theme='dark'] a {
 }
 
 .container-home .nav-wrapper,
+.container-home .landing-stack,
 .container-home .intro-content,
 .container-home .study-cases-section.study-cases-entry,
 .container-home .resume-section.resume-entry,
