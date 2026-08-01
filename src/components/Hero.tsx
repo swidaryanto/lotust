@@ -16,8 +16,11 @@ export default function Hero({
 
     return (
         <section className="landing-hero">
-            <div className={runEntryMotion ? 'landing-stack entry-block entry-nav' : 'landing-stack'}>
-                <nav className="portfolio-nav" aria-label="Primary">
+            <div className="landing-stack">
+                <nav
+                    className={runEntryMotion ? 'portfolio-nav entry-block entry-nav' : 'portfolio-nav'}
+                    aria-label="Primary"
+                >
                     <button
                         type="button"
                         className="mobile-menu-toggle"
@@ -60,22 +63,27 @@ export default function Hero({
 
                 {activeTab === 'home' && (
                     <div className={runEntryMotion ? 'intro-card entry-block entry-intro' : 'intro-card'}>
-                        <h1 className="intro-paragraph intro-title">
-                            Hej! I&apos;m Septian, a Sr. Product Designer at{' '}
-                            <a
-                                href="https://www.hypefast.id/"
-                                className="hypefast-link"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Hypefast
-                            </a>{' '}
-                            focused on B2B SaaS, Operational apps, and D2C commerce.
-                        </h1>
-                        <p className="intro-paragraph">
-                            Currently, I am building a Melaka Internal Platform as Solo Designer &amp; Developer (I used AI).
-                            Back then, we used Retool for around 2 years and decided to saved some costs from Retool Subscription around ~$4K/year.
-                        </p>
+                        {/* Fake glass: blurred copy of page bg. No backdrop-filter = no grey flash. */}
+                        <div className="intro-card-frost" aria-hidden="true" />
+                        <div className="intro-card-tint" aria-hidden="true" />
+                        <div className="intro-card-content">
+                            <h1 className="intro-paragraph intro-title">
+                                Hej! I&apos;m Septian, a Sr. Product Designer at{' '}
+                                <a
+                                    href="https://www.hypefast.id/"
+                                    className="hypefast-link"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Hypefast
+                                </a>{' '}
+                                focused on B2B SaaS, Operational apps, and D2C commerce.
+                            </h1>
+                            <p className="intro-paragraph">
+                                Currently, I'm building a Melaka Internal Platform as Design Engineer.
+                                Use Retool for around 2 years, now decided to reduce the cost by ~$4K/year build our own platform.
+                            </p>
+                        </div>
                     </div>
                 )}
             </div>

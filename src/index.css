@@ -24,7 +24,7 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-bg);
+  background-color: #6eb0e8;
   color: var(--color-text-primary);
   line-height: 1.6;
   font-size: 15px;
@@ -35,7 +35,7 @@ body {
 }
 
 body.landing-page {
-  background-color: transparent;
+  background-color: #6eb0e8;
   color: #ffffff;
 }
 
@@ -200,7 +200,7 @@ button.sc-item:focus-visible,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-color: #87b8e8;
+  background-color: #6eb0e8;
   background-image:
     linear-gradient(
       180deg,
