@@ -63,12 +63,9 @@ export default function Hero({
 
                 {activeTab === 'home' && (
                     <div className={runEntryMotion ? 'intro-card entry-block entry-intro' : 'intro-card'}>
-                        {/* Fake glass: blurred copy of page bg. No backdrop-filter = no grey flash. */}
-                        <div className="intro-card-frost" aria-hidden="true" />
-                        <div className="intro-card-tint" aria-hidden="true" />
                         <div className="intro-card-content">
                             <h1 className="intro-paragraph intro-title">
-                                Hej! I&apos;m Septian, a Sr. Product Designer at{' '}
+                                Hej! I&apos;m Septian, a Senior Product Designer at{' '}
                                 <a
                                     href="https://www.hypefast.id/"
                                     className="hypefast-link"
@@ -77,10 +74,10 @@ export default function Hero({
                                 >
                                     Hypefast
                                 </a>{' '}
-                                focused on B2B SaaS, Operational apps, and D2C commerce.
+                                focused on B2B SaaS, Operational apps, and D2C commerce, and Internal Platform.
                             </h1>
                             <p className="intro-paragraph">
-                                Currently, I'm building a Melaka Internal Platform as Design Engineer.
+                                Currently, I'm building Melaka Internal Platform as Design Engineer (aside from Product Designer).
                                 Use Retool for around 2 years, now decided to reduce the cost by ~$4K/year build our own platform.
                             </p>
                         </div>
