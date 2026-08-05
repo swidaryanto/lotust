@@ -155,18 +155,19 @@ function App() {
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {routeAnnouncement}
       </div>
-      {!currentPage && <MedusaeBackground isDark={false} />}
+      <MedusaeBackground isDark={false} />
       {!currentPage && (
         <Hero
           activeTab={activeTab}
           onTabChange={handleTabChange}
+          onPageChange={handlePageChange}
           runEntryMotion={runEntryMotion}
         />
       )}
       {currentPage && (
         <main
           id="main-content"
-          className={`${runEntryMotion ? 'container entry-block entry-content' : 'container'} container-home`}
+          className={`${runEntryMotion ? 'container entry-block entry-content' : 'container'} container-home container-project`}
           style={{ paddingTop: '3rem' }}
         >
           <Suspense fallback={(

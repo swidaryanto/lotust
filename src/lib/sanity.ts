@@ -13,7 +13,8 @@ export const sanityClient = hasSanityConfig
       projectId,
       dataset,
       apiVersion,
-      useCdn: import.meta.env.PROD,
+      // CDN is faster for public reads (featured card, post lists).
+      useCdn: true,
     })
   : null;
 

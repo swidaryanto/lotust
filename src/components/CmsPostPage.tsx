@@ -380,18 +380,20 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   if (loading) {
     return (
       <article className="project-page">
-        <div className="page-loading page-loading--page" role="status" aria-live="polite" aria-label="Loading content">
-          <div className="page-loading-dot-matrix" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
+        <div className="project-surface project-surface--loading" role="status" aria-live="polite" aria-label="Loading content">
+          <div className="page-loading page-loading--surface">
+            <div className="page-loading-dot-matrix" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <p className="page-loading-text page-loading-text--on-surface">Loading the content</p>
           </div>
-          <p className="page-loading-text">Loading the content</p>
         </div>
       </article>
     );
@@ -404,7 +406,9 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
           <BackArrowIcon />
           Back to Projects
         </button>
-        <p>Post not found or not published in Sanity Studio yet.</p>
+        <div className="project-surface">
+          <p className="project-surface-message">Post not found or not published in Sanity Studio yet.</p>
+        </div>
       </article>
     );
   }
@@ -420,18 +424,20 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
         Back to Projects
       </button>
 
-      <header className="project-header">
-        <h1 className="project-title">{post.title}</h1>
-        <span className="project-date">{formatDate(post.publishedAt)}</span>
-      </header>
+      <div className="project-surface">
+        <header className="project-header">
+          <h1 className="project-title">{post.title}</h1>
+          <span className="project-date">{formatDate(post.publishedAt)}</span>
+        </header>
 
-      <div className="project-content">
-        {post.subtitle && (
-          <section className="project-section">
-            <p>{post.subtitle}</p>
-          </section>
-        )}
-        <section className="project-section cms-post-body">{rendered}</section>
+        <div className="project-content">
+          {post.subtitle && (
+            <section className="project-section">
+              <p>{post.subtitle}</p>
+            </section>
+          )}
+          <section className="project-section cms-post-body">{rendered}</section>
+        </div>
       </div>
 
       {activeImageBlock && activeImageUrl && (

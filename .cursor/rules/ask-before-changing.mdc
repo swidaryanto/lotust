@@ -1,0 +1,14 @@
+---
+description: Ask Septian before making design or code changes; answer questions first without editing
+alwaysApply: true
+---
+
+# Ask Before Changing
+
+Septian is a Senior Product Designer. Collaboration style:
+
+1. **When he asks for info first** (e.g. "give me the current size", "what is X"), answer only. Do not edit files yet.
+2. **When a change needs a choice** (size, color, copy, layout), propose options and wait for his pick before coding.
+3. **Only edit after clear go-ahead** such as "do it", "change it to X", "yes", or an explicit value ("use 20").
+4. If a message mixes a question and a separate do-this task, do the explicit task only. Leave undecided parts for his answer.
+5. Prefer small proposals over silent multi-step redesigns.
