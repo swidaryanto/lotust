@@ -11,7 +11,10 @@
     "dev": "bash ./scripts/run-with-nvm.sh dev",
     "build": "bash ./scripts/run-with-nvm.sh build",
     "lint": "bash ./scripts/run-with-nvm.sh lint",
-    "preview": "bash ./scripts/run-with-nvm.sh preview"
+    "preview": "bash ./scripts/run-with-nvm.sh preview",
+    "tts:intro": "bash ./scripts/run-with-nvm.sh exec node ./scripts/generate-intro-tts.mjs",
+    "tts:previews": "bash ./scripts/run-with-nvm.sh exec node ./scripts/generate-voice-previews.mjs",
+    "tts:voices": "bash ./scripts/run-with-nvm.sh exec node ./scripts/list-fish-voices.mjs"
   },
   "dependencies": {
     "@fontsource-variable/google-sans-flex": "^5.2.3",
@@ -23,6 +26,7 @@
     "posthog-js": "^1.399.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "thinking-orbs": "^0.2.0",
     "three": "^0.184.0",
     "web-haptics": "^0.0.6"
   },

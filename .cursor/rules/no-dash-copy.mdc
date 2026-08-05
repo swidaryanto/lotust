@@ -1,0 +1,25 @@
+---
+description: Avoid dash punctuation in copy to prevent AI-slop tone
+alwaysApply: true
+---
+
+# No dashes in writing
+
+Do not use em dashes (—), en dashes (–), or hyphen-as-dash pauses in user-facing copy, commit messages meant for the site, or marketing/UI text.
+
+## Prefer instead
+
+- Two sentences
+- A comma or period
+- Parentheses for asides
+- A colon when introducing a result
+
+## Examples
+
+Wrong: `After ~2 years on Retool, I moved us to our own stack — saving ~$4K/year.`
+
+Right: `After ~2 years on Retool, I moved us to our own stack, saving ~$4K/year.`
+
+Right: `After ~2 years on Retool, I moved us to our own stack. That saves ~$4K/year.`
+
+Hyphens inside normal words/compounds are fine (`Design Engineer`, `~2 years`, `B2B`).

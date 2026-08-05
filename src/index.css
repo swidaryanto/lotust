@@ -253,6 +253,11 @@ body[data-theme='dark'] a {
   --home-column-width: 760px;
 }
 
+.container-project {
+  padding-bottom: 4rem;
+  box-sizing: border-box;
+}
+
 .container-home .nav-wrapper,
 .container-home .landing-stack,
 .container-home .intro-content,
@@ -290,6 +295,14 @@ body[data-theme='dark'] a {
 
 .app-entry .entry-intro {
   animation-delay: 170ms;
+}
+
+.app-entry .entry-project {
+  animation-delay: 280ms;
+}
+
+.app-entry .entry-writing {
+  animation-delay: 390ms;
 }
 
 .app-entry .entry-content {
@@ -332,7 +345,7 @@ body[data-theme='dark'] a {
 
 .page-loading-text {
   margin: 0;
-  color: var(--color-text-secondary);
+  color: #ffffff;
   font-size: 14px;
   letter-spacing: 0.01em;
 }
@@ -340,7 +353,7 @@ body[data-theme='dark'] a {
 .page-loading-dot-matrix {
   --dot-size: 2px;
   --dot-gap: 2px;
-  --dot-color: #6f6f6f;
+  --dot-color: #ffffff;
   display: grid;
   grid-template-columns: repeat(2, var(--dot-size));
   grid-template-rows: repeat(4, var(--dot-size));

@@ -56,6 +56,7 @@ case "$CMD" in
   build) npx tsc && npx vite build "$@" ;;
   lint) npx eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0 "$@" ;;
   preview) npx vite preview "$@" ;;
+  exec) "$@" ;;
   *)
     echo "[app] Unknown command: $CMD" >&2
     exit 1

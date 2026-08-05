@@ -1,15 +1,20 @@
 import { useState } from 'react';
+import FeaturedProjectCard from './FeaturedProjectCard';
+import FeaturedWritingCard from './FeaturedWritingCard';
+import IntroTtsButton from './IntroTtsButton';
 import './Hero.css';
 
 interface HeroProps {
     activeTab: string;
     onTabChange: (tab: string) => void;
+    onPageChange?: (page: string | null) => void;
     runEntryMotion?: boolean;
 }
 
 export default function Hero({
     activeTab,
     onTabChange,
+    onPageChange,
     runEntryMotion = false,
 }: HeroProps) {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -62,26 +67,35 @@ export default function Hero({
                 </nav>
 
                 {activeTab === 'home' && (
-                    <div className={runEntryMotion ? 'intro-card entry-block entry-intro' : 'intro-card'}>
-                        <div className="intro-card-content">
-                            <h1 className="intro-paragraph intro-title">
-                                Hej! I&apos;m Septian, a Senior Product Designer at{' '}
-                                <a
-                                    href="https://www.hypefast.id/"
-                                    className="hypefast-link"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    Hypefast
-                                </a>{' '}
-                                focused on B2B SaaS, Operational apps, and D2C commerce, and Internal Platform.
-                            </h1>
-                            <p className="intro-paragraph">
-                                Currently, I'm building Melaka Internal Platform as Design Engineer (aside from Product Designer).
-                                Use Retool for around 2 years, now decided to reduce the cost by ~$4K/year build our own platform.
-                            </p>
+                    <>
+                        <div className={runEntryMotion ? 'intro-card entry-block entry-intro' : 'intro-card'}>
+                            <IntroTtsButton />
+                            <div className="intro-card-content">
+                                <h1 className="intro-paragraph intro-title">
+                                    Hej! I&apos;m Septian, a Senior Product Designer at{' '}
+                                    <a
+                                        href="https://www.hypefast.id/"
+                                        className="hypefast-link"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Hypefast
+                                    </a>{' '}
+                                    focused on B2B SaaS, Operational apps, and D2C commerce, and Internal Platform.
+                                </h1>
+                                <p className="intro-paragraph">
+                                    Currently, I&apos;m building Melaka Internal Platform as Design Engineer (alongside Product Design).
+                                    After ~2 years on Retool, I moved us to our own stack, saving ~$4K/year.
+                                </p>
+                            </div>
                         </div>
-                    </div>
+                        <div className={runEntryMotion ? 'project-card-entry entry-block entry-project' : 'project-card-entry'}>
+                            <FeaturedProjectCard onPageChange={onPageChange} />
+                        </div>
+                        <div className={runEntryMotion ? 'project-card-entry entry-block entry-writing' : 'project-card-entry'}>
+                            <FeaturedWritingCard onPageChange={onPageChange} />
+                        </div>
+                    </>
                 )}
             </div>
         </section>

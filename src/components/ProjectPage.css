@@ -1,6 +1,52 @@
 .project-page {
-    max-width: 920px;
+    max-width: 820px;
     margin-inline: auto;
+}
+
+/* Big white card, same language as homepage intro-card */
+.project-surface {
+    width: 100%;
+    border-radius: 24px;
+    background-color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 16px rgba(15, 42, 78, 0.10);
+    box-sizing: border-box;
+    padding: 40px 64px 48px;
+    overflow: clip;
+}
+
+.project-surface--loading {
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+}
+
+.project-surface-message {
+    margin: 0;
+    color: #4b5563;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.page-loading--surface {
+    min-height: 0;
+}
+
+.page-loading-text--on-surface {
+    color: #6b7280;
+}
+
+.page-loading--surface .page-loading-dot-matrix {
+    --dot-color: #6b7280;
+}
+
+@media (max-width: 768px) {
+    .project-surface {
+        padding: 28px 24px 36px;
+        border-radius: 20px;
+    }
 }
 
 .project-loading {
@@ -34,10 +80,10 @@
     align-items: center;
     gap: 0.5rem;
     font-size: 14px;
-    color: var(--color-text-secondary);
+    color: #ffffff;
     margin-bottom: 2rem;
     cursor: pointer;
-    transition: color 0.2s ease;
+    transition: opacity 0.2s ease;
     border: none;
     background: none;
     padding: 0;
@@ -45,7 +91,8 @@
 }
 
 .project-back:hover {
-    color: var(--color-text-primary);
+    color: #ffffff;
+    opacity: 0.85;
 }
 
 .project-header {
