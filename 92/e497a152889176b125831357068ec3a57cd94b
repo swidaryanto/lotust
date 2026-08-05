@@ -1,0 +1,139 @@
+vite.fish-tts-plugin.ts
+  s_df6acda7a73b90::t_f89420cdbcd0b2 100,105
+  s_df6acda7a73b90::t_11c5fff0648d62 22
+  s_df6acda7a73b90::t_eb71fa76e958bc 1-2,7-20,23-57,59-63,65-99,102-104,107-109
+  s_df6acda7a73b90::t_741fd8149330ff 21,64,101,106
+  s_df6acda7a73b90::t_dea327db16382d 3,5-6
+  s_df6acda7a73b90::t_74e1bdc3f6acf4 4
+  s_df6acda7a73b90::t_d35bcaf0910367 58
+scripts/generate-intro-tts.mjs
+  s_df6acda7a73b90::t_a682bf6989180b 32-35,44
+  s_df6acda7a73b90::t_727ae6913fa877 41
+  s_df6acda7a73b90::t_b862d3ca4c5ec8 1-9,11,14-15,17,19-24,26-30,36-40,42-43,45-46,48-59,61-63
+  s_df6acda7a73b90::t_f6ec978df413ad 12-13,16,18,25,31,47,60
+  s_df6acda7a73b90::t_4f953c02d8bf27 10
+vite.config.ts
+  s_df6acda7a73b90::t_a763291c4ecfee 3,7
+  s_df6acda7a73b90::t_c171bbb73b12f9 8-15
+src/lib/introCopy.ts
+  s_df6acda7a73b90::t_0d6e5438b65027 3
+  s_df6acda7a73b90::t_42d2462e490272 1-2,4
+.cursor/rules/no-dash-copy.mdc
+  s_df6acda7a73b90::t_32748bbceccef0 1-25
+package.json
+  s_df6acda7a73b90::t_2bead820c2bba3 14
+  s_df6acda7a73b90::t_1a8826af2a31f9 16
+  s_df6acda7a73b90::t_9fac36b03a2c6d 29
+  s_df6acda7a73b90::t_ce88fedc7d04f5 15,17
+.env.example
+  s_df6acda7a73b90::t_fc9ec06e8c35a2 9
+  s_df6acda7a73b90::t_133e61d84d20f0 8,10
+  s_df6acda7a73b90::t_a0dc647628bf44 11-14
+  s_df6acda7a73b90::t_11a5639113d598 15
+src/components/IntroTtsButton.tsx
+  s_df6acda7a73b90::t_9266737fe19cb0 73-74
+  s_df6acda7a73b90::t_27531a1b813b04 154
+  s_df6acda7a73b90::t_a9922e1ac86ed3 9-28,30,32-33,35,43,47,56-59,79-82,89-97,113,119,121,125-126,128,135
+  s_df6acda7a73b90::t_a02d892df2a29e 1,3-8,29,31,34,36-42,44-46,48,50-55,60-71,75-78,98-112,114-118,120,122,124,127,129-134,136-150,159-166
+  s_df6acda7a73b90::t_61356112610e46 2
+  s_df6acda7a73b90::t_16fcd52e19b6be 49,72
+  s_df6acda7a73b90::t_7cdf53c64296a6 151-153,155-157
+  s_df6acda7a73b90::t_56d59f74bce14c 158
+  s_df6acda7a73b90::t_6b819f74d4341d 83-88,123
+src/App.tsx
+  s_df6acda7a73b90::t_b35f5d0689e304 163
+  s_df6acda7a73b90::t_40c89c7ef59ecb 158,170
+.cursor/rules/ask-before-changing.mdc
+  s_df6acda7a73b90::t_0968ae417aef39 1-14
+src/lib/sanity.ts
+  s_df6acda7a73b90::t_9bf05c414a7aba 16-17
+src/components/Hero.tsx
+  s_df6acda7a73b90::t_0aa0414919210e 92-94
+  s_df6acda7a73b90::t_86bcfd4b51131f 2,10,17
+  s_df6acda7a73b90::t_50dc9e0b7bf259 95-97
+  s_df6acda7a73b90::t_e7b9aec4632a11 70-90,98
+  s_df6acda7a73b90::t_43743e87ebbc6d 3
+  s_df6acda7a73b90::t_5fe29e393b89d5 4
+src/index.css
+  s_df6acda7a73b90::t_f0272d416bb469 300-303
+  s_df6acda7a73b90::t_e90705b4f1ff58 304-307
+  s_df6acda7a73b90::t_0b173749597381 348,356
+  s_df6acda7a73b90::t_a378090488cbc4 256-260
+src/components/FeaturedWritingCard.tsx
+  s_df6acda7a73b90::t_91c7416107836e 37
+  s_df6acda7a73b90::t_964fef1786c2ea 13,17,23-36,46,51,57-58,60-61,70-71,73-74,77-86,89,102-111,116,119-142
+  s_df6acda7a73b90::t_72846238e9bd74 1-12,14-16,18-22,38-45,47-50,52-56,59,62-69,72,75-76,87-88,90-101,112-115,117-118,143-144
+scripts/run-with-nvm.sh
+  s_df6acda7a73b90::t_5225801a1e9656 59
+tsconfig.node.json
+  s_df6acda7a73b90::t_6bb3d1677b48ae 8,11
+src/components/Hero.css
+  s_df6acda7a73b90::t_1355ebe4e2031b 531
+  s_df6acda7a73b90::t_94217799cec139 225-228
+  s_df6acda7a73b90::t_f29167dfbca831 145,150,154
+  s_df6acda7a73b90::t_5e5fce10daf7cb 192,197,201
+  s_df6acda7a73b90::t_6d9914d69918dc 193-194,198,202-204,208
+  s_df6acda7a73b90::t_dd61a3a0c380ee 195-196,206-207
+  s_df6acda7a73b90::t_fd652da56c8a31 262,272,286-294
+  s_df6acda7a73b90::t_287610756bdf33 170,175,199-200,205,209-210,214
+  s_df6acda7a73b90::t_5c7ffd52d0898a 146
+  s_df6acda7a73b90::t_26b3e4cab4364c 229-235
+  s_df6acda7a73b90::t_6619f55c3c2307 135-144,148-149,151-153,155-159,161-168,177-191,211-213,215-224,369
+  s_df6acda7a73b90::t_8c8da7d7858108 261,270-271,273-275,280-282,284-285
+  s_df6acda7a73b90::t_842fe368f78053 263-265
+  s_df6acda7a73b90::t_308baccd215426 543-548,554-556
+  s_df6acda7a73b90::t_5b9989d7770ac6 169,172-174,176
+  s_df6acda7a73b90::t_5ba781a2f2089f 239,259-260,266-269,276-279,283,295-297,302
+  s_df6acda7a73b90::t_3a89cb007e33c1 549-553
+  s_df6acda7a73b90::t_66dc338c0150a7 147,160
+  s_df6acda7a73b90::t_e3f7ce6d10c81a 171
+  s_df6acda7a73b90::t_322b4d21bc90f3 236-238,240-258,298-301,303-364
+scripts/list-fish-voices.mjs
+  s_df6acda7a73b90::t_7979e819ba6c49 1-64
+src/components/ProjectPage.css
+  s_df6acda7a73b90::t_69a2ec2a74186a 6-13,15-51
+  h_a14969ac431535 14
+  s_df6acda7a73b90::t_e86136fbd8fe84 2
+  s_df6acda7a73b90::t_c747df4fff48f3 83,86,94-95
+src/lib/introCopy.json
+  s_df6acda7a73b90::t_d981af1af7917f 1,3
+  s_df6acda7a73b90::t_eecd93d3fa403e 2
+src/components/FeaturedProjectCard.tsx
+  s_df6acda7a73b90::t_6c4ca444604d1b 88
+  s_df6acda7a73b90::t_7162e4fea0e729 90-92
+  s_df6acda7a73b90::t_05a87b18c940e3 1,3-34,37-38,44-59,65-71,76-81,98-120
+  s_df6acda7a73b90::t_f392cf4bb66d93 87
+  s_df6acda7a73b90::t_4925251416448e 2,35-36,39-43,60-64,72-75,82-86,89,93-97
+src/lib/fishVoice.ts
+  s_df6acda7a73b90::t_95d7fa842d77ce 1-2
+  s_df6acda7a73b90::t_8b251bd41949b5 3-4,6-8,12-13,17-18,22-23
+  s_df6acda7a73b90::t_973c9b92ce08f3 5,9-11,14-16,19-21
+src/components/CmsPostPage.tsx
+  s_df6acda7a73b90::t_3d99a8a91ed2d0 383-395,409-411,427-440
+scripts/generate-voice-previews.mjs
+  s_df6acda7a73b90::t_98b739402d5de5 2,5,13-15,18-20,23-25,85,89
+  s_df6acda7a73b90::t_218273fd8d9db4 1,3-4,6-12,16-17,21-22,26-84,86-88,90-92
+package-lock.json
+  s_df6acda7a73b90::t_b7f2e7bdec3755 20,3834-3843
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "92e497a152889176b125831357068ec3a57cd94b",
+  "prompts": {},
+  "humans": {
+    "h_a14969ac431535": {
+      "author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_df6acda7a73b90": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "9b090afa-db85-4339-b42f-b47bcf6d5143",
+        "model": "grok-4.5"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
