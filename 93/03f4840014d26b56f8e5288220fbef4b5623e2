@@ -1,0 +1,20 @@
+AGENTS.md
+  s_e2f13830c08f36::t_6cef0c7d68dc05 3,5-8,10,12,14,16-18,20
+  s_e2f13830c08f36::t_ec19b11d9fb6b5 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "9303f4840014d26b56f8e5288220fbef4b5623e2",
+  "prompts": {},
+  "sessions": {
+    "s_e2f13830c08f36": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c0071b47-9083-44b0-a36a-39338416d109",
+        "model": "grok-4.5"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
