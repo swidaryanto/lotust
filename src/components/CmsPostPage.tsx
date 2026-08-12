@@ -380,19 +380,21 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   if (loading) {
     return (
       <article className="project-page">
-        <div className="project-surface project-surface--loading" role="status" aria-live="polite" aria-label="Loading content">
-          <div className="page-loading page-loading--surface">
-            <div className="page-loading-dot-matrix" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
+        <div className="project-page-inset">
+          <div className="project-surface project-surface--loading" role="status" aria-live="polite" aria-label="Loading content">
+            <div className="page-loading page-loading--surface">
+              <div className="page-loading-dot-matrix" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <p className="page-loading-text page-loading-text--on-surface">Loading the content</p>
             </div>
-            <p className="page-loading-text page-loading-text--on-surface">Loading the content</p>
           </div>
         </div>
       </article>
@@ -402,12 +404,14 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   if (!post) {
     return (
       <article className="project-page">
-        <button className="project-back" onClick={onBack}>
-          <BackArrowIcon />
-          Back to Projects
-        </button>
-        <div className="project-surface">
-          <p className="project-surface-message">Post not found or not published in Sanity Studio yet.</p>
+        <div className="project-page-inset">
+          <button className="project-back" onClick={onBack}>
+            <BackArrowIcon />
+            Back to Home
+          </button>
+          <div className="project-surface">
+            <p className="project-surface-message">Post not found or not published in Sanity Studio yet.</p>
+          </div>
         </div>
       </article>
     );
@@ -419,24 +423,30 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
 
   return (
     <article className="project-page">
-      <button className="project-back" onClick={onBack}>
-        <BackArrowIcon />
-        Back to Projects
-      </button>
+      <div className="project-page-inset">
+        <button className="project-back" onClick={onBack}>
+          <BackArrowIcon />
+          Back to Home
+        </button>
+      </div>
 
-      <div className="project-surface">
-        <header className="project-header">
+      <header className="project-header">
+        <div className="project-page-inset">
           <h1 className="project-title">{post.title}</h1>
           <span className="project-date">{formatDate(post.publishedAt)}</span>
-        </header>
+        </div>
+      </header>
 
-        <div className="project-content">
-          {post.subtitle && (
-            <section className="project-section">
-              <p>{post.subtitle}</p>
-            </section>
-          )}
-          <section className="project-section cms-post-body">{rendered}</section>
+      <div className="project-page-inset">
+        <div className="project-surface">
+          <div className="project-content">
+            {post.subtitle && (
+              <section className="project-section">
+                <p>{post.subtitle}</p>
+              </section>
+            )}
+            <section className="project-section cms-post-body">{rendered}</section>
+          </div>
         </div>
       </div>
 

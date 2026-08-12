@@ -10,7 +10,7 @@ export default function PromoVisibility({ onBack }: PromoVisibilityProps) {
         <article className="project-page">
             <button className="project-back" onClick={onBack}>
                 <BackArrowIcon />
-                Back to Projects
+                Back to Home
             </button>
 
             <header className="project-header">

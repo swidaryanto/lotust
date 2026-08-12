@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Hero from './components/Hero';
 import BackArrowIcon from './components/BackArrowIcon';
 import MedusaeBackground from './components/MedusaeBackground';
+import './components/PageShell.css';
 
 const VALID_TABS = new Set(['home']);
 const DEFAULT_DOCUMENT_TITLE = 'Septian Widaryanto - Design & Development Portfolio';
@@ -137,7 +138,7 @@ function App() {
             style={{ marginBottom: '2rem' }}
           >
             <BackArrowIcon />
-            Back to Projects
+          Back to Home
           </button>
           <ComingSoon />
         </div>
@@ -148,10 +149,7 @@ function App() {
   };
 
   return (
-    <div
-      className={runEntryMotion ? 'app-entry' : undefined}
-      style={{ minHeight: '100vh' }}
-    >
+    <div style={{ minHeight: '100vh' }}>
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {routeAnnouncement}
       </div>
@@ -165,29 +163,29 @@ function App() {
         />
       )}
       {currentPage && (
-        <main
-          id="main-content"
-          className={`${runEntryMotion ? 'container entry-block entry-content' : 'container'} container-home container-project`}
-          style={{ paddingTop: '3rem' }}
-        >
-          <Suspense fallback={(
-            <div className="page-loading" role="status" aria-live="polite" aria-label="Loading content">
-              <div className="page-loading-dot-matrix" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-              <p className="page-loading-text">Loading the content</p>
-            </div>
-          )}>
-            {renderContent()}
-          </Suspense>
-        </main>
+        <section className="landing-hero">
+          <div className="page-shell">
+            <main id="main-content" className="page-main page-main--article">
+              <Suspense fallback={(
+                <div className="page-loading" role="status" aria-live="polite" aria-label="Loading content">
+                  <div className="page-loading-dot-matrix" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <p className="page-loading-text">Loading the content</p>
+                </div>
+              )}>
+                {renderContent()}
+              </Suspense>
+            </main>
+          </div>
+        </section>
       )}
     </div>
   );

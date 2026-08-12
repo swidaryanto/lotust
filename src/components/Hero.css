@@ -1,20 +1,47 @@
-.landing-hero {
+.page-aside-intro {
     position: relative;
-    z-index: 1;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 125px 24px 48px;
-    box-sizing: border-box;
-}
-
-.landing-stack {
-    width: 100%;
-    max-width: 661px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
+    gap: 20px;
+}
+
+.page-aside-intro-copy {
+    display: flex;
+    flex-direction: column;
+}
+
+.aside-product-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    margin: 0;
+    margin-top: 10px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 999px;
+    background: #f2f2f3;
+    color: #1f2124;
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow:
+        0 0 0 1px #e0e2e5,
+        0 1px 2px #1018280d;
+    transition:
+        background-color 150ms ease,
+        transform 150ms ease;
+}
+
+.aside-product-btn:hover {
+    background: #f4f5f6;
+}
+
+.aside-product-btn:active {
+    transform: scale(0.96);
 }
 
 .portfolio-nav {
@@ -37,10 +64,10 @@
 .nav-item {
     position: relative;
     font-family: var(--font-sans);
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 500;
     line-height: 1.83;
-    color: #ffffff;
+    color: #1f2124;
     background: none;
     border: none;
     padding: 0;
@@ -65,9 +92,9 @@
     height: 3px;
     background: linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0.72) 0%,
-        #ffffff 50%,
-        rgba(255, 255, 255, 0.72) 100%
+        rgba(31, 33, 36, 0.45) 0%,
+        #1f2124 50%,
+        rgba(31, 33, 36, 0.45) 100%
     );
     background-size: 200% 100%;
     transform-origin: center;
@@ -111,8 +138,8 @@
     justify-content: center;
     padding: 2px 8px;
     border-radius: 24px;
-    background: #ffffff;
-    color: #06428e;
+    background: #1f2124;
+    color: #f5f5f5;
     font-family: var(--font-sans);
     font-size: 10px;
     font-weight: 700;
@@ -120,22 +147,8 @@
     white-space: nowrap;
 }
 
-.intro-card {
-    position: relative;
-    width: 100%;
-    border-radius: 24px;
-    overflow: clip;
-    isolation: isolate;
-    background-color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 4px 16px rgba(15, 42, 78, 0.10);
-    box-sizing: border-box;
-}
-
 .intro-tts-button {
-    position: absolute;
-    top: 14px;
-    right: 14px;
+    position: relative;
     z-index: 3;
     width: 36px;
     height: 36px;
@@ -362,39 +375,18 @@
     transform: translate(1px, -1px);
 }
 
-.intro-card-content {
-    position: relative;
-    z-index: 1;
-    padding: 32px;
-    padding-right: 56px;
-    box-sizing: border-box;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .intro-card {
-        transition:
-            transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
-            box-shadow 220ms ease;
-    }
-
-    .intro-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 24px rgba(15, 42, 78, 0.16);
-    }
-}
-
 .intro-paragraph {
     margin: 0;
     color: #6b7280;
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 400;
     line-height: 1.83;
 }
 
 .intro-title {
     margin-bottom: 1.83em;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 400;
 }
 
@@ -402,7 +394,7 @@
     margin-bottom: 0;
 }
 
-.intro-card a,
+.page-aside-intro-copy a,
 .hypefast-link {
     position: relative;
     display: inline-block;
@@ -410,7 +402,7 @@
     text-decoration: none;
 }
 
-.intro-card a:hover,
+.page-aside-intro-copy a:hover,
 .hypefast-link:hover {
     opacity: 0.72;
 }
@@ -443,15 +435,6 @@
 }
 
 @media (max-width: 768px) {
-    .landing-hero {
-        padding: 72px 20px 40px;
-        align-items: flex-start;
-    }
-
-    .landing-stack {
-        gap: 20px;
-    }
-
     .portfolio-nav {
         width: 100%;
         justify-content: space-between;
@@ -479,10 +462,10 @@
         justify-content: center;
         margin-left: auto;
         padding: 0;
-        border: 1px solid rgba(255, 255, 255, 0.5);
+        border: 1px solid rgba(31, 33, 36, 0.18);
         border-radius: 12px;
-        background: rgba(255, 255, 255, 0.12);
-        color: #ffffff;
+        background: rgba(31, 33, 36, 0.04);
+        color: #1f2124;
         cursor: pointer;
         transition: transform 160ms ease-out, background-color 160ms ease-out;
     }
@@ -492,7 +475,7 @@
     }
 
     .mobile-menu-toggle:hover {
-        background: rgba(255, 255, 255, 0.2);
+        background: rgba(31, 33, 36, 0.08);
     }
 
     .mobile-menu-icon {
@@ -523,17 +506,12 @@
     }
 
     .nav-item {
-        font-size: 16px;
-    }
-
-    .intro-card-content {
-        padding: 24px;
-        padding-right: 52px;
+        font-size: 13px;
     }
 
     .intro-paragraph,
     .intro-title {
-        font-size: 14px;
+        font-size: 12px;
         line-height: 1.7;
     }
 
