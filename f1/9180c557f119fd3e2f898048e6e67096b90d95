@@ -1,0 +1,35 @@
+AGENTS.md
+  s_e0696c870b32f3::t_74ad569a606ff9 3-6
+  s_af6e914e974424::t_8f558b8110955f 10-11,14
+src/components/HomeShowcase.css
+  s_af6e914e974424::t_3b3e89672397e2 124-127
+src/components/ProjectPage.css
+  s_af6e914e974424::t_5f3200fac6f202 102,107,113,119,134,142,144,150,152
+  s_af6e914e974424::t_7e1c1f3ed6d330 313,317,323-324
+.cursor/rules/pr-new-branch.mdc
+  s_af6e914e974424::t_f42df158dcb5ed 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "f19180c557f119fd3e2f898048e6e67096b90d95",
+  "prompts": {},
+  "sessions": {
+    "s_af6e914e974424": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "f3655e12-3d36-479e-941a-2d090d292a4b",
+        "model": "default"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    },
+    "s_e0696c870b32f3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c55d553e-283e-4c86-a2f3-81059b85e06d",
+        "model": "grok-4.5"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
