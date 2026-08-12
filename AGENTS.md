@@ -1,11 +1,17 @@
 # AGENTS.md
 
+## Communication
+
+Default: caveman lite (see `.cursor/rules/caveman.mdc`). Terse replies, less token waste. Off: `stop caveman` / `normal mode`.
+
 ## Git (PR only)
 
 - Never `git push origin main`
-- Branch from latest `main`, commit on branch, push branch, open PR in GitHub UI
+- **Every PR = new branch.** Do not reuse an old feature branch for a new change set.
+- Branch from latest `main`, commit on that new branch, push branch, open PR in GitHub UI
 - After push: stop, share PR link
 - "create new branch" → create branch only, then wait
+- "create PR" / `push to gh` → make sure work is on a fresh task branch first, then push + PR
 
 ## Keyword: `push to gh`
 

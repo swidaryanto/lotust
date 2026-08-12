@@ -99,24 +99,24 @@
 
 .project-title {
     font-family: var(--font-sans);
-    font-size: 22px;
+    font-size: 16px;
     font-weight: 600;
     color: #1f2124;
     margin-bottom: 0.5rem;
     letter-spacing: -0.02em;
-    line-height: 1.35;
+    line-height: 1.45;
     text-wrap: balance;
 }
 
 @media (max-width: 480px) {
     .project-title {
-        font-size: 18px;
+        font-size: 14px;
     }
 }
 
 .project-date {
     display: inline-block;
-    font-size: 12.5px;
+    font-size: 12px;
     color: #9a9da3;
     opacity: 1;
 }
@@ -131,7 +131,7 @@
 }
 
 .project-section h2 {
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--color-text-primary);
     margin-bottom: 0.75rem;
@@ -139,17 +139,17 @@
 }
 
 .project-section p {
-    font-size: 15px;
+    font-size: 14px;
     color: var(--color-text-secondary);
-    line-height: 1.7;
+    line-height: 1.83;
     margin-bottom: 0.75rem;
 }
 
 .project-section ul,
 .project-section ol {
-    font-size: 15px;
+    font-size: 14px;
     color: var(--color-text-secondary);
-    line-height: 1.7;
+    line-height: 1.83;
     padding-left: 1.25rem;
     margin-top: 0.5rem;
     text-align: left;
@@ -310,17 +310,18 @@
 
 @media (max-width: 768px) {
     .project-date {
-        font-size: 13px;
+        font-size: 11px;
     }
 
     .project-section h2 {
-        font-size: 14px;
+        font-size: 12px;
     }
 
     .project-section p,
     .project-section ul,
     .project-section ol {
-        font-size: 15px;
+        font-size: 12px;
+        line-height: 1.7;
     }
 
     .cms-lightbox {

@@ -1,0 +1,17 @@
+---
+description: Always create a fresh branch before opening a PR in this repo
+alwaysApply: true
+---
+
+# New branch for every PR
+
+When creating or preparing a pull request in **lotust**:
+
+1. **Always create a new branch** from latest `main` (or from current work onto a newly named branch). Do not open a PR from an old/reused feature branch if the task is a new change set.
+2. Never commit or push directly to `main`.
+3. Name branch for the task (e.g. `feat/…`, `fix/…`).
+4. Commit on that new branch → push that branch → open PR.
+5. If user says only **"create new branch"** → create branch, then **wait** (no commit/push/PR until asked).
+6. If user asks for **PR** / **`push to gh`** → ensure work is on a **new** dedicated branch first, then push + open PR.
+
+Do not attach unrelated leftover commits from a previous branch unless the user explicitly wants that.

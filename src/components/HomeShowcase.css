@@ -121,6 +121,10 @@
   .showcase-item {
     padding: 32px 24px;
   }
+
+  .showcase-item-desc {
+    display: none;
+  }
 }
 
 @media (min-width: 900px) {
