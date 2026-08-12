@@ -1,0 +1,107 @@
+/* Shared BUI-style page panel above stripe canvas */
+
+.landing-hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.page-shell {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--page, #fafafb);
+  box-shadow: 0 0 0 1px var(--line, #ecedef);
+  box-sizing: border-box;
+}
+
+.page-shell-grid {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 48px);
+}
+
+.page-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 40px 28px 32px;
+  border-bottom: 1px dashed var(--line, #ecedef);
+  box-sizing: border-box;
+}
+
+.page-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 32px 0 48px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Full-width article inside shell (no aside) */
+.page-main--article {
+  padding: 40px 0 64px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 900px) {
+  .landing-hero {
+    padding: 0;
+  }
+
+  .page-shell {
+    min-height: 100vh;
+  }
+
+  .page-shell-grid {
+    display: grid;
+    grid-template-columns: 288px minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  .page-aside {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    gap: 32px;
+    padding: clamp(2.5rem, 8vh, 5rem) 28px 40px;
+    border-bottom: 0;
+    border-right: 1px dashed var(--line, #ecedef);
+  }
+
+  .page-main {
+    padding: 40px 0 64px;
+    gap: 0;
+  }
+
+  .page-main--article {
+    padding: 48px 0 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-hero {
+    padding: 16px;
+  }
+
+  .page-aside {
+    padding: 28px 20px 24px;
+    gap: 20px;
+  }
+
+  .page-main {
+    padding: 24px 0 40px;
+  }
+
+  .page-main--article {
+    padding: 28px 0 48px;
+  }
+}

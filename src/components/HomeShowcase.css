@@ -1,0 +1,131 @@
+.home-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+.home-showcase--loading {
+  min-height: 160px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
+}
+
+.home-showcase-loading-text {
+  margin: 0;
+  color: #9a9da3;
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+/*
+  BUI pattern: section has px-8 py-10 + full-width border-b dashed.
+  Content (title + surface) is inset; the dash spans the whole column.
+*/
+.showcase-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: 2rem;
+  padding: 40px 32px;
+  border-bottom: 1px dashed var(--line, #ecedef);
+  box-sizing: border-box;
+}
+
+.showcase-item-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+}
+
+.showcase-item-heading {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.showcase-item-index {
+  flex-shrink: 0;
+  color: #9a9da3;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.showcase-item-title {
+  margin: 0;
+  color: #1f2124;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.showcase-item-desc {
+  margin: 0;
+  color: #9a9da3;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.showcase-item-surface {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 220px;
+  padding: 28px 24px;
+  border: none;
+  border-radius: 14px;
+  background: #f1f2f3;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: 0 0 0 1px var(--line, #ecedef);
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.showcase-item-surface:hover {
+  background: #eceeef;
+}
+
+.showcase-item-surface:active {
+  transform: scale(0.995);
+}
+
+.showcase-item-surface-label {
+  max-width: 28ch;
+  color: #62656b;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 899px) {
+  .showcase-item {
+    padding: 32px 24px;
+  }
+}
+
+@media (min-width: 900px) {
+  .showcase-item-surface {
+    min-height: 272px;
+    padding: 40px 32px;
+  }
+}

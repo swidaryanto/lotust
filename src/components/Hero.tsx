@@ -1,7 +1,5 @@
-import { useState } from 'react';
-import FeaturedProjectCard from './FeaturedProjectCard';
-import FeaturedWritingCard from './FeaturedWritingCard';
-import IntroTtsButton from './IntroTtsButton';
+import HomeShowcase from './HomeShowcase';
+import './PageShell.css';
 import './Hero.css';
 
 interface HeroProps {
@@ -12,65 +10,16 @@ interface HeroProps {
 }
 
 export default function Hero({
-    activeTab,
-    onTabChange,
     onPageChange,
     runEntryMotion = false,
 }: HeroProps) {
-    const [menuOpen, setMenuOpen] = useState(false);
-
     return (
         <section className="landing-hero">
-            <div className="landing-stack">
-                <nav
-                    className={runEntryMotion ? 'portfolio-nav entry-block entry-nav' : 'portfolio-nav'}
-                    aria-label="Primary"
-                >
-                    <button
-                        type="button"
-                        className="mobile-menu-toggle"
-                        aria-expanded={menuOpen}
-                        aria-controls="portfolio-nav-links"
-                        onClick={() => setMenuOpen((isOpen) => !isOpen)}
-                    >
-                        <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
-                        <span aria-hidden="true" className="mobile-menu-icon">
-                            <span />
-                            <span />
-                            <span />
-                        </span>
-                    </button>
-
-                    <div
-                        id="portfolio-nav-links"
-                        className={`portfolio-nav-links${menuOpen ? ' is-open' : ''}`}
-                    >
-                        <button
-                            className={`nav-item ${activeTab === 'home' ? 'active' : ''}`}
-                            onClick={() => {
-                                onTabChange('home');
-                                setMenuOpen(false);
-                            }}
-                            aria-current={activeTab === 'home' ? 'page' : undefined}
-                        >
-                            Home
-                        </button>
-                        <button type="button" className="nav-item nav-item-soon" disabled aria-disabled="true">
-                            <span className="nav-item-label">Resume</span>
-                            <span className="nav-soon-pill">(coming soon)</span>
-                        </button>
-                        <button type="button" className="nav-item nav-item-soon" disabled aria-disabled="true">
-                            <span className="nav-item-label">AI Product</span>
-                            <span className="nav-soon-pill">(coming soon)</span>
-                        </button>
-                    </div>
-                </nav>
-
-                {activeTab === 'home' && (
-                    <>
-                        <div className={runEntryMotion ? 'intro-card entry-block entry-intro' : 'intro-card'}>
-                            <IntroTtsButton />
-                            <div className="intro-card-content">
+            <div className="page-shell">
+                <div className="page-shell-grid">
+                    <aside className="page-aside">
+                        <div className={runEntryMotion ? 'page-aside-intro entry-block entry-intro' : 'page-aside-intro'}>
+                            <div className="page-aside-intro-copy">
                                 <h1 className="intro-paragraph intro-title">
                                     Hej! I&apos;m Septian, a Senior Product Designer at{' '}
                                     <a
@@ -88,15 +37,38 @@ export default function Hero({
                                     After ~2 years on Retool, I moved us to our own stack, saving ~$4K/year.
                                 </p>
                             </div>
+                            <button
+                                type="button"
+                                className="aside-product-btn"
+                                onClick={() => {
+                                    document.getElementById('main-content')?.scrollIntoView({
+                                        behavior: 'smooth',
+                                        block: 'start',
+                                    });
+                                }}
+                            >
+                                Product
+                                <svg
+                                    width="13"
+                                    height="13"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </button>
                         </div>
-                        <div className={runEntryMotion ? 'project-card-entry entry-block entry-project' : 'project-card-entry'}>
-                            <FeaturedProjectCard onPageChange={onPageChange} />
-                        </div>
-                        <div className={runEntryMotion ? 'project-card-entry entry-block entry-writing' : 'project-card-entry'}>
-                            <FeaturedWritingCard onPageChange={onPageChange} />
-                        </div>
-                    </>
-                )}
+                    </aside>
+
+                    <main className="page-main" id="main-content">
+                        <HomeShowcase onPageChange={onPageChange} />
+                    </main>
+                </div>
             </div>
         </section>
     );

@@ -7,6 +7,12 @@
   --color-text-secondary: #555555;
   --color-border: #e6e6e6;
 
+  /* Beautiful UI-style diagonal stripe canvas + page shell */
+  --stripe-bg: #f5f5f5;
+  --stripe: #49494913;
+  --page: #fafafb;
+  --line: #ecedef;
+
   --focus-ring-color: #5c5ef4;
   --focus-ring-width: 1px;
   --focus-ring-offset: 6px;
@@ -24,7 +30,7 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: #6eb0e8;
+  background-color: var(--stripe-bg);
   color: var(--color-text-primary);
   line-height: 1.6;
   font-size: 15px;
@@ -35,8 +41,8 @@ body {
 }
 
 body.landing-page {
-  background-color: #6eb0e8;
-  color: #ffffff;
+  background-color: var(--stripe-bg);
+  color: var(--color-text-primary);
 }
 
 body::before {
@@ -99,6 +105,8 @@ body::before {
     --color-text-primary: #cfd4db;
     --color-text-secondary: #a8afb8;
     --color-border: rgba(255, 255, 255, 0.18);
+    --stripe-bg: #1b1c1e;
+    --stripe: #ffffff0e;
   }
 
   body[data-theme='dark'] h1,
@@ -200,27 +208,29 @@ button.sc-item:focus-visible,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-color: #6eb0e8;
-  background-image:
-    linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.2) 0%,
-      rgba(255, 255, 255, 0.2) 100%
-    ),
-    url('/portfolio-background.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-color: var(--stripe-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0,
+    transparent 7px,
+    var(--stripe) 7px,
+    var(--stripe) 8px
+  );
+  background-attachment: fixed;
 }
 
 .medusae-background--dark {
-  background-image:
-    linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.35) 0%,
-      rgba(255, 255, 255, 0.12) 100%
-    ),
-    url('/portfolio-background.png');
+  --stripe-bg: #1b1c1e;
+  --stripe: #ffffff0e;
+  background-color: var(--stripe-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0,
+    transparent 7px,
+    var(--stripe) 7px,
+    var(--stripe) 8px
+  );
+  background-attachment: fixed;
 }
 
 #root > div > *:not(.medusae-background):not(.peerpush-badge) {
@@ -345,7 +355,7 @@ body[data-theme='dark'] a {
 
 .page-loading-text {
   margin: 0;
-  color: #ffffff;
+  color: var(--color-text-secondary);
   font-size: 14px;
   letter-spacing: 0.01em;
 }
@@ -353,7 +363,7 @@ body[data-theme='dark'] a {
 .page-loading-dot-matrix {
   --dot-size: 2px;
   --dot-gap: 2px;
-  --dot-color: #ffffff;
+  --dot-color: #1f2124;
   display: grid;
   grid-template-columns: repeat(2, var(--dot-size));
   grid-template-rows: repeat(4, var(--dot-size));
@@ -385,6 +395,13 @@ body[data-theme='dark'] a {
   19%, 44% {
     opacity: 1;
   }
+}
+
+body[data-theme='dark'] {
+  --stripe-bg: #1b1c1e;
+  --stripe: #ffffff0e;
+  --page: #17181a;
+  --line: #2e3033;
 }
 
 body[data-theme='dark'] .page-loading-dot-matrix {
