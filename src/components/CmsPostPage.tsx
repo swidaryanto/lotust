@@ -2,6 +2,7 @@ import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState }
 import { hasSanityConfig, sanityClient, urlFor } from '../lib/sanity';
 import PromoVisibility from './PromoVisibility';
 import BackArrowIcon from './BackArrowIcon';
+import PageLoading from './PageLoading';
 import './ProjectPage.css';
 
 interface CmsPostPageProps {
@@ -381,21 +382,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
     return (
       <article className="project-page">
         <div className="project-page-inset">
-          <div className="project-surface project-surface--loading" role="status" aria-live="polite" aria-label="Loading content">
-            <div className="page-loading page-loading--surface">
-              <div className="page-loading-dot-matrix" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-              <p className="page-loading-text page-loading-text--on-surface">Loading the content</p>
-            </div>
-          </div>
+          <PageLoading />
         </div>
       </article>
     );
@@ -423,13 +410,6 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
 
   return (
     <article className="project-page">
-      <div className="project-page-inset">
-        <button className="project-back" onClick={onBack}>
-          <BackArrowIcon />
-          Back to Home
-        </button>
-      </div>
-
       <header className="project-header">
         <div className="project-page-inset">
           <h1 className="project-title">{post.title}</h1>
@@ -448,6 +428,11 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
             <section className="project-section cms-post-body">{rendered}</section>
           </div>
         </div>
+
+        <button className="project-back project-back--after" onClick={onBack}>
+          <BackArrowIcon />
+          Back to Home
+        </button>
       </div>
 
       {activeImageBlock && activeImageUrl && (

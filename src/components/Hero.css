@@ -10,6 +10,22 @@
     flex-direction: column;
 }
 
+.aside-link-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.aside-link-label {
+    color: #6b7280;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+}
+
 .aside-product-btn {
     align-self: flex-start;
     display: inline-flex;
@@ -17,7 +33,6 @@
     gap: 6px;
     height: 28px;
     margin: 0;
-    margin-top: 10px;
     padding: 0 10px;
     border: none;
     border-radius: 999px;
@@ -28,20 +43,33 @@
     font-weight: 500;
     line-height: 1;
     cursor: pointer;
+    text-decoration: none;
     box-shadow:
         0 0 0 1px #e0e2e5,
         0 1px 2px #1018280d;
     transition:
-        background-color 150ms ease,
-        transform 150ms ease;
-}
-
-.aside-product-btn:hover {
-    background: #f4f5f6;
+        background-color 150ms ease-out,
+        color 150ms ease-out,
+        box-shadow 150ms ease-out,
+        transform 150ms ease-out;
 }
 
 .aside-product-btn:active {
     transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .aside-product-btn:hover {
+        background: #e7e9eb;
+        box-shadow:
+            0 0 0 1px #d5d7db,
+            0 1px 2px #1018280d;
+        transform: translateY(-1px);
+    }
+
+    .aside-product-btn:active {
+        transform: scale(0.96);
+    }
 }
 
 .portfolio-nav {
@@ -379,14 +407,14 @@
     margin: 0;
     color: #6b7280;
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 1.83;
 }
 
 .intro-title {
     margin-bottom: 1.83em;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
 }
 
