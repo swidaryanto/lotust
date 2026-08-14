@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Hero from './components/Hero';
 import BackArrowIcon from './components/BackArrowIcon';
 import MedusaeBackground from './components/MedusaeBackground';
+import PageLoading from './components/PageLoading';
 import './components/PageShell.css';
 
 const VALID_TABS = new Set(['home']);
@@ -166,21 +167,7 @@ function App() {
         <section className="landing-hero">
           <div className="page-shell">
             <main id="main-content" className="page-main page-main--article">
-              <Suspense fallback={(
-                <div className="page-loading" role="status" aria-live="polite" aria-label="Loading content">
-                  <div className="page-loading-dot-matrix" aria-hidden="true">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-                  <p className="page-loading-text">Loading the content</p>
-                </div>
-              )}>
+              <Suspense fallback={<PageLoading />}>
                 {renderContent()}
               </Suspense>
             </main>

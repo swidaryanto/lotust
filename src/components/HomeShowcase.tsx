@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { hasSanityConfig, sanityClient } from '../lib/sanity';
+import PageLoading from './PageLoading';
 import './HomeShowcase.css';
 
 interface HomeShowcaseProps {
@@ -114,11 +115,7 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
   }, []);
 
   if (isLoading) {
-    return (
-      <div className="home-showcase home-showcase--loading" role="status" aria-live="polite">
-        <p className="home-showcase-loading-text">Loading content…</p>
-      </div>
-    );
+    return <PageLoading className="home-showcase-loading" />;
   }
 
   if (!items.length) return null;

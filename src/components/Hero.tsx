@@ -37,31 +37,25 @@ export default function Hero({
                                     After ~2 years on Retool, I moved us to our own stack, saving ~$4K/year.
                                 </p>
                             </div>
-                            <button
-                                type="button"
-                                className="aside-product-btn"
-                                onClick={() => {
-                                    document.getElementById('main-content')?.scrollIntoView({
-                                        behavior: 'smooth',
-                                        block: 'start',
-                                    });
-                                }}
-                            >
-                                Product
-                                <svg
-                                    width="13"
-                                    height="13"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2.2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    aria-hidden="true"
+                            <div className="aside-link-row">
+                                <span className="aside-link-label">Find me at</span>
+                                <a
+                                    className="aside-product-btn"
+                                    href="https://www.linkedin.com/in/mseptianwidaryanto/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                 >
-                                    <path d="M5 12h14M13 6l6 6-6 6" />
-                                </svg>
-                            </button>
+                                    LinkedIn
+                                </a>
+                                <a
+                                    className="aside-product-btn"
+                                    href="https://github.com/swidaryanto"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Github
+                                </a>
+                            </div>
                         </div>
                     </aside>
 
