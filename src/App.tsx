@@ -167,7 +167,7 @@ function App() {
         <section className="landing-hero">
           <div className="page-shell">
             <main id="main-content" className="page-main page-main--article">
-              <Suspense fallback={<PageLoading />}>
+              <Suspense fallback={<PageLoading className="page-loading--article" />}>
                 {renderContent()}
               </Suspense>
             </main>

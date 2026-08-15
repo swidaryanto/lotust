@@ -348,8 +348,11 @@ body[data-theme='dark'] a {
   gap: 10px;
 }
 
-.page-loading--page {
-  min-height: 56vh;
+.page-loading--page,
+.page-loading--article {
+  width: 100%;
+  min-height: calc(100dvh - 96px);
+  margin: 0;
 }
 
 .page-loading-text {

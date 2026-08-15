@@ -29,12 +29,32 @@ export default function Hero({
                                         rel="noopener noreferrer"
                                     >
                                         Hypefast
-                                    </a>{' '}
-                                    focused on B2B SaaS, Operational apps, and D2C commerce, and Internal Platform.
+                                    </a>
+                                    . I design and build Melaka Internal Platform as Design Engineer, alongside Product Design.
                                 </h1>
                                 <p className="intro-paragraph">
-                                    Currently, I&apos;m building Melaka Internal Platform as Design Engineer (alongside Product Design).
-                                    After ~2 years on Retool, I moved us to our own stack, saving ~$4K/year.
+                                    Previously I designed at{' '}
+                                    <a
+                                        href="https://pasarpolis.io/"
+                                        className="hypefast-link"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        PasarPolis
+                                    </a>
+                                    , an insurtech company in Indonesia, for 60k+ insurance agents, and at{' '}
+                                    <a
+                                        href="https://manuva.com/id"
+                                        className="hypefast-link"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Manuva
+                                    </a>
+                                    .
+                                </p>
+                                <p className="intro-paragraph">
+                                    I like shipping operational software with care for craft and details.
                                 </p>
                             </div>
                             <div className="aside-link-row">
