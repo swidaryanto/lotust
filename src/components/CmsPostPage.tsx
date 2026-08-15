@@ -379,13 +379,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   if (shouldFallbackToStaticPromo) return <PromoVisibility onBack={onBack} />;
 
   if (loading) {
-    return (
-      <article className="project-page">
-        <div className="project-page-inset">
-          <PageLoading />
-        </div>
-      </article>
-    );
+    return <PageLoading className="page-loading--article" />;
   }
 
   if (!post) {
