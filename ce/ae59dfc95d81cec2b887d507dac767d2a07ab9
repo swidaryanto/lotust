@@ -1,0 +1,31 @@
+src/components/Hero.css
+  s_af6e914e974424::t_8d5fa9f73d4537 428-430
+  s_af6e914e974424::t_c4293121b3ff5a 431,433-434,437-441
+src/components/CmsPostPage.tsx
+  s_af6e914e974424::t_50869eb4d8bcef 382
+src/index.css
+  s_af6e914e974424::t_2ebf2b23c89a88 351-355
+src/App.tsx
+  s_af6e914e974424::t_4dfac7d7ededa6 170
+src/components/Hero.tsx
+  s_af6e914e974424::t_9df4c2bab3b418 45
+  s_af6e914e974424::t_ccda63addbeacd 32-33,36-44,46-57
+src/components/PageShell.css
+  s_af6e914e974424::t_c6d65cc973b236 92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "ceae59dfc95d81cec2b887d507dac767d2a07ab9",
+  "prompts": {},
+  "sessions": {
+    "s_af6e914e974424": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "f3655e12-3d36-479e-941a-2d090d292a4b",
+        "model": "default"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
