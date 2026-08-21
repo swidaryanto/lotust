@@ -13,6 +13,7 @@ interface ShowcaseItem {
   title: string;
   description: string;
   page: string;
+  preview?: boolean;
 }
 
 interface CmsPost {
@@ -50,6 +51,9 @@ const FALLBACK_ITEMS: ShowcaseItem[] = [
 const padIndex = (n: number) => String(n).padStart(2, '0');
 
 const PINNED_FIRST_SLUG = 'aligning-ui-to-user-expectations-to-increase-conversion-rate';
+const PREVIEW_BY_TITLE = /4k|retool/i;
+const PREVIEW_SRC = '/showcase/melaka-internal-tools.mp4';
+const PREVIEW_POSTER = '/showcase/melaka-internal-tools.jpg';
 
 const sortWithPinnedFirst = (posts: CmsPost[]) => {
   const pinned = posts.filter((post) => post.slug === PINNED_FIRST_SLUG);
@@ -99,6 +103,7 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
               title: post.title as string,
               description: post.subtitle || post.category || 'Post',
               page: `cms-post:${post.slug}`,
+              preview: PREVIEW_BY_TITLE.test(post.title as string),
             })),
         );
       })
@@ -134,11 +139,31 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
 
           <button
             type="button"
-            className="showcase-item-surface"
+            className={item.preview ? 'showcase-item-surface showcase-item-surface--media' : 'showcase-item-surface'}
             onClick={() => onPageChange?.(item.page)}
             aria-label={`Open ${item.title}`}
           >
-            <span className="showcase-item-surface-label">{item.title}</span>
+            {item.preview ? (
+              <>
+                <img
+                  className="showcase-item-media-poster"
+                  src={PREVIEW_POSTER}
+                  alt=""
+                />
+                <video
+                  className="showcase-item-media"
+                  src={PREVIEW_SRC}
+                  poster={PREVIEW_POSTER}
+                  muted
+                  loop
+                  playsInline
+                  autoPlay
+                  preload="metadata"
+                />
+              </>
+            ) : (
+              <span className="showcase-item-surface-label">{item.title}</span>
+            )}
           </button>
         </article>
       ))}
