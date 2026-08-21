@@ -1,0 +1,27 @@
+src/components/HomeShowcase.css
+  s_af6e914e974424::t_f1f41bf37a0467 115-143
+  s_af6e914e974424::t_b3c8f09281f326 76
+  s_af6e914e974424::t_0e46392e8c8298 159-162
+src/components/HomeShowcase.tsx
+  s_af6e914e974424::t_2978fc323cb9ee 16
+  s_af6e914e974424::t_6bc79df6ab8cdd 55-56
+  s_af6e914e974424::t_42090de9fbcc65 106
+  s_af6e914e974424::t_2297e66c248ec6 142,146-166
+  s_af6e914e974424::t_da77fee190a239 54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "ef4e2405961aa4c8f72df2bc853e71414be3f360",
+  "prompts": {},
+  "sessions": {
+    "s_af6e914e974424": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "f3655e12-3d36-479e-941a-2d090d292a4b",
+        "model": "default"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
