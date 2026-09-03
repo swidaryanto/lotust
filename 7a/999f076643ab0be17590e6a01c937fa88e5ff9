@@ -1,0 +1,90 @@
+src/components/Hero.css
+  s_f5ba92a471b17a::t_9577014fbdb38a 22
+  s_f5ba92a471b17a::t_a6d20b758c04c9 423
+src/components/Hero.tsx
+  h_a14969ac431535 33,36,57,61,64-69
+  s_f5ba92a471b17a::t_1977a8475fca3a 24,62-63
+src/components/HomeShowcase.css
+  s_257f3e3e1592ed::t_0e0eeeb75fffaf 467-474
+  s_257f3e3e1592ed::t_1d6521c4f29733 141,151-154,156-161
+  s_f5ba92a471b17a::t_21c7ecb96289ca 164-177
+  s_257f3e3e1592ed::t_7471c1f70f0c53 584
+  s_257f3e3e1592ed::t_9dc7ec36862bfd 475,489-491
+  s_257f3e3e1592ed::t_ce1745d6fd99cd 350
+  s_257f3e3e1592ed::t_4f0126b6ed651c 120,129-140,144-145,148-150,162-163,178-183,188,193,453-461,492-493
+  s_257f3e3e1592ed::t_065a5d3ab7cf6f 123,127
+  s_257f3e3e1592ed::t_4e85f0ed050641 128
+  s_257f3e3e1592ed::t_eff4f8edd1a58c 194-221,224-253,258-266
+  s_257f3e3e1592ed::t_5aaa2a5f379fe4 443-452
+  s_f5ba92a471b17a::t_70f71e3b820e5c 476-488
+  s_257f3e3e1592ed::t_75b08e85f4eab0 462-466
+  s_257f3e3e1592ed::t_76542adb1c751d 577-581
+  s_257f3e3e1592ed::t_b941321bbc672a 331
+  s_257f3e3e1592ed::t_3851c4a9c2bdf1 329,336,339-340,342,347,349
+  s_f5ba92a471b17a::t_185a325b29bc2a 526-530
+  s_257f3e3e1592ed::t_2b629315d4bc97 267-312,323-327
+  s_257f3e3e1592ed::t_8d9ec7c7d55f4b 383,385-388
+  s_257f3e3e1592ed::t_8403bba406b7df 142-143,146
+  s_f5ba92a471b17a::t_cb7c2939333a38 254-257
+  s_257f3e3e1592ed::t_b11c402387ecc2 330,334-335,337-338,341,343-344,348,354,367-382,384
+  s_f5ba92a471b17a::t_06fbc13f5acfbf 531-565
+  s_257f3e3e1592ed::t_d4be28302a9f64 155
+  s_257f3e3e1592ed::t_27914127ef915c 422-435
+  s_257f3e3e1592ed::t_7ce21e0772f900 328,332-333,345-346,351-353,355-366,389-421,436-442
+  s_257f3e3e1592ed::t_b57d62443448ec 125
+  s_257f3e3e1592ed::t_8c989b54856b61 147
+  s_f5ba92a471b17a::t_9c38ee6a5609d4 313-322
+  s_257f3e3e1592ed::t_1e4b1b4b7a20d5 582-583,585
+  s_f5ba92a471b17a::t_38231c6bcafabb 184-187,189-192
+  s_257f3e3e1592ed::t_014182f43ddb12 121-122,124,126
+  s_257f3e3e1592ed::t_faf727f730dba0 222-223
+src/components/HomeShowcase.tsx
+  s_f5ba92a471b17a::t_78bf9cd0d238ca 64-85
+  s_257f3e3e1592ed::t_dd6f2cbad1d835 284,288,331-340,342
+  s_257f3e3e1592ed::t_73a26f74e003bd 287
+  s_257f3e3e1592ed::t_15e89168f81041 367-378
+  s_257f3e3e1592ed::t_85727303b98638 286
+  s_257f3e3e1592ed::t_01d2481c11bbca 103
+  s_257f3e3e1592ed::t_17afbbc33a5a1a 355-364,366
+  s_f5ba92a471b17a::t_860a2d9c8912d1 365
+  s_257f3e3e1592ed::t_9b1b092f92227d 285
+  s_257f3e3e1592ed::t_a7fabae406d44a 1
+  s_f5ba92a471b17a::t_41aafeacda2ae0 104-174
+  s_f5ba92a471b17a::t_69df01a015339f 353
+  s_f5ba92a471b17a::t_da552a2ba944c7 212-215
+  s_257f3e3e1592ed::t_b45dd95c68f24d 343-352,354
+  s_257f3e3e1592ed::t_70add80b9e2b14 175-179,198,211,216-219
+  s_257f3e3e1592ed::t_18b8a930ab3fb6 180-196,199-210
+  s_257f3e3e1592ed::t_335f04ba07268c 86-102
+  s_257f3e3e1592ed::t_e77e31166eb7a7 197
+  s_f5ba92a471b17a::t_c0d860e3c9eb3e 341
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "7a999f076643ab0be17590e6a01c937fa88e5ff9",
+  "prompts": {},
+  "humans": {
+    "h_a14969ac431535": {
+      "author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_257f3e3e1592ed": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "04a04792-0975-48f3-a284-8cc24419d390",
+        "model": "grok-4.6"
+      },
+      "human_author": null
+    },
+    "s_f5ba92a471b17a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "981abded-670c-4c2e-b96d-ce7b6cf514a1",
+        "model": "grok-4.6"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
