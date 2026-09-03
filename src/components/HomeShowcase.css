@@ -117,6 +117,380 @@
   overflow: hidden;
 }
 
+.showcase-item-surface--demo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  gap: 32px;
+  padding: 20px 24px;
+  text-align: left;
+  cursor: default;
+}
+
+.showcase-item-surface--demo:hover {
+  background: #f1f2f3;
+}
+
+.showcase-item-surface--demo:active {
+  transform: none;
+}
+
+.simple-transform-box {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: #6b6e74;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease;
+}
+
+.simple-transform-hint {
+  margin: 0;
+  max-width: 28ch;
+  color: #62656b;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.hint-touch {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .hint-fine {
+    display: none;
+  }
+
+  .hint-touch {
+    display: inline;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .simple-transform-box:hover {
+    transform: translateY(-20%);
+  }
+}
+
+.simple-transform-box.is-on {
+  transform: translateY(-20%);
+}
+
+.simple-transform-box:focus-visible {
+  outline: 2px solid #62656b;
+  outline-offset: 4px;
+  transform: translateY(-20%);
+}
+
+.hover-card {
+  position: relative;
+  flex-shrink: 0;
+  display: block;
+  width: 220px;
+  height: 140px;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--line, #ecedef);
+}
+
+.hover-card-visual {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+}
+
+.hover-card-description {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  background: #f7f8f8;
+  text-align: left;
+  transform: translateY(100%);
+  transition: transform 0.2s ease;
+}
+
+.hover-card-title {
+  color: #1f2124;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.hover-card-subtitle {
+  color: #9a9da3;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-card:hover .hover-card-description {
+    transform: translateY(0);
+  }
+}
+
+.hover-card.is-on .hover-card-description {
+  transform: translateY(0);
+}
+
+.hover-card:focus-visible {
+  outline: 2px solid #62656b;
+  outline-offset: 4px;
+}
+
+.hover-card:focus-visible .hover-card-description {
+  transform: translateY(0);
+}
+
+.download-button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  color: #6b6e74;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--line, #ecedef);
+}
+
+.download-arrows {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+}
+
+.download-arrows svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.download-arrows svg:last-child {
+  transform: translateY(-110%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .download-button:hover .download-arrows svg:first-child {
+    transform: translateY(110%);
+  }
+
+  .download-button:hover .download-arrows svg:last-child {
+    transform: translateY(0);
+  }
+}
+
+.download-button.is-on .download-arrows svg:first-child,
+.download-button:focus-visible .download-arrows svg:first-child {
+  transform: translateY(110%);
+}
+
+.download-button.is-on .download-arrows svg:last-child,
+.download-button:focus-visible .download-arrows svg:last-child {
+  transform: translateY(0);
+}
+
+.download-button:focus-visible {
+  outline: 2px solid #62656b;
+  outline-offset: 4px;
+}
+
+.showcase-item-surface--demo-toast {
+  align-items: stretch;
+  min-height: 260px;
+  overflow: hidden;
+}
+
+.toast-stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 220px;
+  min-height: 0;
+  width: 220px;
+  gap: 12px;
+}
+
+.toaster {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.toast {
+  --gap: 8px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line, #ecedef);
+  text-align: left;
+  opacity: 1;
+  transform: translateY(calc(var(--offset, 0) * -1 * (100% + var(--gap))));
+  transition:
+    transform 400ms cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 400ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@starting-style {
+  .toast {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.toast-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.showcase-item-surface--demo-toast .simple-transform-hint {
+  align-self: center;
+}
+
+.toast-title {
+  color: #1f2124;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.toast-desc {
+  color: #9a9da3;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.toast-add {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f2124;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--line, #ecedef);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toast-add:hover {
+    background: #eceeef;
+  }
+
+  .toast-add--quiet:hover {
+    background: #eceeef;
+    color: #1f2124;
+  }
+}
+
+.toast-add:focus-visible {
+  outline: 2px solid #62656b;
+  outline-offset: 4px;
+}
+
+.toast-add:active {
+  transform: scale(0.97);
+}
+
+.toast-add--quiet {
+  background: transparent;
+  color: #62656b;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simple-transform-box {
+    transition: none;
+  }
+
+  .simple-transform-box:hover,
+  .simple-transform-box:focus-visible {
+    transform: none;
+  }
+
+  .hover-card-description {
+    transform: none;
+    transition: none;
+  }
+
+  .download-arrows svg {
+    transition: none;
+  }
+
+  .download-arrows svg:last-child {
+    transform: translateY(-110%);
+  }
+
+  .simple-transform-box.is-on,
+  .hover-card.is-on .hover-card-description {
+    transform: none;
+  }
+
+  .download-button.is-on .download-arrows svg:first-child {
+    transform: none;
+  }
+
+  .download-button.is-on .download-arrows svg:last-child {
+    transform: translateY(-110%);
+  }
+
+  .toast {
+    transition: none;
+  }
+}
+
 .showcase-item-media,
 .showcase-item-media-poster {
   position: absolute;
@@ -149,6 +523,46 @@
   .showcase-item-desc {
     display: none;
   }
+
+  .showcase-item-surface--media {
+    min-height: 0;
+    aspect-ratio: 1216 / 846;
+  }
+
+  .showcase-item-surface--demo {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 14px;
+    min-height: 0;
+    padding: 18px 16px 16px;
+  }
+
+  .showcase-item-surface--demo-toast {
+    min-height: 0;
+  }
+
+  .hover-card {
+    width: min(100%, 200px);
+    height: 112px;
+  }
+
+  .simple-transform-hint {
+    max-width: 36ch;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .toast-stage {
+    width: 100%;
+    min-width: 0;
+    min-height: 132px;
+  }
+
+  .showcase-item-surface--demo-toast .simple-transform-hint {
+    align-self: stretch;
+  }
 }
 
 @media (min-width: 900px) {
@@ -159,5 +573,14 @@
 
   .showcase-item-surface--media {
     padding: 0;
+  }
+
+  .showcase-item-surface--demo {
+    min-height: 212px;
+    padding: 20px 16px;
+  }
+
+  .showcase-item-surface--demo-toast {
+    min-height: 280px;
   }
 }

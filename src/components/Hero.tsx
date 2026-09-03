@@ -21,7 +21,7 @@ export default function Hero({
                         <div className={runEntryMotion ? 'page-aside-intro entry-block entry-intro' : 'page-aside-intro'}>
                             <div className="page-aside-intro-copy">
                                 <h1 className="intro-paragraph intro-title">
-                                    Hej! I&apos;m Septian, a Senior Product Designer at{' '}
+                                    I&apos;m Septian, a Senior Product Designer at{' '}
                                     <a
                                         href="https://www.hypefast.id/"
                                         className="hypefast-link"
@@ -30,10 +30,10 @@ export default function Hero({
                                     >
                                         Hypefast
                                     </a>
-                                    . I design and build Melaka Internal Platform as Design Engineer, alongside Product Design.
+                                    . I design and build Melaka Internal Platform for our internal team.
                                 </h1>
                                 <p className="intro-paragraph">
-                                    Previously I designed at{' '}
+                                    Previously, I designed at{' '}
                                     <a
                                         href="https://pasarpolis.io/"
                                         className="hypefast-link"
@@ -54,11 +54,19 @@ export default function Hero({
                                     .
                                 </p>
                                 <p className="intro-paragraph">
-                                    I like shipping operational software with care for craft and details.
+                                    I loved shipping operational software with care for craft and details.
                                 </p>
                             </div>
                             <div className="aside-link-row">
-                                <span className="aside-link-label">Find me at</span>
+                                <span className="aside-link-label">Find me at:</span>
+                                <a
+                                    className="aside-product-btn"
+                                    href="mailto:septianwidaryanto@gmail.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Email
+                                </a>
                                 <a
                                     className="aside-product-btn"
                                     href="https://www.linkedin.com/in/mseptianwidaryanto/"
