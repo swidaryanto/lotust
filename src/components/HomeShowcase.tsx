@@ -335,7 +335,7 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
             <span className="showcase-item-index">{demoIndex}</span>
             <h2 className="showcase-item-title">Simple Transform</h2>
           </div>
-          <p className="showcase-item-desc">Experiment</p>
+          <p className="showcase-item-desc">Animation Experiment</p>
         </header>
 
         <SimpleTransformDemo />
@@ -347,7 +347,7 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
             <span className="showcase-item-index">{cardHoverIndex}</span>
             <h2 className="showcase-item-title">Card Hover</h2>
           </div>
-          <p className="showcase-item-desc">Experiment</p>
+          <p className="showcase-item-desc">Animation Experiment</p>
         </header>
 
         <CardHoverDemo />
@@ -359,7 +359,7 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
             <span className="showcase-item-index">{downloadArrowIndex}</span>
             <h2 className="showcase-item-title">Download Arrow</h2>
           </div>
-          <p className="showcase-item-desc">Experiment</p>
+          <p className="showcase-item-desc">Animation Experiment</p>
         </header>
 
         <DownloadArrowDemo />
@@ -371,7 +371,7 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
             <span className="showcase-item-index">{toastIndex}</span>
             <h2 className="showcase-item-title">Toast</h2>
           </div>
-          <p className="showcase-item-desc">Experiment</p>
+          <p className="showcase-item-desc">Animation Experiment</p>
         </header>
 
         <ToastDemo />
