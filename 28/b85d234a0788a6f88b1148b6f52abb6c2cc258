@@ -1,0 +1,19 @@
+src/components/HomeShowcase.tsx
+  s_257f3e3e1592ed::t_8e7d6a684e1ecf 338,350,362,374
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "28b85d234a0788a6f88b1148b6f52abb6c2cc258",
+  "prompts": {},
+  "sessions": {
+    "s_257f3e3e1592ed": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "04a04792-0975-48f3-a284-8cc24419d390",
+        "model": "grok-4.6"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
