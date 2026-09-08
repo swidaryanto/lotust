@@ -172,10 +172,31 @@ function DownloadArrowDemo() {
   );
 }
 
-function ShowcaseDesc({ children }: { children: string }) {
+function ShowcaseDesc({ children, hint }: { children: string; hint?: string }) {
   return (
-    <p className="showcase-item-desc">
+    <p className={hint ? 'showcase-item-desc showcase-item-desc--swap' : 'showcase-item-desc'}>
       <span className="showcase-item-desc-text">{children}</span>
+      {hint ? (
+        <span className="showcase-item-desc-hint">
+          {hint}
+          <svg
+            className="showcase-item-desc-hint-arrow"
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M14 5.75L20.25 12L14 18.25M19.5 12H3.75"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      ) : null}
     </p>
   );
 }
@@ -311,7 +332,7 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
                 </button>
               </h2>
             </div>
-            <ShowcaseDesc>{item.description}</ShowcaseDesc>
+            <ShowcaseDesc hint="Click to read">{item.description}</ShowcaseDesc>
           </header>
 
           {item.preview ? (
