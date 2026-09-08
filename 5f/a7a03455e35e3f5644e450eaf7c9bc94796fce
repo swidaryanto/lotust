@@ -1,0 +1,14 @@
+src/components/Hero.tsx
+  h_a14969ac431535 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "5fa7a03455e35e3f5644e450eaf7c9bc94796fce",
+  "prompts": {},
+  "humans": {
+    "h_a14969ac431535": {
+      "author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
