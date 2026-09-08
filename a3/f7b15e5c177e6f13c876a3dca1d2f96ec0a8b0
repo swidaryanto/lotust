@@ -1,0 +1,25 @@
+src/components/HomeShowcase.tsx
+  s_aec969ef2be50d::t_6a5d66a3dc51d2 335
+  s_aec969ef2be50d::t_c8d861fc190a3e 175,177,179-199
+src/components/HomeShowcase.css
+  s_aec969ef2be50d::t_a44518ccab0cfa 128
+  s_aec969ef2be50d::t_0f614e290d8eed 143,526-528,532-536
+  s_aec969ef2be50d::t_cbdf8fb9a4eeda 92-101,111-125,135-142
+  s_aec969ef2be50d::t_43af6a34277769 126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "a3f7b15e5c177e6f13c876a3dca1d2f96ec0a8b0",
+  "prompts": {},
+  "sessions": {
+    "s_aec969ef2be50d": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "a649af68-882c-49d7-9130-03a1a4e59c4d",
+        "model": "grok-4.6"
+      },
+      "human_author": null
+    }
+  }
+}
