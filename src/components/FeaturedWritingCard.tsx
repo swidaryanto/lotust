@@ -23,13 +23,13 @@ interface CmsWriting {
 const FALLBACK_WRITINGS: FeaturedWriting[] = [
   {
     reactKey: 'fallback-ghostty',
-    title: 'Ghostty: Turned Terminal into My Design Workflow',
+    title: 'Ghostty: turned the terminal into my design workflow',
     year: '2026',
     page: 'cms-post:ghostty-turned-terminal-into-my-design-workflow',
   },
   {
     reactKey: 'fallback-flowchart',
-    title: 'Flowchart - Tech Sharing Session',
+    title: 'Flowchart: tech sharing session',
     year: '2023',
     page: 'cms-post:what-is-flowchart',
   },

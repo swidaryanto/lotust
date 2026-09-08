@@ -19,7 +19,7 @@ interface CmsProject {
 }
 
 const FALLBACK_PROJECT: FeaturedProject = {
-  title: 'Aligning UI to User Expectations to Increase Conversion Rate',
+  title: 'Aligning UI to user expectations to increase conversion rate',
   year: '2024',
   page: 'cms-post:aligning-ui-to-user-expectations-to-increase-conversion-rate',
 };
