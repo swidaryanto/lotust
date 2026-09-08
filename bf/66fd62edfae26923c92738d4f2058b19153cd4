@@ -1,0 +1,36 @@
+src/components/FeaturedWritingCard.tsx
+  s_aec969ef2be50d::t_fe5af96907f3f6 26
+  s_aec969ef2be50d::t_67fa87d9e6106b 32
+src/components/HomeShowcase.css
+  s_aec969ef2be50d::t_691dbcbe07e6e2 70,77,89,98,102,106-107
+  s_aec969ef2be50d::t_fc17e570789940 491
+  s_aec969ef2be50d::t_f569860465497f 65-69,71-76,78-79
+  s_aec969ef2be50d::t_d2c4eec594cd00 490,492-496
+  s_aec969ef2be50d::t_8a8ae39726ee99 82,90-97,99-101,103-105,108
+src/components/HomeShowcase.tsx
+  s_aec969ef2be50d::t_ddcc4de36d082e 175-182
+  s_aec969ef2be50d::t_ed3085c2ff0d8d 314
+  s_aec969ef2be50d::t_dda595441035af 304-312,317-340
+  s_aec969ef2be50d::t_fe7e8d7bd4931c 350,362,374,386
+  s_aec969ef2be50d::t_2728dda018adcb 45
+  s_aec969ef2be50d::t_8ea51483399ac1 38
+  s_aec969ef2be50d::t_2d99dae57260a9 31
+src/components/FeaturedProjectCard.tsx
+  s_aec969ef2be50d::t_dc4333d60b3a18 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "bf66fd62edfae26923c92738d4f2058b19153cd4",
+  "prompts": {},
+  "sessions": {
+    "s_aec969ef2be50d": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "a649af68-882c-49d7-9130-03a1a4e59c4d",
+        "model": "grok-4.6"
+      },
+      "human_author": null
+    }
+  }
+}
