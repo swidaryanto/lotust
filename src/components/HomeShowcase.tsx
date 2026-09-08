@@ -28,21 +28,21 @@ const FALLBACK_ITEMS: ShowcaseItem[] = [
   {
     id: 'fallback-promo',
     index: '01',
-    title: 'Aligning UI to User Expectations to Increase Conversion Rate',
+    title: 'Aligning UI to user expectations to increase conversion rate',
     description: 'Project',
     page: 'cms-post:aligning-ui-to-user-expectations-to-increase-conversion-rate',
   },
   {
     id: 'fallback-ghostty',
     index: '02',
-    title: 'Ghostty: Turned Terminal into My Design Workflow',
+    title: 'Ghostty: turned the terminal into my design workflow',
     description: 'Experiment',
     page: 'cms-post:ghostty-turned-terminal-into-my-design-workflow',
   },
   {
     id: 'fallback-flowchart',
     index: '03',
-    title: 'Flowchart - Tech Sharing Session',
+    title: 'Flowchart: tech sharing session',
     description: 'Experiment',
     page: 'cms-post:what-is-flowchart',
   },
@@ -172,6 +172,14 @@ function DownloadArrowDemo() {
   );
 }
 
+function ShowcaseDesc({ children }: { children: string }) {
+  return (
+    <p className="showcase-item-desc">
+      <span className="showcase-item-desc-text">{children}</span>
+    </p>
+  );
+}
+
 function ToastDemo() {
   const [toasts, setToasts] = useState(0);
 
@@ -293,39 +301,43 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
           <header className="showcase-item-header">
             <div className="showcase-item-heading">
               <span className="showcase-item-index">{item.index}</span>
-              <h2 className="showcase-item-title">{item.title}</h2>
+              <h2 className="showcase-item-title">
+                <button
+                  type="button"
+                  className="showcase-item-title-btn"
+                  onClick={() => onPageChange?.(item.page)}
+                >
+                  {item.title}
+                </button>
+              </h2>
             </div>
-            <p className="showcase-item-desc">{item.description}</p>
+            <ShowcaseDesc>{item.description}</ShowcaseDesc>
           </header>
 
-          <button
-            type="button"
-            className={item.preview ? 'showcase-item-surface showcase-item-surface--media' : 'showcase-item-surface'}
-            onClick={() => onPageChange?.(item.page)}
-            aria-label={`Open ${item.title}`}
-          >
-            {item.preview ? (
-              <>
-                <img
-                  className="showcase-item-media-poster"
-                  src={PREVIEW_POSTER}
-                  alt=""
-                />
-                <video
-                  className="showcase-item-media"
-                  src={PREVIEW_SRC}
-                  poster={PREVIEW_POSTER}
-                  muted
-                  loop
-                  playsInline
-                  autoPlay
-                  preload="metadata"
-                />
-              </>
-            ) : (
-              <span className="showcase-item-surface-label">{item.title}</span>
-            )}
-          </button>
+          {item.preview ? (
+            <button
+              type="button"
+              className="showcase-item-surface showcase-item-surface--media"
+              onClick={() => onPageChange?.(item.page)}
+              aria-label={`Open ${item.title}`}
+            >
+              <img
+                className="showcase-item-media-poster"
+                src={PREVIEW_POSTER}
+                alt=""
+              />
+              <video
+                className="showcase-item-media"
+                src={PREVIEW_SRC}
+                poster={PREVIEW_POSTER}
+                muted
+                loop
+                playsInline
+                autoPlay
+                preload="metadata"
+              />
+            </button>
+          ) : null}
         </article>
       ))}
 
@@ -335,7 +347,7 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
             <span className="showcase-item-index">{demoIndex}</span>
             <h2 className="showcase-item-title">Simple Transform</h2>
           </div>
-          <p className="showcase-item-desc">Animation Experiment</p>
+          <ShowcaseDesc>Animation Experiment</ShowcaseDesc>
         </header>
 
         <SimpleTransformDemo />
@@ -347,7 +359,7 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
             <span className="showcase-item-index">{cardHoverIndex}</span>
             <h2 className="showcase-item-title">Card Hover</h2>
           </div>
-          <p className="showcase-item-desc">Animation Experiment</p>
+          <ShowcaseDesc>Animation Experiment</ShowcaseDesc>
         </header>
 
         <CardHoverDemo />
@@ -359,7 +371,7 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
             <span className="showcase-item-index">{downloadArrowIndex}</span>
             <h2 className="showcase-item-title">Download Arrow</h2>
           </div>
-          <p className="showcase-item-desc">Animation Experiment</p>
+          <ShowcaseDesc>Animation Experiment</ShowcaseDesc>
         </header>
 
         <DownloadArrowDemo />
@@ -371,7 +383,7 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
             <span className="showcase-item-index">{toastIndex}</span>
             <h2 className="showcase-item-title">Toast</h2>
           </div>
-          <p className="showcase-item-desc">Animation Experiment</p>
+          <ShowcaseDesc>Animation Experiment</ShowcaseDesc>
         </header>
 
         <ToastDemo />
