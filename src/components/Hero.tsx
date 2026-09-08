@@ -42,16 +42,7 @@ export default function Hero({
                                     >
                                         PasarPolis
                                     </a>
-                                    , an insurtech company in Indonesia, for 60k+ insurance agents, and at{' '}
-                                    <a
-                                        href="https://manuva.com/id"
-                                        className="hypefast-link"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        Manuva
-                                    </a>
-                                    .
+                                    , an insurtech company in Indonesia, for 60k+ insurance agents.
                                 </p>
                                 <p className="intro-paragraph">
                                     I loved shipping operational software with care for craft and details.
