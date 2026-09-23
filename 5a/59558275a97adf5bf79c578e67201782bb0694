@@ -1,0 +1,24 @@
+vite.fish-tts-plugin.ts
+  s_34f34a59788163::t_7554da7c280df5 4-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "5a59558275a97adf5bf79c578e67201782bb0694",
+  "prompts": {},
+  "humans": {
+    "h_a14969ac431535": {
+      "author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_34f34a59788163": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6385837a-b5f7-475e-b933-369f92394f6f",
+        "model": "grok-4.7"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
