@@ -1,7 +1,9 @@
 import type { Connect, Plugin } from 'vite';
 import { loadEnv } from 'vite';
 import introCopy from './src/lib/introCopy.json';
-import { DEFAULT_FISH_VOICE_ID } from './src/lib/fishVoice';
+
+/** Default Fish Audio public voice: Pria Muda Jelas (Indonesian male). */
+const DEFAULT_FISH_VOICE_ID = 'a819cf68dbeb4a5a991954250bd5ab24';
 
 const INTRO_TTS_TEXT = introCopy.text;
 
