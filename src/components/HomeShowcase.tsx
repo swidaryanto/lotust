@@ -172,12 +172,25 @@ function DownloadArrowDemo() {
   );
 }
 
-function ShowcaseDesc({ children, hint }: { children: string; hint?: string }) {
+function ShowcaseDesc({
+  children,
+  hint,
+  onHintClick,
+}: {
+  children: string;
+  hint?: string;
+  onHintClick?: () => void;
+}) {
   return (
-    <p className={hint ? 'showcase-item-desc showcase-item-desc--swap' : 'showcase-item-desc'}>
+    <div className={hint ? 'showcase-item-desc showcase-item-desc--swap' : 'showcase-item-desc'}>
       <span className="showcase-item-desc-text">{children}</span>
       {hint ? (
-        <span className="showcase-item-desc-hint">
+        <button
+          type="button"
+          className="showcase-item-desc-hint"
+          onClick={onHintClick}
+          tabIndex={-1}
+        >
           {hint}
           <svg
             className="showcase-item-desc-hint-arrow"
@@ -195,9 +208,9 @@ function ShowcaseDesc({ children, hint }: { children: string; hint?: string }) {
               strokeLinejoin="round"
             />
           </svg>
-        </span>
+        </button>
       ) : null}
-    </p>
+    </div>
   );
 }
 
@@ -332,7 +345,12 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
                 </button>
               </h2>
             </div>
-            <ShowcaseDesc hint="Click to read">{item.description}</ShowcaseDesc>
+            <ShowcaseDesc
+              hint="Click to read"
+              onHintClick={() => onPageChange?.(item.page)}
+            >
+              {item.description}
+            </ShowcaseDesc>
           </header>
 
           {item.preview ? (
