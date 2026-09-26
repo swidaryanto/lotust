@@ -1,0 +1,22 @@
+src/components/Hero.css
+  s_34f34a59788163::t_a1abc1c48fcf58 40-41
+  s_34f34a59788163::t_8173f185a088b0 39
+  s_34f34a59788163::t_9e42d083def8c3 57
+  s_34f34a59788163::t_f7c08c1865310d 49-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "785700e68087383e0a743bdea689ec282e51c8c3",
+  "prompts": {},
+  "sessions": {
+    "s_34f34a59788163": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6385837a-b5f7-475e-b933-369f92394f6f",
+        "model": "grok-4.7"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
