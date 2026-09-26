@@ -6,7 +6,7 @@ import PageLoading from './components/PageLoading';
 import './components/PageShell.css';
 
 const VALID_TABS = new Set(['home']);
-const DEFAULT_DOCUMENT_TITLE = 'Septian Widaryanto - Design & Development Portfolio';
+const DEFAULT_DOCUMENT_TITLE = 'M Septian W - Design Work';
 
 const TAB_TITLES: Record<string, string> = {
   home: DEFAULT_DOCUMENT_TITLE,

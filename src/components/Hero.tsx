@@ -74,6 +74,14 @@ export default function Hero({
                                 >
                                     Github
                                 </a>
+                                <a
+                                    className="aside-product-btn"
+                                    href="https://lovable.dev/@widar"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Lovable
+                                </a>
                             </div>
                         </div>
                     </aside>
