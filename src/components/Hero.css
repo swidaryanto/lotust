@@ -35,9 +35,11 @@
     height: 28px;
     margin: 0;
     padding: 0 10px;
-    border: none;
+    border: 0.6px solid #c5c5c5;
     border-radius: 11px;
-    background: var(--page, #fafafb);
+    border-bottom-color: #adadad;
+    background-color: #fafafa;
+    background-image: linear-gradient(to bottom, #ffffff, #f7f7f7);
     color: #111;
     font-family: var(--font-sans);
     font-size: 11.5px;
@@ -47,14 +49,16 @@
     text-decoration: none;
     box-shadow:
         inset 0 1px 0 #fff,
-        0 0 0 1px #d0d0d0,
         0 1px 2px rgba(0, 0, 0, 0.06);
-    transition: background-color 150ms ease-out;
+    transition: background-color 150ms ease-out, background-image 150ms ease-out;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .aside-product-btn:hover {
-        background: #f3f3f4;
+        border-color: #c5c5c5;
+        border-bottom-color: #ababab;
+        background-color: #ececec;
+        background-image: linear-gradient(to bottom, #f5f5f5, #ececec);
     }
 }
 
