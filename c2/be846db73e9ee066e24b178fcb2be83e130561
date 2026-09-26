@@ -1,0 +1,26 @@
+src/components/Hero.css
+  s_34f34a59788163::t_744d318c6f90ef 40-42
+  s_34f34a59788163::t_a508ce3d9b6c3e 53,60-61
+  s_34f34a59788163::t_626daa706ef879 38
+  s_34f34a59788163::t_76716114849ef4 58-59
+src/components/HomeShowcase.css
+  s_34f34a59788163::t_afd19b6c8264ef 692
+  s_34f34a59788163::t_9f51291fc6451f 493-497,505-507,509-510,516-519,523-525
+  s_34f34a59788163::t_4027055094e945 540-542
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "c2be846db73e9ee066e24b178fcb2be83e130561",
+  "prompts": {},
+  "sessions": {
+    "s_34f34a59788163": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6385837a-b5f7-475e-b933-369f92394f6f",
+        "model": "grok-4.7"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
