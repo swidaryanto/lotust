@@ -19,6 +19,7 @@ const TAB_ANNOUNCEMENTS: Record<string, string> = {
 const getPageAnnouncement = (page: string) => {
   if (page === 'promo-visibility') return 'Project page loaded';
   if (page === 'chatgpt-coming-soon') return 'Coming soon page loaded';
+  if (page === 'animate-experiments') return 'Article loaded';
   if (page.startsWith('cms-post:')) return 'Article loaded';
   return 'Page loaded';
 };
@@ -34,6 +35,7 @@ const getNavigationStateFromUrl = () => {
 const ComingSoon = lazy(() => import('./components/ComingSoon'));
 const PromoVisibility = lazy(() => import('./components/PromoVisibility'));
 const CmsPostPage = lazy(() => import('./components/CmsPostPage'));
+const AnimateExperiments = lazy(() => import('./components/AnimateExperiments'));
 
 function App() {
   const [runEntryMotion, setRunEntryMotion] = useState(true);
@@ -129,6 +131,9 @@ function App() {
     }
     if (currentPage === 'promo-visibility') {
       return <PromoVisibility onBack={() => handlePageChange(null)} />;
+    }
+    if (currentPage === 'animate-experiments') {
+      return <AnimateExperiments onBack={() => handlePageChange(null)} />;
     }
     if (currentPage === 'chatgpt-coming-soon') {
       return (
