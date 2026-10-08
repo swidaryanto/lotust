@@ -1,0 +1,27 @@
+src/components/HomeShowcase.tsx
+  s_661cd6a9b2f08c::t_b259e715831f8b 170
+  s_661cd6a9b2f08c::t_c656fb487d1cee 1
+  s_661cd6a9b2f08c::t_eea85c5573744e 224,227-236,238-243
+src/App.tsx
+  s_661cd6a9b2f08c::t_42b4ea1ec0aef4 22
+  s_661cd6a9b2f08c::t_a2bec5ba795aff 38
+  s_661cd6a9b2f08c::t_e4807c10b801cd 135-137
+src/components/AnimateExperiments.tsx
+  s_661cd6a9b2f08c::t_92c7fabbfbc05b 1-191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a6378d2f658086f31888ee50b2a52fc719928794",
+  "prompts": {},
+  "sessions": {
+    "s_661cd6a9b2f08c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "be52647c-c10f-4f7e-91f9-f6e3571ce9f9",
+        "model": "grok-4.7"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
