@@ -1,0 +1,30 @@
+lab-astryx/src/pages/page.tsx
+  s_29d9f22f889494::t_8440a66e7cea88 344,347-348,353
+  s_29d9f22f889494::t_6083ff4bff6777 358,395,429,466,493,521,563,654,713,758,821,882
+  s_29d9f22f889494::t_630b2fe480dfaa 282-287,290-324
+lab-astryx/src/pages/ai-chat/page.tsx
+  s_29d9f22f889494::t_4c7531e2e1c650 715
+  s_29d9f22f889494::t_de4b139c9967b7 6
+  s_29d9f22f889494::t_fcc63554ec643c 59,64-68
+  s_29d9f22f889494::t_5a6856ce621471 279,292,295,312-333
+  s_29d9f22f889494::t_8fedd738c462e5 69
+lab-astryx/src/App.tsx
+  s_29d9f22f889494::t_4d5cdd4c6667ff 2,16-23,25,27,34-39,43,48,50,52,57-66,78,84,91-92
+  s_29d9f22f889494::t_9766f9128314bb 93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f8aba6cfc53d813d10164972e5fb3c161d31407d",
+  "prompts": {},
+  "sessions": {
+    "s_29d9f22f889494": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "795c6e22-091c-4010-b6f8-b4a2d267af26",
+        "model": "gemini-4-argon"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
