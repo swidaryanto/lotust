@@ -1,0 +1,34 @@
+src/components/HomeShowcase.css
+  s_6127f11ed192ce::t_2284f7f0a03ca0 626-632
+src/components/Hero.css
+  s_6127f11ed192ce::t_a3514b0ddc8c6b 549,553-554
+  s_6127f11ed192ce::t_cee505a28c611c 555-556
+src/components/SeptianTiltCard.css
+  s_6127f11ed192ce::t_9db14e77e43de4 131-136
+src/components/Hero.tsx
+  s_29d9f22f889494::t_6eaf03b2c1865e 46-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fa0484fe6040d8cffb1b75e617aa679aac95444d",
+  "prompts": {},
+  "sessions": {
+    "s_29d9f22f889494": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "795c6e22-091c-4010-b6f8-b4a2d267af26",
+        "model": "gemini-4-argon"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    },
+    "s_6127f11ed192ce": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "1bb22980-32ee-4fb8-b094-64227d4d8c3a",
+        "model": "grok-4.7"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
