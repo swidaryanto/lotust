@@ -1,0 +1,36 @@
+src/components/Hero.css
+  s_6127f11ed192ce::t_7c1c1deaf35984 37,40-42
+  s_6127f11ed192ce::t_26d5142a4314cc 38-39
+src/components/SeptianTiltCard.css
+  s_6127f11ed192ce::t_0c3a8aeca43ac6 19,22,26
+  s_29d9f22f889494::t_885a0e716bedef 9-18,20-21,23-25,27-41
+src/components/SeptianTiltCard.tsx
+  s_29d9f22f889494::t_885a0e716bedef 45-47,49,89-107,111-127,145,158-161,166-174,187-192,198-200,203-209,211-214,217-220,222-226,271,290,347
+  s_6127f11ed192ce::t_5e575baa2c83ee 108-110
+  s_6127f11ed192ce::t_7fe745942b608a 128-144,146-157,162-165,175-186,193-197,201-202
+  s_6127f11ed192ce::t_4633eefb067058 210,215-216,221
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "43aacde99c211446078f4953e4503a4466fcdaa5",
+  "prompts": {},
+  "sessions": {
+    "s_29d9f22f889494": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "795c6e22-091c-4010-b6f8-b4a2d267af26",
+        "model": "gemini-4-argon"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    },
+    "s_6127f11ed192ce": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "1bb22980-32ee-4fb8-b094-64227d4d8c3a",
+        "model": "grok-4.7"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
