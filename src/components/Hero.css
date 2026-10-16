@@ -1,3 +1,39 @@
+.home-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    padding: 8px 32px 20px;
+    box-sizing: border-box;
+}
+
+.home-link-row {
+    padding: 20px 32px 0;
+}
+
+@media (min-width: 720px) {
+    .home-lead {
+        grid-template-columns: minmax(0, 1.15fr) minmax(200px, 0.85fr);
+        gap: 28px;
+        padding: 4px 28px 24px;
+    }
+}
+
+@media (min-width: 1100px) {
+    .home-lead {
+        gap: 40px;
+        padding: 4px 32px 28px;
+    }
+}
+
+@media (max-width: 899px) {
+    .home-lead,
+    .home-link-row {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
 .page-aside-intro {
     position: relative;
     display: flex;
@@ -530,5 +566,20 @@
 
     .project-card-title {
         font-size: 16px;
+    }
+}
+
+@media (max-width: 1099px) {
+    .page-aside-intro-copy {
+        display: block;
+    }
+
+    .page-aside-intro-copy .intro-paragraph {
+        display: inline;
+        margin: 0;
+    }
+
+    .page-aside-intro-copy .intro-paragraph:not(:last-child)::after {
+        content: ' ';
     }
 }
