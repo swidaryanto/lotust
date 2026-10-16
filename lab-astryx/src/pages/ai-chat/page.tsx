@@ -3,6 +3,7 @@
 'use client';
 
 import {useRef, useState, type CSSProperties} from 'react';
+import {useMediaQuery} from '@astryxdesign/core/hooks';
 
 import {
   HStack,
@@ -55,10 +56,16 @@ import {
 const MOBILE_MAX_WIDTH = 767;
 
 const root: CSSProperties = {
-  height: 'calc(100dvh - 53px)',
+  height: '100%',
   width: '100%',
   containerType: 'inline-size',
   containerName: 'artifact',
+};
+const mobileArtifactBanner: CSSProperties = {
+  paddingInline: 12,
+  paddingBlock: 8,
+  borderBottom: '1px solid var(--color-border-subtle, rgba(255,255,255,0.08))',
+  flexShrink: 0,
 };
 const chatColumn: CSSProperties = {
   flex: 1,
@@ -269,6 +276,7 @@ function ArtifactCard({onOpen}: {onOpen: () => void}) {
 // Main component
 
 export default function AIChatConversationTemplate() {
+  const isMobile = useMediaQuery(`(max-width: ${MOBILE_MAX_WIDTH}px)`);
   const [composerMode, setComposerMode] = useState('ask');
   // Mobile shows the artifact as a full-screen dialog; desktop as a side panel.
   const [isArtifactDialogOpen, setIsArtifactDialogOpen] = useState(false);
@@ -281,10 +289,10 @@ export default function AIChatConversationTemplate() {
     autoSaveId: 'ai-chat-artifact-panel',
   });
 
-  // Match the container-query breakpoint by measuring the root, not the viewport.
+  // Match the container-query breakpoint by measuring the root or viewport.
   const openArtifact = () => {
     const width = rootRef.current?.offsetWidth ?? Infinity;
-    if (width <= MOBILE_MAX_WIDTH) {
+    if (isMobile || width <= MOBILE_MAX_WIDTH) {
       setIsArtifactDialogOpen(true);
     } else {
       setIsArtifactOpen(true);
@@ -301,6 +309,28 @@ export default function AIChatConversationTemplate() {
             <HStack height="100%">
               {/* Chat column — flexes to fill the space the artifact leaves */}
               <VStack style={chatColumn}>
+                {isMobile && (
+                  <div style={mobileArtifactBanner}>
+                    <HStack vAlign="center" hAlign="between" gap={2}>
+                      <HStack vAlign="center" gap={2}>
+                        <Icon
+                          icon={DocumentTextIcon}
+                          size="sm"
+                          color="secondary"
+                        />
+                        <Text type="supporting" weight="semibold">
+                          JWT Token Refresh (v2)
+                        </Text>
+                      </HStack>
+                      <Button
+                        label="Open Artifact"
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => setIsArtifactDialogOpen(true)}
+                      />
+                    </HStack>
+                  </div>
+                )}
                 <ChatLayout
                   density="spacious"
                   style={chatLayout}
@@ -682,7 +712,7 @@ The fix is to catch \`TokenExpiredError\` specifically and attempt a refresh bef
               </VStack>
 
               {/* Desktop split-pane: resize handle + artifact panel */}
-              {isArtifactOpen && (
+              {!isMobile && isArtifactOpen && (
                 <>
                   <ResizeHandle
                     direction="horizontal"

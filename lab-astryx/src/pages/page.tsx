@@ -279,27 +279,49 @@ export default function SettingsTemplate() {
       contentWidth={1440}
       header={
         <LayoutHeader hasDivider>
-          <HStack vAlign="center">
-            <StackItem size="fill">
-              <VStack gap={1}>
-                <Heading level={1}>Settings</Heading>
-                <Text type="supporting">
-                  W Labs page from the Astryx settings template. Portfolio lives
-                  at <a href="https://widaryanto.com">widaryanto.com</a>.
+          {isNarrow ? (
+            <VStack gap={3}>
+              <VStack gap={0.5}>
+                <Heading level={2}>Settings</Heading>
+                <Text type="supporting" color="secondary">
+                  W Labs · Astryx settings template
                 </Text>
               </VStack>
-            </StackItem>
-            <Typeahead
-              label="Search"
-              isLabelHidden
-              placeholder="Search settings..."
-              searchSource={settingsSearchSource}
-              value={searchValue}
-              onChange={handleSearchChange}
-              hasEntriesOnFocus
-              startIcon={MagnifyingGlassIcon}
-            />
-          </HStack>
+              <Typeahead
+                label="Search"
+                isLabelHidden
+                placeholder="Search settings..."
+                searchSource={settingsSearchSource}
+                value={searchValue}
+                onChange={handleSearchChange}
+                hasEntriesOnFocus
+                startIcon={MagnifyingGlassIcon}
+                width="100%"
+              />
+            </VStack>
+          ) : (
+            <HStack vAlign="center">
+              <StackItem size="fill">
+                <VStack gap={1}>
+                  <Heading level={1}>Settings</Heading>
+                  <Text type="supporting">
+                    W Labs page from the Astryx settings template. Portfolio lives
+                    at <a href="https://widaryanto.com">widaryanto.com</a>.
+                  </Text>
+                </VStack>
+              </StackItem>
+              <Typeahead
+                label="Search"
+                isLabelHidden
+                placeholder="Search settings..."
+                searchSource={settingsSearchSource}
+                value={searchValue}
+                onChange={handleSearchChange}
+                hasEntriesOnFocus
+                startIcon={MagnifyingGlassIcon}
+              />
+            </HStack>
+          )}
         </LayoutHeader>
       }
       start={
@@ -319,21 +341,21 @@ export default function SettingsTemplate() {
         )
       }
       content={
-        <LayoutContent padding={4}>
+        <LayoutContent padding={isNarrow ? 3 : 4}>
           <VStack gap={6}>
             {isNarrow && (
-              <VStack hAlign="center">
-                <TabList value={activeNav} onChange={setActiveNav}>
+              <div style={{overflowX: 'auto', maxWidth: '100%'}}>
+                <TabList value={activeNav} onChange={setActiveNav} layout="hug">
                   {NAV_ITEMS.map(item => (
                     <Tab key={item} value={item} label={item} />
                   ))}
                 </TabList>
-              </VStack>
+              </div>
             )}
 
             {activeNav === 'Profile' && (
               <VStack gap={6}>
-                <Grid columns={{minWidth: 320}} gap={10}>
+                <Grid columns={{minWidth: 260}} gap={10}>
                   <VStack gap={1}>
                     <Heading level={3}>Basic information</Heading>
                     <Text type="supporting" color="secondary">
@@ -370,7 +392,7 @@ export default function SettingsTemplate() {
 
                 <Divider />
 
-                <Grid columns={{minWidth: 320}} gap={10}>
+                <Grid columns={{minWidth: 260}} gap={10}>
                   <VStack gap={1}>
                     <Heading level={3}>Change password</Heading>
                     <Text type="supporting" color="secondary">
@@ -404,7 +426,7 @@ export default function SettingsTemplate() {
 
                 <Divider />
 
-                <Grid columns={{minWidth: 320}} gap={10}>
+                <Grid columns={{minWidth: 260}} gap={10}>
                   <VStack gap={1}>
                     <Heading level={3}>Advanced settings</Heading>
                     <Text type="supporting" color="secondary">
@@ -441,7 +463,7 @@ export default function SettingsTemplate() {
 
             {activeNav === 'Account' && (
               <VStack gap={6}>
-                <Grid columns={{minWidth: 320}} gap={10}>
+                <Grid columns={{minWidth: 260}} gap={10}>
                   <VStack gap={1}>
                     <Heading level={3}>Workspace identity</Heading>
                     <Text type="supporting" color="secondary">
@@ -468,7 +490,7 @@ export default function SettingsTemplate() {
 
                 <Divider />
 
-                <Grid columns={{minWidth: 320}} gap={10}>
+                <Grid columns={{minWidth: 260}} gap={10}>
                   <VStack gap={1}>
                     <Heading level={3}>Regional preferences</Heading>
                     <Text type="supporting" color="secondary">
@@ -496,7 +518,7 @@ export default function SettingsTemplate() {
 
                 <Divider />
 
-                <Grid columns={{minWidth: 320}} gap={10}>
+                <Grid columns={{minWidth: 260}} gap={10}>
                   <VStack gap={1}>
                     <Heading level={3}>Notifications</Heading>
                     <Text type="supporting" color="secondary">
@@ -538,7 +560,7 @@ export default function SettingsTemplate() {
 
             {activeNav === 'Members' && (
               <VStack gap={6}>
-                <Grid columns={{minWidth: 320}} gap={10}>
+                <Grid columns={{minWidth: 260}} gap={10}>
                   <VStack gap={1}>
                     <Heading level={3}>Invite member</Heading>
                     <Text type="supporting" color="secondary">
@@ -629,7 +651,7 @@ export default function SettingsTemplate() {
 
             {activeNav === 'Billing' && (
               <VStack gap={6}>
-                <Grid columns={{minWidth: 320}} gap={10}>
+                <Grid columns={{minWidth: 260}} gap={10}>
                   <VStack gap={1}>
                     <Heading level={3}>Current plan</Heading>
                     <Text type="supporting" color="secondary">
@@ -688,7 +710,7 @@ export default function SettingsTemplate() {
 
                 <Divider />
 
-                <Grid columns={{minWidth: 320}} gap={10}>
+                <Grid columns={{minWidth: 260}} gap={10}>
                   <VStack gap={1}>
                     <Heading level={3}>Payment method</Heading>
                     <Text type="supporting" color="secondary">
@@ -733,7 +755,7 @@ export default function SettingsTemplate() {
 
             {activeNav === 'Invoices' && (
               <VStack gap={6}>
-                <Grid columns={{minWidth: 320}} gap={10}>
+                <Grid columns={{minWidth: 260}} gap={10}>
                   <VStack gap={1}>
                     <Heading level={3}>Invoice details</Heading>
                     <Text type="supporting" color="secondary">
@@ -796,7 +818,7 @@ export default function SettingsTemplate() {
 
             {activeNav === 'API' && (
               <VStack gap={6}>
-                <Grid columns={{minWidth: 320}} gap={10}>
+                <Grid columns={{minWidth: 260}} gap={10}>
                   <VStack gap={1}>
                     <Heading level={3}>Create API token</Heading>
                     <Text type="supporting" color="secondary">
@@ -857,7 +879,7 @@ export default function SettingsTemplate() {
 
                 <Divider />
 
-                <Grid columns={{minWidth: 320}} gap={10}>
+                <Grid columns={{minWidth: 260}} gap={10}>
                   <VStack gap={1}>
                     <Heading level={3}>Webhooks</Heading>
                     <Text type="supporting" color="secondary">
