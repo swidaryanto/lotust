@@ -1,0 +1,23 @@
+lab-astryx/src/pages/ai-chat/page.tsx
+  s_29d9f22f889494::t_ec21b15713c59d 1-57,59-763
+  s_29d9f22f889494::t_a25e5fa1d9c462 58
+lab-astryx/src/App.tsx
+  s_29d9f22f889494::t_96297e5ec77c15 1,3-9,12,15-23,25-27,29,31-45,47-66
+  s_29d9f22f889494::t_23c58f91dc605c 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e7536cd125831f2a32e188b5b5b05698964a7966",
+  "prompts": {},
+  "sessions": {
+    "s_29d9f22f889494": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "795c6e22-091c-4010-b6f8-b4a2d267af26",
+        "model": "gemini-4-argon"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
