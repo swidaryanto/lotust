@@ -546,8 +546,12 @@
 
     .intro-paragraph,
     .intro-title {
-        font-size: 12px;
+        font-size: 13px;
         line-height: 1.7;
+    }
+
+    .aside-product-btn {
+        font-size: 13px;
     }
 
     .intro-title {

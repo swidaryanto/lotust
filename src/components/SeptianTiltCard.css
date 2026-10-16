@@ -128,6 +128,12 @@
 }
 
 
+@media (max-width: 768px) {
+  .septian-card-name {
+    font-size: 14px;
+  }
+}
+
 @media (hover: none), (pointer: coarse) {
   .septian-card::after {
     display: none;

@@ -623,6 +623,13 @@
   }
 }
 
+@media (max-width: 768px) {
+  .showcase-item-index,
+  .showcase-item-title {
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 899px) {
   .showcase-item {
     padding: 32px 24px;
