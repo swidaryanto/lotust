@@ -45,6 +45,14 @@ export default function Hero({
                     <div className="aside-link-row home-link-row">
                         <a
                             className="aside-product-btn"
+                            href="https://labs.widaryanto.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Labs
+                        </a>
+                        <a
+                            className="aside-product-btn"
                             href="mailto:septianwidaryanto@gmail.com"
                             target="_blank"
                             rel="noopener noreferrer"
