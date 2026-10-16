@@ -6,6 +6,39 @@
   perspective: 1000px;
 }
 
+@media (max-width: 719px) {
+  html:has(.septian-card-wrap:not(.is-card-open)) {
+    overscroll-behavior-y: none;
+  }
+
+  .septian-card-wrap:not(.is-card-open) {
+    display: flex;
+    align-items: flex-end;
+    height: 32px;
+    overflow: hidden;
+    will-change: height;
+  }
+
+  .septian-card-wrap:not(.is-card-open) .septian-card {
+    flex-shrink: 0;
+    width: 100%;
+    transform: none;
+    touch-action: pan-y;
+  }
+}
+
+@media (max-width: 719px) and (prefers-reduced-motion: reduce) {
+  .septian-card-wrap:not(.is-card-open) {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .septian-card-wrap:not(.is-card-open) .septian-card {
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+  }
+}
+
 .septian-card {
   --rx: 7deg;
   --ry: -9deg;
