@@ -42,7 +42,11 @@ function tidePath(index: number) {
 
 const TIDE_PATHS = Array.from({ length: TIDE_COUNT }, (_, index) => tidePath(index));
 
+const PEEK_HEIGHT = 32;
+const MOBILE_CARD_QUERY = '(max-width: 719px)';
+
 export default function SeptianTiltCard() {
+  const wrapRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const artRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<number | null>(null);
@@ -79,6 +83,144 @@ export default function SeptianTiltCard() {
     });
     return () => {
       motions.forEach((motion) => motion.cancel());
+    };
+  }, []);
+
+  const cardIsPeeking = () => {
+    const wrap = wrapRef.current;
+    if (!wrap || wrap.classList.contains('is-card-open')) return false;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    return window.matchMedia(MOBILE_CARD_QUERY).matches;
+  };
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const card = cardRef.current;
+    if (!wrap || !card) return;
+
+    const mobileQuery = window.matchMedia(MOBILE_CARD_QUERY);
+    const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let pointerId: number | null = null;
+    let startY = 0;
+    let pulling = false;
+    let fullHeight = 0;
+    let wasMobile = false;
+    let frame = 0;
+    let pending = PEEK_HEIGHT;
+    let settleAnim: Animation | null = null;
+
+    const syncMode = () => {
+      const mobile = mobileQuery.matches && !reduceQuery.matches;
+      if (!mobile) {
+        wasMobile = false;
+        wrap.classList.add('is-card-open');
+        wrap.classList.remove('is-settling');
+        wrap.style.height = '';
+        return;
+      }
+      if (!wasMobile) {
+        wrap.classList.remove('is-card-open', 'is-settling');
+        wrap.style.height = '';
+      }
+      wasMobile = true;
+    };
+
+    const paint = () => {
+      frame = 0;
+      wrap.style.height = `${pending}px`;
+    };
+
+    const queue = (height: number) => {
+      pending = height;
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    };
+
+    const finishOpen = (open: boolean) => {
+      settleAnim?.cancel();
+      settleAnim = null;
+      if (open) wrap.classList.add('is-card-open');
+      wrap.style.height = '';
+    };
+
+    const settle = (open: boolean) => {
+      const from = wrap.getBoundingClientRect().height;
+      const to = open ? fullHeight : PEEK_HEIGHT;
+      if (Math.abs(from - to) < 1) {
+        finishOpen(open);
+        return;
+      }
+      wrap.style.height = `${from}px`;
+      settleAnim = wrap.animate(
+        [{ height: `${from}px` }, { height: `${to}px` }],
+        { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' },
+      );
+      settleAnim.onfinish = () => finishOpen(open);
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (!cardIsPeeking()) return;
+      if (window.scrollY > 1) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      settleAnim?.cancel();
+      settleAnim = null;
+      pointerId = event.pointerId;
+      startY = event.clientY;
+      pulling = false;
+      fullHeight = card.offsetHeight;
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (pointerId !== event.pointerId || fullHeight <= PEEK_HEIGHT) return;
+      const drag = event.clientY - startY;
+      if (!pulling) {
+        if (drag < 2) return;
+        pulling = true;
+      }
+      if (drag > 0 && event.cancelable) event.preventDefault();
+      queue(Math.min(fullHeight, Math.max(PEEK_HEIGHT, PEEK_HEIGHT + drag)));
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (!pulling || window.scrollY > 1) return;
+      const touch = event.touches[0];
+      if (!touch || touch.clientY <= startY) return;
+      if (event.cancelable) event.preventDefault();
+    };
+
+    const onPointerUp = (event: PointerEvent) => {
+      if (pointerId !== event.pointerId) return;
+      pointerId = null;
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+        wrap.style.height = `${pending}px`;
+      }
+      if (!pulling) return;
+      pulling = false;
+      const current = wrap.getBoundingClientRect().height;
+      const traveled = Math.max(1, fullHeight - PEEK_HEIGHT);
+      settle(current > PEEK_HEIGHT + traveled * 0.38);
+    };
+
+    syncMode();
+    mobileQuery.addEventListener('change', syncMode);
+    reduceQuery.addEventListener('change', syncMode);
+    window.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove, { passive: false });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      settleAnim?.cancel();
+      mobileQuery.removeEventListener('change', syncMode);
+      reduceQuery.removeEventListener('change', syncMode);
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
     };
   }, []);
 
@@ -126,6 +268,7 @@ export default function SeptianTiltCard() {
   };
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (cardIsPeeking()) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const card = cardRef.current;
     if (!card) return;
@@ -144,6 +287,7 @@ export default function SeptianTiltCard() {
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (cardIsPeeking()) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const card = cardRef.current;
     if (!card) return;
@@ -200,7 +344,7 @@ export default function SeptianTiltCard() {
   };
 
   return (
-    <div className="septian-card-wrap" aria-label="Septian">
+    <div className="septian-card-wrap" aria-label="Septian" ref={wrapRef}>
       <div
         ref={cardRef}
         className="septian-card"

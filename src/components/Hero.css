@@ -34,6 +34,12 @@
     }
 }
 
+@media (max-width: 719px) {
+    .home-lead:has(.septian-card-wrap.is-card-open) {
+        padding-top: 28px;
+    }
+}
+
 .page-aside-intro {
     position: relative;
     display: flex;
