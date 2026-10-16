@@ -45,11 +45,11 @@ export default function Hero({
                     <div className="aside-link-row home-link-row">
                         <a
                             className="aside-product-btn"
-                            href="https://labs.widaryanto.com"
+                            href="https://lab.widaryanto.com"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Labs
+                            Lab
                         </a>
                         <a
                             className="aside-product-btn"
