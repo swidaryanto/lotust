@@ -1,5 +1,5 @@
 .projects {
-  --strip-label-gap: 20px;
+  --strip-label-gap: 32px;
   --strip-tile-gutter: 12px;
   --strip-block-gap: 72px;
   display: flex;
@@ -14,7 +14,7 @@
   gap: 0;
 }
 
-.project-label {
+.office-home h2.project-label {
   display: flex;
   align-items: baseline;
   gap: 0;
@@ -150,7 +150,7 @@
 
 @media (max-width: 640px) {
   .projects {
-    --strip-label-gap: 16px;
+    --strip-label-gap: 24px;
     --strip-tile-gutter: 8px;
     --strip-block-gap: 56px;
     padding-bottom: 56px;
