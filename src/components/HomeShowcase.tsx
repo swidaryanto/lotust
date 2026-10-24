@@ -218,7 +218,7 @@ function ProjectStrip({
         ) : (
           <span className="project-name">{strip.title}</span>
         )}
-        <span aria-hidden="true">·</span>
+        <span className="project-label-dot" aria-hidden="true">·</span>
         <span>{strip.meta}</span>
       </h2>
       <div className="project-strip">

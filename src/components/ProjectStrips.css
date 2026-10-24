@@ -1,22 +1,42 @@
 .projects {
+  --strip-label-gap: 20px;
+  --strip-tile-gutter: 12px;
+  --strip-block-gap: 72px;
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: var(--strip-block-gap);
   padding: 8px 0 72px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
 .project-label {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 12px;
+  align-items: baseline;
+  gap: 0;
+  margin: 0 0 var(--strip-label-gap);
   padding: 0 10px;
   color: var(--muted, #8a8a8a);
   font-size: 13px;
   font-weight: 400;
   line-height: normal;
   white-space: nowrap;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   opacity: 0;
+}
+
+.project-label::-webkit-scrollbar {
+  display: none;
+}
+
+.project-label-dot {
+  padding-inline: 0.35em;
 }
 
 .office-home .project-name,
@@ -35,7 +55,7 @@
 .project-strip {
   display: flex;
   align-items: stretch;
-  gap: 5px;
+  gap: var(--strip-tile-gutter);
   padding: 0 10px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -130,13 +150,10 @@
 
 @media (max-width: 640px) {
   .projects {
-    gap: 48px;
+    --strip-label-gap: 16px;
+    --strip-tile-gutter: 8px;
+    --strip-block-gap: 56px;
     padding-bottom: 56px;
-  }
-
-  .project-label {
-    white-space: normal;
-    flex-wrap: wrap;
   }
 }
 
