@@ -9,7 +9,7 @@ const VALID_TABS = new Set(['home']);
 const DEFAULT_DOCUMENT_TITLE = 'M Septian W - Design Work';
 
 const TAB_TITLES: Record<string, string> = {
-  home: DEFAULT_DOCUMENT_TITLE,
+  home: 'Septian Widaryanto',
 };
 
 const TAB_ANNOUNCEMENTS: Record<string, string> = {
@@ -38,23 +38,12 @@ const CmsPostPage = lazy(() => import('./components/CmsPostPage'));
 const AnimateExperiments = lazy(() => import('./components/AnimateExperiments'));
 
 function App() {
-  const [runEntryMotion, setRunEntryMotion] = useState(true);
   const isFirstNavigationRef = useRef(true);
   const [routeAnnouncement, setRouteAnnouncement] = useState('');
 
   const [activeTab, setActiveTab] = useState(() => getNavigationStateFromUrl().tab);
 
   const [currentPage, setCurrentPage] = useState<string | null>(() => getNavigationStateFromUrl().page);
-
-  const handleTabChange = (tab: string) => {
-    setActiveTab(tab);
-    setCurrentPage(null);
-    const url = new URL(window.location.href);
-    url.searchParams.set('tab', tab);
-    url.searchParams.delete('page');
-    url.hash = '';
-    window.history.pushState({}, '', url);
-  };
 
   const handlePageChange = (page: string | null) => {
     setCurrentPage(page);
@@ -71,16 +60,6 @@ function App() {
     document.body.classList.add('landing-page');
     return () => {
       document.body.classList.remove('landing-page');
-    };
-  }, []);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setRunEntryMotion(false);
-    }, 1400);
-
-    return () => {
-      window.clearTimeout(timer);
     };
   }, []);
 
@@ -159,15 +138,8 @@ function App() {
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {routeAnnouncement}
       </div>
-      <MedusaeBackground isDark={false} />
-      {!currentPage && (
-        <Hero
-          activeTab={activeTab}
-          onTabChange={handleTabChange}
-          onPageChange={handlePageChange}
-          runEntryMotion={runEntryMotion}
-        />
-      )}
+      {currentPage ? <MedusaeBackground isDark={false} /> : null}
+      {!currentPage && <Hero onPageChange={handlePageChange} />}
       {currentPage && (
         <section className="landing-hero">
           <div className="page-shell">

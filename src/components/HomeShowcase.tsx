@@ -1,19 +1,10 @@
 import { useEffect, useState } from 'react';
 import { hasSanityConfig, sanityClient } from '../lib/sanity';
-import PageLoading from './PageLoading';
-import './HomeShowcase.css';
+import { useOnceVisible } from './useOnceVisible';
+import './ProjectStrips.css';
 
 interface HomeShowcaseProps {
   onPageChange?: (page: string | null) => void;
-}
-
-interface ShowcaseItem {
-  id: string;
-  index: string;
-  title: string;
-  description: string;
-  page: string;
-  preview?: boolean;
 }
 
 interface CmsPost {
@@ -24,105 +15,250 @@ interface CmsPost {
   slug?: string;
 }
 
-const padIndex = (n: number) => String(n).padStart(2, '0');
-
 const PINNED_FIRST_SLUG = 'designing-and-building-melaka-internal-tools-after-2-years-on-retool';
-const PREVIEW_BY_TITLE = /4k|retool/i;
-const PREVIEW_SRC = '/showcase/melaka-internal-tools.mp4';
-const PREVIEW_POSTER = '/showcase/melaka-internal-tools.jpg';
+const HERO_PHOTO = '/hero/ghibli-coast.png';
 
-const FALLBACK_ITEMS: ShowcaseItem[] = [
-  {
-    id: 'fallback-melaka',
-    index: '01',
-    title: 'Designing and building Melaka Internal Tools after 2 years on Retool',
-    description: 'Project',
-    page: `cms-post:${PINNED_FIRST_SLUG}`,
-  },
-  {
-    id: 'fallback-promo',
-    index: '02',
-    title: 'Aligning UI to user expectations to increase conversion rate',
-    description: 'Project',
-    page: 'cms-post:aligning-ui-to-user-expectations-to-increase-conversion-rate',
-  },
-  {
-    id: 'fallback-ghostty',
-    index: '03',
-    title: 'Ghostty: turned the terminal into my design workflow',
-    description: 'Experiment',
-    page: 'cms-post:ghostty-turned-terminal-into-my-design-workflow',
-  },
-  {
-    id: 'fallback-flowchart',
-    index: '04',
-    title: 'Flowchart: tech sharing session',
-    description: 'Experiment',
-    page: 'cms-post:what-is-flowchart',
-  },
-].map((item) => ({
-  ...item,
-  preview: PREVIEW_BY_TITLE.test(item.title),
-}));
+interface TileSpec {
+  id: string;
+  title: string;
+  detail?: string;
+  width: number;
+  background: string;
+  color: string;
+  detailColor?: string;
+  titleSize: number;
+  regular?: boolean;
+  center?: boolean;
+  photo?: boolean;
+}
 
-const sortWithPinnedFirst = (posts: CmsPost[]) => {
-  const pinned = posts.filter((post) => post.slug === PINNED_FIRST_SLUG);
-  const rest = posts.filter((post) => post.slug !== PINNED_FIRST_SLUG);
-  return [...pinned, ...rest];
+interface StripSpec {
+  id: string;
+  title: string;
+  meta: string;
+  page?: string;
+  tiles: TileSpec[];
+}
+
+const MELAKA_TILES: TileSpec[] = [
+  {
+    id: 'melaka-name',
+    title: 'Melaka',
+    width: 200,
+    background: '#e8e6e1',
+    color: '#111111',
+    titleSize: 18,
+  },
+  {
+    id: 'melaka-mark',
+    title: 'M',
+    width: 140,
+    background: '#d4d0c8',
+    color: '#111111',
+    titleSize: 28,
+    center: true,
+  },
+  {
+    id: 'melaka-ops',
+    title: 'Ops platform',
+    detail: 'Figma and Claude Code',
+    width: 280,
+    background: '#fafaf9',
+    color: '#ffffff',
+    detailColor: 'rgba(255, 255, 255, 0.8)',
+    titleSize: 14,
+    photo: true,
+  },
+  {
+    id: 'melaka-quote',
+    title: 'Cut about $4,000 a year in tooling.',
+    width: 220,
+    background: '#f3f1ec',
+    color: '#111111',
+    titleSize: 13,
+    regular: true,
+  },
+  {
+    id: 'melaka-crop',
+    title: 'Mela…',
+    width: 180,
+    background: '#c9c4b8',
+    color: '#111111',
+    titleSize: 32,
+  },
+];
+
+const BRAND_TILES: TileSpec[] = [
+  {
+    id: 'brands-name',
+    title: 'Brands',
+    width: 180,
+    background: '#1f1a2e',
+    color: '#e8e4f0',
+    titleSize: 16,
+  },
+  {
+    id: 'brands-script',
+    title: 'Apps Script',
+    detail: 'Flags duplicates in seconds on sheets that took over 10 minutes to load',
+    width: 260,
+    background: '#2a1b5e',
+    color: '#c9c4e8',
+    detailColor: '#9faad0',
+    titleSize: 14,
+  },
+  {
+    id: 'brands-sites',
+    title: 'Three brand sites',
+    detail: 'Mobile responsive, from zero to launch',
+    width: 240,
+    background: '#9faad0',
+    color: '#1a1430',
+    detailColor: '#2a1b5e',
+    titleSize: 14,
+  },
+  {
+    id: 'brands-luxcrime',
+    title: 'Luxcrime',
+    width: 160,
+    background: '#ede9f7',
+    color: '#111111',
+    titleSize: 13,
+  },
+  {
+    id: 'brands-boho',
+    title: 'Bohopanna',
+    width: 200,
+    background: '#3d2e6b',
+    color: '#e8e4f0',
+    titleSize: 14,
+  },
+];
+
+const BETWEEN_TILES: TileSpec[] = [
+  {
+    id: 'between-tomat',
+    title: 'Tomat',
+    detail: 'macOS app I designed and built',
+    width: 200,
+    background: '#f5ede3',
+    color: '#111111',
+    detailColor: '#8a8a8a',
+    titleSize: 16,
+  },
+  {
+    id: 'between-mdtoppt',
+    title: 'mdtoppt',
+    detail: 'Web app. Markdown to decks.',
+    width: 240,
+    background: '#e8f0e9',
+    color: '#111111',
+    detailColor: '#8a8a8a',
+    titleSize: 16,
+  },
+  {
+    id: 'between-merchanto',
+    title: 'Merchanto',
+    detail: 'Design system at Hypefast',
+    width: 220,
+    background: '#111111',
+    color: '#fafaf9',
+    detailColor: '#8a8a8a',
+    titleSize: 14,
+  },
+  {
+    id: 'between-research',
+    title: 'AI assisted UX research',
+    detail: 'DeepSeek and Claude',
+    width: 260,
+    background: '#fafaf9',
+    color: '#ffffff',
+    detailColor: 'rgba(255, 255, 255, 0.8)',
+    titleSize: 14,
+    photo: true,
+  },
+];
+
+const markFirstViewportTiles = (strip: HTMLElement) => {
+  const tiles = strip.querySelectorAll<HTMLElement>('[data-tile]');
+  const right = window.innerWidth;
+  let index = 0;
+
+  tiles.forEach((tile) => {
+    const rect = tile.getBoundingClientRect();
+    const inFirstViewport = rect.left < right - 1 && rect.right > 0;
+    if (inFirstViewport && index < 6) {
+      tile.dataset.cascade = 'true';
+      tile.style.setProperty('--i', String(index));
+      index += 1;
+    }
+  });
 };
 
-function ShowcaseDesc({
-  children,
-  hint,
-  onHintClick,
+function ProjectStrip({
+  strip,
+  onPageChange,
 }: {
-  children: string;
-  hint?: string;
-  onHintClick?: () => void;
+  strip: StripSpec;
+  onPageChange?: (page: string | null) => void;
 }) {
+  const ref = useOnceVisible<HTMLElement>(markFirstViewportTiles);
+
   return (
-    <div className={hint ? 'showcase-item-desc showcase-item-desc--swap' : 'showcase-item-desc'}>
-      <span className="showcase-item-desc-text">{children}</span>
-      {hint ? (
-        <button
-          type="button"
-          className="showcase-item-desc-hint"
-          onClick={onHintClick}
-          tabIndex={-1}
-        >
-          {hint}
-          <svg
-            className="showcase-item-desc-hint-arrow"
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
+    <section className="project" ref={ref} aria-labelledby={`${strip.id}-label`}>
+      <h2 className="project-label" id={`${strip.id}-label`}>
+        {strip.page ? (
+          <button
+            type="button"
+            className="project-name-btn"
+            onClick={() => onPageChange?.(strip.page ?? null)}
           >
-            <path
-              d="M14 5.75L20.25 12L14 18.25M19.5 12H3.75"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
-      ) : null}
-    </div>
+            {strip.title}
+          </button>
+        ) : (
+          <span className="project-name">{strip.title}</span>
+        )}
+        <span aria-hidden="true">·</span>
+        <span>{strip.meta}</span>
+      </h2>
+      <div className="project-strip">
+        {strip.tiles.map((tile) => (
+          <article
+            key={tile.id}
+            data-tile=""
+            className={tile.center ? 'tile tile--center' : 'tile'}
+            style={{
+              width: tile.width,
+              background: tile.background,
+              color: tile.color,
+            }}
+          >
+            {tile.photo ? (
+              <img className="tile-media" src={HERO_PHOTO} alt="" width={1672} height={941} />
+            ) : null}
+            <p
+              className={tile.regular ? 'tile-title tile-title--regular' : 'tile-title'}
+              style={{ fontSize: tile.titleSize }}
+            >
+              {tile.title}
+            </p>
+            {tile.detail ? (
+              <p className="tile-detail" style={{ color: tile.detailColor }}>
+                {tile.detail}
+              </p>
+            ) : null}
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 
 export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
-  const [items, setItems] = useState<ShowcaseItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [melakaPage, setMelakaPage] = useState(`cms-post:${PINNED_FIRST_SLUG}`);
 
   useEffect(() => {
-    if (!sanityClient || !hasSanityConfig) {
-      setItems(FALLBACK_ITEMS);
-      setIsLoading(false);
-      return;
-    }
+    if (!sanityClient || !hasSanityConfig) return;
 
     const query = `*[_type == "post"
       && defined(slug.current)
@@ -140,30 +276,12 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
     sanityClient
       .fetch<CmsPost[]>(query)
       .then((posts) => {
-        if (cancelled) return;
-        if (!posts?.length) {
-          setItems(FALLBACK_ITEMS);
-          return;
-        }
-
-        setItems(
-          sortWithPinnedFirst(posts)
-            .filter((post) => post.title && post.slug)
-            .map((post, i) => ({
-              id: post._id,
-              index: padIndex(i + 1),
-              title: post.title as string,
-              description: post.subtitle || post.category || 'Post',
-              page: `cms-post:${post.slug}`,
-              preview: PREVIEW_BY_TITLE.test(post.title as string),
-            })),
-        );
+        if (cancelled || !posts?.length) return;
+        const pinned = posts.find((post) => post.slug === PINNED_FIRST_SLUG);
+        if (pinned?.slug) setMelakaPage(`cms-post:${pinned.slug}`);
       })
       .catch(() => {
-        if (!cancelled) setItems(FALLBACK_ITEMS);
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoading(false);
+        // Strips stay on the known Melaka article route.
       });
 
     return () => {
@@ -171,88 +289,33 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
     };
   }, []);
 
-  if (isLoading) {
-    return <PageLoading className="home-showcase-loading" />;
-  }
-
-  if (!items.length) return null;
-
-  const animateIndex = padIndex(items.length + 1);
+  const strips: StripSpec[] = [
+    {
+      id: 'melaka',
+      title: 'Melaka',
+      meta: 'Internal platform at Hypefast',
+      page: melakaPage,
+      tiles: MELAKA_TILES,
+    },
+    {
+      id: 'brands',
+      title: 'Brand sites and Brands',
+      meta: 'D2C websites and ops dashboard',
+      tiles: BRAND_TILES,
+    },
+    {
+      id: 'between',
+      title: 'Between projects',
+      meta: 'Tools I design and ship',
+      tiles: BETWEEN_TILES,
+    },
+  ];
 
   return (
-    <div className="home-showcase">
-      {items.map((item) => (
-        <article key={item.id} className="showcase-item" id={`showcase-${item.id}`}>
-          <header className="showcase-item-header">
-            <div className="showcase-item-heading">
-              <span className="showcase-item-index">{item.index}</span>
-              <h2 className="showcase-item-title">
-                <button
-                  type="button"
-                  className="showcase-item-title-btn"
-                  onClick={() => onPageChange?.(item.page)}
-                >
-                  {item.title}
-                </button>
-              </h2>
-            </div>
-            <ShowcaseDesc
-              hint="Click to read"
-              onHintClick={() => onPageChange?.(item.page)}
-            >
-              {item.description}
-            </ShowcaseDesc>
-          </header>
-
-          {item.preview ? (
-            <button
-              type="button"
-              className="showcase-item-surface showcase-item-surface--media"
-              onClick={() => onPageChange?.(item.page)}
-              aria-label={`Open ${item.title}`}
-            >
-              <img
-                className="showcase-item-media-poster"
-                src={PREVIEW_POSTER}
-                alt=""
-              />
-              <video
-                className="showcase-item-media"
-                src={PREVIEW_SRC}
-                poster={PREVIEW_POSTER}
-                muted
-                loop
-                playsInline
-                autoPlay
-                preload="metadata"
-              />
-            </button>
-          ) : null}
-        </article>
+    <div className="projects" id="work">
+      {strips.map((strip) => (
+        <ProjectStrip key={strip.id} strip={strip} onPageChange={onPageChange} />
       ))}
-
-      <article className="showcase-item" id="showcase-animate">
-        <header className="showcase-item-header">
-          <div className="showcase-item-heading">
-            <span className="showcase-item-index">{animateIndex}</span>
-            <h2 className="showcase-item-title">
-              <button
-                type="button"
-                className="showcase-item-title-btn"
-                onClick={() => onPageChange?.('animate-experiments')}
-              >
-                Animate
-              </button>
-            </h2>
-          </div>
-          <ShowcaseDesc
-            hint="Click to read"
-            onHintClick={() => onPageChange?.('animate-experiments')}
-          >
-            Animation experiment
-          </ShowcaseDesc>
-        </header>
-      </article>
     </div>
   );
 }
