@@ -24,36 +24,46 @@ interface CmsPost {
   slug?: string;
 }
 
+const padIndex = (n: number) => String(n).padStart(2, '0');
+
+const PINNED_FIRST_SLUG = 'designing-and-building-melaka-internal-tools-after-2-years-on-retool';
+const PREVIEW_BY_TITLE = /4k|retool/i;
+const PREVIEW_SRC = '/showcase/melaka-internal-tools.mp4';
+const PREVIEW_POSTER = '/showcase/melaka-internal-tools.jpg';
+
 const FALLBACK_ITEMS: ShowcaseItem[] = [
   {
-    id: 'fallback-promo',
+    id: 'fallback-melaka',
     index: '01',
+    title: 'Designing and building Melaka Internal Tools after 2 years on Retool',
+    description: 'Project',
+    page: `cms-post:${PINNED_FIRST_SLUG}`,
+  },
+  {
+    id: 'fallback-promo',
+    index: '02',
     title: 'Aligning UI to user expectations to increase conversion rate',
     description: 'Project',
     page: 'cms-post:aligning-ui-to-user-expectations-to-increase-conversion-rate',
   },
   {
     id: 'fallback-ghostty',
-    index: '02',
+    index: '03',
     title: 'Ghostty: turned the terminal into my design workflow',
     description: 'Experiment',
     page: 'cms-post:ghostty-turned-terminal-into-my-design-workflow',
   },
   {
     id: 'fallback-flowchart',
-    index: '03',
+    index: '04',
     title: 'Flowchart: tech sharing session',
     description: 'Experiment',
     page: 'cms-post:what-is-flowchart',
   },
-];
-
-const padIndex = (n: number) => String(n).padStart(2, '0');
-
-const PINNED_FIRST_SLUG = 'aligning-ui-to-user-expectations-to-increase-conversion-rate';
-const PREVIEW_BY_TITLE = /4k|retool/i;
-const PREVIEW_SRC = '/showcase/melaka-internal-tools.mp4';
-const PREVIEW_POSTER = '/showcase/melaka-internal-tools.jpg';
+].map((item) => ({
+  ...item,
+  preview: PREVIEW_BY_TITLE.test(item.title),
+}));
 
 const sortWithPinnedFirst = (posts: CmsPost[]) => {
   const pinned = posts.filter((post) => post.slug === PINNED_FIRST_SLUG);

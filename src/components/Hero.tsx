@@ -37,7 +37,7 @@ export default function Hero({
                                 , an insurtech company in Indonesia, for 60k+ insurance agents.
                             </p>
                             <p className="intro-paragraph">
-                                I loved shipping operational software with care for craft and details.
+                                I ship operational software end to end: research, UI, and AI-assisted builds I still own.
                             </p>
                         </div>
                     </div>
