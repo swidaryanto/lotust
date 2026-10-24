@@ -1,0 +1,134 @@
+.selected-work {
+  background: #10161d;
+  color: #e7eef5;
+  padding: 56px 20px 72px;
+}
+
+.selected-work-inner {
+  width: min(640px, 100%);
+  margin: 0 auto;
+}
+
+.selected-work-label {
+  margin: 0 0 16px;
+  color: #9aa6b4;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.selected-work-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.work-card {
+  margin: 0;
+  padding: 20px 22px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: #1b232e;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+.work-card--link {
+  width: 100%;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.work-card--link:focus-visible {
+  outline: 2px solid #d5e4f2;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-card--link:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.18);
+    background: #212b38;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card--link {
+    transition: none;
+  }
+
+  .work-card--link:hover {
+    transform: none;
+  }
+}
+
+.work-card-title {
+  margin: 0;
+  color: #f5f8fb;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.work-card-meta {
+  margin: 6px 0 0;
+  color: #a9b4c0;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.work-card-summary {
+  margin: 10px 0 0;
+  color: #c5ced6;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.selected-work-note {
+  margin: 22px 0 0;
+  color: #8b97a6;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.selected-work-note-link {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #d5dee8;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.selected-work-note-link:focus-visible {
+  outline: 2px solid #d5e4f2;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  .selected-work {
+    padding: 40px 16px 56px;
+  }
+
+  .work-card {
+    padding: 18px 16px 16px;
+    border-radius: 14px;
+  }
+
+  .work-card-title {
+    font-size: 17px;
+  }
+}

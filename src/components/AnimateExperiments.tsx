@@ -5,6 +5,7 @@ import './ProjectPage.css';
 
 interface AnimateExperimentsProps {
   onBack: () => void;
+  backLabel?: string;
 }
 
 const FINE_HOVER = '(hover: hover) and (pointer: fine)';
@@ -160,7 +161,7 @@ const DEMOS = [
   { title: 'Toast', Demo: ToastDemo },
 ];
 
-export default function AnimateExperiments({ onBack }: AnimateExperimentsProps) {
+export default function AnimateExperiments({ onBack, backLabel = 'Back to Home' }: AnimateExperimentsProps) {
   return (
     <article className="project-page">
       <header className="project-header">
@@ -183,7 +184,7 @@ export default function AnimateExperiments({ onBack }: AnimateExperimentsProps) 
 
         <button className="project-back project-back--after" onClick={onBack}>
           <BackArrowIcon />
-          Back to Home
+          {backLabel}
         </button>
       </div>
     </article>

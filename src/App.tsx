@@ -1,19 +1,26 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Hero from './components/Hero';
+import Resume from './components/Resume';
+import SiteNav from './components/SiteNav';
+import StudyCaseList from './components/StudyCaseList';
 import BackArrowIcon from './components/BackArrowIcon';
 import MedusaeBackground from './components/MedusaeBackground';
 import PageLoading from './components/PageLoading';
 import './components/PageShell.css';
 
-const VALID_TABS = new Set(['home']);
+const VALID_TABS = new Set(['home', 'study', 'resume']);
 const DEFAULT_DOCUMENT_TITLE = 'M Septian W - Design Work';
 
 const TAB_TITLES: Record<string, string> = {
   home: DEFAULT_DOCUMENT_TITLE,
+  study: 'Study Case · Septian Widaryanto',
+  resume: 'Resume · Septian Widaryanto',
 };
 
 const TAB_ANNOUNCEMENTS: Record<string, string> = {
   home: 'Home loaded',
+  study: 'Study Case loaded',
+  resume: 'Resume loaded',
 };
 
 const getPageAnnouncement = (page: string) => {
@@ -27,7 +34,8 @@ const getPageAnnouncement = (page: string) => {
 const getNavigationStateFromUrl = () => {
   const params = new URLSearchParams(window.location.search);
   const tabParam = params.get('tab') || 'home';
-  const tab = VALID_TABS.has(tabParam) ? tabParam : 'home';
+  const normalized = tabParam === 'activity' ? 'study' : tabParam;
+  const tab = VALID_TABS.has(normalized) ? normalized : 'home';
   const page = params.get('page') || null;
   return { tab, page };
 };
@@ -38,7 +46,6 @@ const CmsPostPage = lazy(() => import('./components/CmsPostPage'));
 const AnimateExperiments = lazy(() => import('./components/AnimateExperiments'));
 
 function App() {
-  const [runEntryMotion, setRunEntryMotion] = useState(true);
   const isFirstNavigationRef = useRef(true);
   const [routeAnnouncement, setRouteAnnouncement] = useState('');
 
@@ -75,14 +82,15 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setRunEntryMotion(false);
-    }, 1400);
-
+    const onHome = !currentPage && activeTab === 'home';
+    const onStudy = !currentPage && activeTab === 'study';
+    document.body.classList.toggle('hybrid-home', onHome);
+    document.body.classList.toggle('hybrid-study', onStudy);
     return () => {
-      window.clearTimeout(timer);
+      document.body.classList.remove('hybrid-home');
+      document.body.classList.remove('hybrid-study');
     };
-  }, []);
+  }, [activeTab, currentPage]);
 
   useEffect(() => {
     const syncStateFromUrl = () => {
@@ -124,16 +132,19 @@ function App() {
     setRouteAnnouncement(announcement);
   }, [activeTab, currentPage]);
 
+  const backLabel =
+    activeTab === 'study' ? 'Back to Study Case' : activeTab === 'resume' ? 'Back to Resume' : 'Back to Home';
+
   const renderContent = () => {
     if (currentPage?.startsWith('cms-post:')) {
       const slug = currentPage.replace('cms-post:', '');
-      return <CmsPostPage slug={slug} onBack={() => handlePageChange(null)} />;
+      return <CmsPostPage slug={slug} onBack={() => handlePageChange(null)} backLabel={backLabel} />;
     }
     if (currentPage === 'promo-visibility') {
-      return <PromoVisibility onBack={() => handlePageChange(null)} />;
+      return <PromoVisibility onBack={() => handlePageChange(null)} backLabel={backLabel} />;
     }
     if (currentPage === 'animate-experiments') {
-      return <AnimateExperiments onBack={() => handlePageChange(null)} />;
+      return <AnimateExperiments onBack={() => handlePageChange(null)} backLabel={backLabel} />;
     }
     if (currentPage === 'chatgpt-coming-soon') {
       return (
@@ -144,7 +155,7 @@ function App() {
             style={{ marginBottom: '2rem' }}
           >
             <BackArrowIcon />
-          Back to Home
+            {backLabel}
           </button>
           <ComingSoon />
         </div>
@@ -160,13 +171,31 @@ function App() {
         {routeAnnouncement}
       </div>
       <MedusaeBackground isDark={false} />
-      {!currentPage && (
+      {!currentPage && activeTab === 'home' && (
         <Hero
           activeTab={activeTab}
           onTabChange={handleTabChange}
           onPageChange={handlePageChange}
-          runEntryMotion={runEntryMotion}
         />
+      )}
+      {!currentPage && activeTab === 'study' && (
+        <StudyCaseList
+          activeTab={activeTab}
+          onTabChange={handleTabChange}
+          onPageChange={handlePageChange}
+        />
+      )}
+      {!currentPage && activeTab === 'resume' && (
+        <section className="landing-hero">
+          <div className="page-shell">
+            <div className="resume-frame">
+              <SiteNav activeTab={activeTab} onTabChange={handleTabChange} tone="default" />
+              <main id="main-content">
+                <Resume />
+              </main>
+            </div>
+          </div>
+        </section>
       )}
       {currentPage && (
         <section className="landing-hero">

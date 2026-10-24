@@ -3,14 +3,15 @@ import BackArrowIcon from './BackArrowIcon';
 
 interface PromoVisibilityProps {
     onBack: () => void;
+    backLabel?: string;
 }
 
-export default function PromoVisibility({ onBack }: PromoVisibilityProps) {
+export default function PromoVisibility({ onBack, backLabel = 'Back to Home' }: PromoVisibilityProps) {
     return (
         <article className="project-page">
             <button className="project-back" onClick={onBack}>
                 <BackArrowIcon />
-                Back to Home
+                {backLabel}
             </button>
 
             <header className="project-header">

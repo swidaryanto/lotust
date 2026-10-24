@@ -8,6 +8,7 @@ import './ProjectPage.css';
 interface CmsPostPageProps {
   slug: string;
   onBack: () => void;
+  backLabel?: string;
 }
 
 interface PortableTextSpan {
@@ -284,7 +285,7 @@ const useLightbox = (imageBlocks: PortableTextBlock[]) => {
   return { lightboxIndex, setLightboxIndex, closeLightbox, goToNextImage, goToPrevImage };
 };
 
-export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
+export default function CmsPostPage({ slug, onBack, backLabel = 'Back to Home' }: CmsPostPageProps) {
   const [post, setPost] = useState<CmsPost | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -376,7 +377,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
     return () => document.removeEventListener('keydown', onTabKeyDown);
   }, [lightboxIndex]);
 
-  if (shouldFallbackToStaticPromo) return <PromoVisibility onBack={onBack} />;
+  if (shouldFallbackToStaticPromo) return <PromoVisibility onBack={onBack} backLabel={backLabel} />;
 
   if (loading) {
     return <PageLoading className="page-loading--article" />;
@@ -388,7 +389,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
         <div className="project-page-inset">
           <button className="project-back" onClick={onBack}>
             <BackArrowIcon />
-            Back to Home
+            {backLabel}
           </button>
           <div className="project-surface">
             <p className="project-surface-message">Post not found or not published in Sanity Studio yet.</p>
@@ -425,7 +426,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
 
         <button className="project-back project-back--after" onClick={onBack}>
           <BackArrowIcon />
-          Back to Home
+          {backLabel}
         </button>
       </div>
 
