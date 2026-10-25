@@ -4,6 +4,7 @@
   --ink: #111111;
   --body: #444444;
   --muted: #8a8a8a;
+  --strip-label-gap: 16px;
   min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
@@ -232,8 +233,8 @@
   flex: 0 0 340px;
 }
 
-.section-label {
-  margin-bottom: 12px;
+.office-home h2.section-label {
+  margin: 0 0 var(--strip-label-gap);
   color: var(--ink);
   font-size: 13px;
   font-weight: 500;
