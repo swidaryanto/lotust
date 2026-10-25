@@ -210,16 +210,20 @@ function ProjectStrip({
         {strip.page ? (
           <button
             type="button"
-            className="project-name-btn"
+            className="project-label-link"
             onClick={() => onPageChange?.(strip.page ?? null)}
           >
-            {strip.title}
+            <span className="project-name">{strip.title}</span>
+            <span className="project-label-dot" aria-hidden="true">·</span>
+            <span className="project-label-meta">{strip.meta}</span>
           </button>
         ) : (
-          <span className="project-name">{strip.title}</span>
+          <>
+            <span className="project-name">{strip.title}</span>
+            <span className="project-label-dot" aria-hidden="true">·</span>
+            <span className="project-label-meta">{strip.meta}</span>
+          </>
         )}
-        <span className="project-label-dot" aria-hidden="true">·</span>
-        <span>{strip.meta}</span>
       </h2>
       <div className="project-strip">
         {strip.tiles.map((tile) => (

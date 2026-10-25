@@ -1,5 +1,5 @@
 .projects {
-  --strip-label-gap: 32px;
+  --strip-label-gap: 16px;
   --strip-tile-gutter: 12px;
   --strip-block-gap: 72px;
   display: flex;
@@ -39,13 +39,48 @@
   padding-inline: 0.35em;
 }
 
-.office-home .project-name,
-.office-home .project-name-btn {
+.office-home .project-name {
   color: var(--ink, #111111);
   font-size: 13px;
   font-weight: 500;
   line-height: normal;
   text-align: left;
+}
+
+.office-home .project-label-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 150ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.office-home .project-label-meta {
+  color: var(--muted, #8a8a8a);
+}
+
+@media (hover: hover) {
+  .office-home .project-label-link:hover {
+    opacity: 0.72;
+  }
+
+  .office-home .project-label-link:hover .project-name,
+  .office-home .project-label-link:hover .project-label-meta {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .office-home .project-label-link:hover .project-label-meta {
+    color: var(--ink, #111111);
+  }
 }
 
 .project[data-inview='true'] .project-label {
@@ -150,7 +185,6 @@
 
 @media (max-width: 640px) {
   .projects {
-    --strip-label-gap: 24px;
     --strip-tile-gutter: 8px;
     --strip-block-gap: 56px;
     padding-bottom: 56px;
@@ -158,8 +192,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .office-home .project-label-link,
   .tile {
-    transition: opacity 150ms linear;
+    transition: none;
   }
 
   .tile:hover {
