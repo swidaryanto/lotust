@@ -2,6 +2,7 @@
   --strip-label-gap: 16px;
   --strip-tile-gutter: 12px;
   --strip-block-gap: 72px;
+  --strip-inline: 24px;
   display: flex;
   flex-direction: column;
   gap: var(--strip-block-gap);
@@ -19,7 +20,7 @@
   align-items: baseline;
   gap: 0;
   margin: 0 0 var(--strip-label-gap);
-  padding: 0 24px;
+  padding: 0 var(--strip-inline);
   color: var(--muted, #8a8a8a);
   font-size: 13px;
   font-weight: 400;
@@ -112,7 +113,7 @@
   display: flex;
   align-items: stretch;
   gap: var(--strip-tile-gutter);
-  padding: 0 24px;
+  padding: 0 var(--strip-inline);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -214,6 +215,7 @@ a.tile {
   .projects {
     --strip-tile-gutter: 8px;
     --strip-block-gap: 56px;
+    --strip-inline: 16px;
     padding-bottom: 56px;
   }
 }
