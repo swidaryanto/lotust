@@ -77,12 +77,20 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const scrollToTop = () => {
+    const scrollForRoute = () => {
+      const hash = window.location.hash;
+      if (!currentPage && /^#[A-Za-z][\w-]*$/.test(hash)) {
+        const target = document.getElementById(hash.slice(1));
+        if (target) {
+          target.scrollIntoView({ behavior: 'auto', block: 'start' });
+          return;
+        }
+      }
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     };
 
-    scrollToTop();
-    requestAnimationFrame(scrollToTop);
+    scrollForRoute();
+    requestAnimationFrame(scrollForRoute);
   }, [activeTab, currentPage]);
 
   useEffect(() => {
@@ -103,11 +111,9 @@ function App() {
     setRouteAnnouncement(announcement);
   }, [activeTab, currentPage]);
 
+  const isCasePage = currentPage?.startsWith('cms-post:');
+
   const renderContent = () => {
-    if (currentPage?.startsWith('cms-post:')) {
-      const slug = currentPage.replace('cms-post:', '');
-      return <CmsPostPage slug={slug} onBack={() => handlePageChange(null)} />;
-    }
     if (currentPage === 'promo-visibility') {
       return <PromoVisibility onBack={() => handlePageChange(null)} />;
     }
@@ -138,9 +144,17 @@ function App() {
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {routeAnnouncement}
       </div>
-      {currentPage ? <MedusaeBackground isDark={false} /> : null}
+      {currentPage && !isCasePage ? <MedusaeBackground isDark={false} /> : null}
       {!currentPage && <Hero onPageChange={handlePageChange} />}
-      {currentPage && (
+      {currentPage && currentPage.startsWith('cms-post:') ? (
+        <Suspense fallback={<PageLoading className="page-loading--article" />}>
+          <CmsPostPage
+            slug={currentPage.slice('cms-post:'.length)}
+            onBack={() => handlePageChange(null)}
+          />
+        </Suspense>
+      ) : null}
+      {currentPage && !isCasePage && (
         <section className="landing-hero">
           <div className="page-shell">
             <main id="main-content" className="page-main page-main--article">

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { hasSanityConfig, sanityClient } from '../lib/sanity';
+import { useEffect, useState, type MouseEvent } from 'react';
+import { hasSanityConfig, sanityFetch, urlFor } from '../lib/sanity';
 import { useOnceVisible } from './useOnceVisible';
 import './ProjectStrips.css';
 
@@ -7,12 +7,19 @@ interface HomeShowcaseProps {
   onPageChange?: (page: string | null) => void;
 }
 
+interface CoverImage {
+  asset?: {
+    _ref?: string;
+  };
+}
+
 interface CmsPost {
   _id: string;
   title?: string;
-  subtitle?: string;
-  category?: string;
   slug?: string;
+  mainImage?: CoverImage | null;
+  cover?: CoverImage | null;
+  coverImage?: CoverImage | null;
 }
 
 const PINNED_FIRST_SLUG = 'designing-and-building-melaka-internal-tools-after-2-years-on-retool';
@@ -30,6 +37,8 @@ interface TileSpec {
   regular?: boolean;
   center?: boolean;
   photo?: boolean;
+  page?: string;
+  imageUrl?: string;
 }
 
 interface StripSpec {
@@ -37,8 +46,77 @@ interface StripSpec {
   title: string;
   meta: string;
   page?: string;
+  mutedLabel?: boolean;
   tiles: TileSpec[];
 }
+
+const NOTES_FALLBACK: CmsPost[] = [
+  {
+    _id: 'fallback-ghostty',
+    title: 'Ghostty: terminal new experience',
+    slug: 'ghostty-terminal-new-experience',
+  },
+  {
+    _id: 'fallback-conversion',
+    title: 'Aligning UI to user expectations to increase conversion rate',
+    slug: 'aligning-ui-to-user-expectations-to-increase-conversion-rate',
+  },
+  {
+    _id: 'fallback-flowchart',
+    title: 'Flowchart: tech sharing session',
+    slug: 'what-is-flowchart',
+  },
+];
+
+const pageHref = (page: string) => `/?page=${encodeURIComponent(page)}`;
+
+const followPageLink = (
+  event: MouseEvent<HTMLAnchorElement>,
+  page: string,
+  onPageChange?: (next: string | null) => void,
+) => {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
+  }
+  event.preventDefault();
+  onPageChange?.(page);
+};
+
+const coverFromPost = (post: CmsPost) => {
+  const source = [post.mainImage, post.cover, post.coverImage].find((image) => image?.asset?._ref);
+  if (!source?.asset?._ref) return undefined;
+  const built = urlFor(source);
+  if (!built) return undefined;
+  return built.width(640).fit('max').auto('format').url() || undefined;
+};
+
+const toNotesTile = (post: CmsPost): TileSpec | null => {
+  if (!post.slug || post.slug === PINNED_FIRST_SLUG) return null;
+  const imageUrl = coverFromPost(post);
+  return {
+    id: post._id || post.slug,
+    title: post.title?.trim() || post.slug,
+    page: `cms-post:${post.slug}`,
+    width: imageUrl ? 280 : 260,
+    background: imageUrl ? '#111111' : '#f3f1ec',
+    color: imageUrl ? '#ffffff' : '#111111',
+    titleSize: 14,
+    imageUrl,
+  };
+};
+
+const notesTilesFromPosts = (posts: CmsPost[]) =>
+  posts.flatMap((post) => {
+    const tile = toNotesTile(post);
+    return tile ? [tile] : [];
+  });
 
 const MELAKA_TILES: TileSpec[] = [
   {
@@ -204,55 +282,88 @@ function ProjectStrip({
 }) {
   const ref = useOnceVisible<HTMLElement>(markFirstViewportTiles);
 
+  const labelClass = strip.mutedLabel ? 'project-label project-label--muted' : 'project-label';
+  const label = (
+    <>
+      <span className="project-name">{strip.title}</span>
+      <span className="project-label-dot" aria-hidden="true">·</span>
+      <span className="project-label-meta">{strip.meta}</span>
+    </>
+  );
+
   return (
     <section className="project" ref={ref} aria-labelledby={`${strip.id}-label`}>
-      <h2 className="project-label" id={`${strip.id}-label`}>
+      <h2 className={labelClass} id={`${strip.id}-label`}>
         {strip.page ? (
-          <button
-            type="button"
+          <a
             className="project-label-link"
-            onClick={() => onPageChange?.(strip.page ?? null)}
+            href={pageHref(strip.page)}
+            onClick={(event) => followPageLink(event, strip.page as string, onPageChange)}
           >
-            <span className="project-name">{strip.title}</span>
-            <span className="project-label-dot" aria-hidden="true">·</span>
-            <span className="project-label-meta">{strip.meta}</span>
-          </button>
+            {label}
+          </a>
         ) : (
-          <>
-            <span className="project-name">{strip.title}</span>
-            <span className="project-label-dot" aria-hidden="true">·</span>
-            <span className="project-label-meta">{strip.meta}</span>
-          </>
+          label
         )}
       </h2>
       <div className="project-strip">
-        {strip.tiles.map((tile) => (
-          <article
-            key={tile.id}
-            data-tile=""
-            className={tile.center ? 'tile tile--center' : 'tile'}
-            style={{
-              width: tile.width,
-              background: tile.background,
-              color: tile.color,
-            }}
-          >
-            {tile.photo ? (
-              <img className="tile-media" src={HERO_PHOTO} alt="" width={1672} height={941} />
-            ) : null}
-            <p
-              className={tile.regular ? 'tile-title tile-title--regular' : 'tile-title'}
-              style={{ fontSize: tile.titleSize }}
-            >
-              {tile.title}
-            </p>
-            {tile.detail ? (
-              <p className="tile-detail" style={{ color: tile.detailColor }}>
-                {tile.detail}
+        {strip.tiles.map((tile) => {
+          const destination = tile.page ?? strip.page;
+          const className = tile.center ? 'tile tile--center' : 'tile';
+          const style = {
+            width: tile.width,
+            background: tile.background,
+            color: tile.color,
+          };
+          const media = tile.imageUrl ?? (tile.photo ? HERO_PHOTO : null);
+          const face = (
+            <>
+              {media ? (
+                <img
+                  className="tile-media"
+                  src={media}
+                  alt=""
+                  width={tile.imageUrl ? 640 : 1672}
+                  height={tile.imageUrl ? 384 : 941}
+                  decoding="async"
+                  loading={tile.imageUrl ? 'lazy' : undefined}
+                />
+              ) : null}
+              <p
+                className={tile.regular ? 'tile-title tile-title--regular' : 'tile-title'}
+                style={{ fontSize: tile.titleSize }}
+              >
+                {tile.title}
               </p>
-            ) : null}
-          </article>
-        ))}
+              {tile.detail ? (
+                <p className="tile-detail" style={{ color: tile.detailColor }}>
+                  {tile.detail}
+                </p>
+              ) : null}
+            </>
+          );
+
+          if (!destination) {
+            return (
+              <article key={tile.id} data-tile="" className={className} style={style}>
+                {face}
+              </article>
+            );
+          }
+
+          return (
+            <a
+              key={tile.id}
+              data-tile=""
+              className={className}
+              style={style}
+              href={pageHref(destination)}
+              onClick={(event) => followPageLink(event, destination, onPageChange)}
+            >
+              {face}
+            </a>
+          );
+        })}
       </div>
     </section>
   );
@@ -260,9 +371,12 @@ function ProjectStrip({
 
 export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
   const [melakaPage, setMelakaPage] = useState(`cms-post:${PINNED_FIRST_SLUG}`);
+  const [notesTiles, setNotesTiles] = useState<TileSpec[] | null>(() =>
+    hasSanityConfig ? null : notesTilesFromPosts(NOTES_FALLBACK),
+  );
 
   useEffect(() => {
-    if (!sanityClient || !hasSanityConfig) return;
+    if (!hasSanityConfig) return;
 
     const query = `*[_type == "post"
       && defined(slug.current)
@@ -270,22 +384,24 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
     ] | order(coalesce(publishedAt, _createdAt) desc){
       _id,
       title,
-      subtitle,
-      category,
+      mainImage,
+      cover,
+      coverImage,
       "slug": slug.current
     }`;
 
     let cancelled = false;
 
-    sanityClient
-      .fetch<CmsPost[]>(query)
+    sanityFetch<CmsPost[]>(query)
       .then((posts) => {
-        if (cancelled || !posts?.length) return;
-        const pinned = posts.find((post) => post.slug === PINNED_FIRST_SLUG);
+        if (cancelled) return;
+        const published = posts ?? [];
+        const pinned = published.find((post) => post.slug === PINNED_FIRST_SLUG);
         if (pinned?.slug) setMelakaPage(`cms-post:${pinned.slug}`);
+        setNotesTiles(notesTilesFromPosts(published));
       })
       .catch(() => {
-        // Strips stay on the known Melaka article route.
+        if (!cancelled) setNotesTiles(notesTilesFromPosts(NOTES_FALLBACK));
       });
 
     return () => {
@@ -301,6 +417,17 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
       page: melakaPage,
       tiles: MELAKA_TILES,
     },
+    ...(notesTiles?.length
+      ? [
+          {
+            id: 'notes',
+            title: 'Notes',
+            meta: 'Writing',
+            mutedLabel: true,
+            tiles: notesTiles,
+          },
+        ]
+      : []),
     {
       id: 'brands',
       title: 'Brand sites and Brands',
