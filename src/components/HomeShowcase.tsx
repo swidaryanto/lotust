@@ -1,5 +1,5 @@
 import { useEffect, useState, type MouseEvent } from 'react';
-import { hasSanityConfig, sanityClient, urlFor } from '../lib/sanity';
+import { hasSanityConfig, sanityFetch, urlFor } from '../lib/sanity';
 import { useOnceVisible } from './useOnceVisible';
 import './ProjectStrips.css';
 
@@ -376,7 +376,7 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
   );
 
   useEffect(() => {
-    if (!sanityClient || !hasSanityConfig) return;
+    if (!hasSanityConfig) return;
 
     const query = `*[_type == "post"
       && defined(slug.current)
@@ -392,8 +392,7 @@ export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
 
     let cancelled = false;
 
-    sanityClient
-      .fetch<CmsPost[]>(query)
+    sanityFetch<CmsPost[]>(query)
       .then((posts) => {
         if (cancelled) return;
         const published = posts ?? [];

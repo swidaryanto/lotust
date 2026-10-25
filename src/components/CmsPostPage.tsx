@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
-import { hasSanityConfig, sanityClient, urlFor } from '../lib/sanity';
+import { sanityFetch, urlFor } from '../lib/sanity';
 import { useOnceVisible } from './useOnceVisible';
 import PromoVisibility from './PromoVisibility';
 import PageLoading from './PageLoading';
@@ -156,17 +156,24 @@ const takeLede = (blocks: PortableTextBlock[]) => {
   return { lede: '', skipKey: undefined };
 };
 
+const sizeFromAssetRef = (ref?: string) => {
+  const match = ref?.match(/-(\d+)x(\d+)-/);
+  if (!match) return {};
+  return { width: Number(match[1]), height: Number(match[2]) };
+};
+
 const toCaseImage = (block: PortableTextBlock, title: string): CaseImage | null => {
   const url = urlFor(block)?.width(1600).fit('max').auto('format').url();
   if (!url) return null;
   const caption = block.caption?.trim();
+  const fromRef = sizeFromAssetRef(block.asset?._ref);
   return {
     key: block._key || url,
     url,
     alt: block.alt?.trim() || title,
     caption: caption || undefined,
-    width: block.width,
-    height: block.height,
+    width: block.width || fromRef.width,
+    height: block.height || fromRef.height,
   };
 };
 
@@ -430,39 +437,33 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   useEffect(() => () => { document.title = defaultDocumentTitle; }, []);
 
   useEffect(() => {
-    if (!sanityClient || !hasSanityConfig) {
-      setFailed(true);
-      setLoading(false);
-      return;
-    }
-
-    const query = `*[_type == "post" && slug.current == $slug][0]{
+    const query = `*[_type == "post" && slug.current == $slug && !(_id in path("drafts.**"))][0]{
       _id,
       title,
       subtitle,
       category,
-      mainImage{
-        alt,
-        caption,
-        asset,
-        "width": asset->metadata.dimensions.width,
-        "height": asset->metadata.dimensions.height
-      },
-      body[]{
-        ...,
-        "width": asset->metadata.dimensions.width,
-        "height": asset->metadata.dimensions.height
-      }
+      mainImage,
+      body
     }`;
 
-    sanityClient
-      .fetch<CmsPost | null>(query, { slug })
+    let cancelled = false;
+
+    sanityFetch<CmsPost | null>(query, { slug })
       .then((result) => {
+        if (cancelled) return;
         if (!result) { setFailed(true); return; }
         setPost(result);
       })
-      .catch(() => setFailed(true))
-      .finally(() => setLoading(false));
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
 
   const blocks = useMemo(() => {
