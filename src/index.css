@@ -41,7 +41,7 @@ body {
 }
 
 body.landing-page {
-  background-color: var(--stripe-bg);
+  background-color: #fafaf9;
   color: var(--color-text-primary);
 }
 

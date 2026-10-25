@@ -1,0 +1,235 @@
+.projects {
+  --strip-label-gap: 16px;
+  --strip-tile-gutter: 12px;
+  --strip-block-gap: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--strip-block-gap);
+  padding: 8px 0 72px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.office-home h2.project-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  margin: 0 0 var(--strip-label-gap);
+  padding: 0 24px;
+  color: var(--muted, #8a8a8a);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  opacity: 0;
+}
+
+.project-label::-webkit-scrollbar {
+  display: none;
+}
+
+.project-label-dot {
+  padding-inline: 0.35em;
+}
+
+.office-home .project-name {
+  color: var(--ink, #111111);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: normal;
+  text-align: left;
+}
+
+.office-home .project-label-link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  margin: 0;
+  padding: 0 0 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 150ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 150ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.office-home .project-label-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--ink, #111111);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+  transition: transform 150ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.office-home .project-label-meta {
+  color: var(--muted, #8a8a8a);
+  transition: color 150ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.office-home .project-label-link:hover .project-label-meta,
+.office-home .project-label-link:focus-visible .project-label-meta {
+  color: var(--ink, #111111);
+}
+
+.office-home .project-label-link:hover::after,
+.office-home .project-label-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.office-home .project-label-link:active {
+  opacity: 0.7;
+  transition-duration: 80ms;
+}
+
+.project[data-inview='true'] .project-label {
+  animation: officeFade 200ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.project-strip {
+  display: flex;
+  align-items: stretch;
+  gap: var(--strip-tile-gutter);
+  padding: 0 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.project-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.project:not([data-inview='true']) .tile {
+  opacity: 0;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  height: 168px;
+  padding: 16px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+  transition: filter 150ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.tile--center {
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.tile-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  pointer-events: none;
+}
+
+.tile-title,
+.tile-detail {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+}
+
+.tile-title {
+  font-weight: 500;
+  line-height: normal;
+}
+
+.tile-title--regular {
+  font-weight: 400;
+}
+
+.tile-detail {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile:hover {
+    filter: brightness(1.06);
+  }
+}
+
+.project[data-inview='true'] [data-cascade='true'] {
+  animation: officeTile 280ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+@keyframes officeTile {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .projects {
+    --strip-tile-gutter: 8px;
+    --strip-block-gap: 56px;
+    padding-bottom: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .office-home .project-label-link,
+  .office-home .project-label-link::after,
+  .office-home .project-label-meta,
+  .tile {
+    transition: none;
+  }
+
+  .office-home .project-label-link:hover::after,
+  .office-home .project-label-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .tile:hover {
+    filter: none;
+    opacity: 0.88;
+  }
+
+  .project[data-inview='true'] .project-label,
+  .project[data-inview='true'] .tile {
+    animation-name: officeFade;
+    animation-duration: 350ms;
+    animation-delay: 0ms;
+    transform: none;
+  }
+}
