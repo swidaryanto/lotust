@@ -1,5 +1,4 @@
-import { useEffect, useState, type MouseEvent } from 'react';
-import { hasSanityConfig, sanityFetch, urlFor } from '../lib/sanity';
+import { type CSSProperties, type MouseEvent } from 'react';
 import { useOnceVisible } from './useOnceVisible';
 import './ProjectStrips.css';
 
@@ -7,22 +6,10 @@ interface HomeShowcaseProps {
   onPageChange?: (page: string | null) => void;
 }
 
-interface CoverImage {
-  asset?: {
-    _ref?: string;
-  };
-}
-
-interface CmsPost {
-  _id: string;
-  title?: string;
-  slug?: string;
-  mainImage?: CoverImage | null;
-  cover?: CoverImage | null;
-  coverImage?: CoverImage | null;
-}
-
-const PINNED_FIRST_SLUG = 'designing-and-building-melaka-internal-tools-after-2-years-on-retool';
+const MELAKA_SLUG = 'designing-and-building-melaka-internal-tools-after-2-years-on-retool';
+const CONVERSION_SLUG = 'aligning-ui-to-user-expectations-to-increase-conversion-rate';
+const GHOSTTY_SLUG = 'ghostty-terminal-new-experience';
+const FLOWCHART_SLUG = 'what-is-flowchart';
 const HERO_PHOTO = '/hero/ghibli-coast.png';
 
 interface TileSpec {
@@ -35,10 +22,9 @@ interface TileSpec {
   detailColor?: string;
   titleSize: number;
   regular?: boolean;
-  center?: boolean;
+  padding?: string;
   photo?: boolean;
   page?: string;
-  imageUrl?: string;
 }
 
 interface StripSpec {
@@ -47,26 +33,9 @@ interface StripSpec {
   meta: string;
   page?: string;
   mutedLabel?: boolean;
+  lead?: boolean;
   tiles: TileSpec[];
 }
-
-const NOTES_FALLBACK: CmsPost[] = [
-  {
-    _id: 'fallback-ghostty',
-    title: 'Ghostty: terminal new experience',
-    slug: 'ghostty-terminal-new-experience',
-  },
-  {
-    _id: 'fallback-conversion',
-    title: 'Aligning UI to user expectations to increase conversion rate',
-    slug: 'aligning-ui-to-user-expectations-to-increase-conversion-rate',
-  },
-  {
-    _id: 'fallback-flowchart',
-    title: 'Flowchart: tech sharing session',
-    slug: 'what-is-flowchart',
-  },
-];
 
 const pageHref = (page: string) => `/?page=${encodeURIComponent(page)}`;
 
@@ -89,127 +58,84 @@ const followPageLink = (
   onPageChange?.(page);
 };
 
-const coverFromPost = (post: CmsPost) => {
-  const source = [post.mainImage, post.cover, post.coverImage].find((image) => image?.asset?._ref);
-  if (!source?.asset?._ref) return undefined;
-  const built = urlFor(source);
-  if (!built) return undefined;
-  return built.width(640).fit('max').auto('format').url() || undefined;
-};
-
-const toNotesTile = (post: CmsPost): TileSpec | null => {
-  if (!post.slug || post.slug === PINNED_FIRST_SLUG) return null;
-  const imageUrl = coverFromPost(post);
-  return {
-    id: post._id || post.slug,
-    title: post.title?.trim() || post.slug,
-    page: `cms-post:${post.slug}`,
-    width: imageUrl ? 280 : 260,
-    background: imageUrl ? '#111111' : '#f3f1ec',
-    color: imageUrl ? '#ffffff' : '#111111',
-    titleSize: 14,
-    imageUrl,
-  };
-};
-
-const notesTilesFromPosts = (posts: CmsPost[]) =>
-  posts.flatMap((post) => {
-    const tile = toNotesTile(post);
-    return tile ? [tile] : [];
-  });
+const MELAKA_PAGE = `cms-post:${MELAKA_SLUG}`;
 
 const MELAKA_TILES: TileSpec[] = [
   {
-    id: 'melaka-name',
-    title: 'Melaka',
-    width: 200,
-    background: '#e8e6e1',
-    color: '#111111',
-    titleSize: 18,
-  },
-  {
-    id: 'melaka-mark',
-    title: 'M',
-    width: 140,
-    background: '#d4d0c8',
-    color: '#111111',
-    titleSize: 28,
-    center: true,
-  },
-  {
-    id: 'melaka-ops',
-    title: 'Ops platform',
-    detail: 'Figma and Claude Code',
-    width: 280,
-    background: '#fafaf9',
-    color: '#ffffff',
-    detailColor: 'rgba(255, 255, 255, 0.8)',
-    titleSize: 14,
-    photo: true,
-  },
-  {
-    id: 'melaka-quote',
+    id: 'melaka-tooling',
     title: 'Cut about $4,000 a year in tooling.',
     width: 220,
     background: '#f3f1ec',
     color: '#111111',
     titleSize: 13,
     regular: true,
+    page: MELAKA_PAGE,
   },
   {
-    id: 'melaka-crop',
-    title: 'Mela…',
-    width: 180,
-    background: '#c9c4b8',
+    id: 'melaka-conversion',
+    title: 'Aligning UI to user expectations to increase conversion rate',
+    width: 260,
+    background: '#f3f1ec',
     color: '#111111',
-    titleSize: 32,
+    titleSize: 14,
+    page: `cms-post:${CONVERSION_SLUG}`,
   },
 ];
 
 const BRAND_TILES: TileSpec[] = [
   {
-    id: 'brands-name',
-    title: 'Brands',
-    width: 180,
+    id: 'brands-retail',
+    title: 'Retail Ops Dashboard',
+    width: 193,
     background: '#1f1a2e',
     color: '#e8e4f0',
-    titleSize: 16,
-  },
-  {
-    id: 'brands-script',
-    title: 'Apps Script',
-    detail: 'Flags duplicates in seconds on sheets that took over 10 minutes to load',
-    width: 260,
-    background: '#2a1b5e',
-    color: '#c9c4e8',
-    detailColor: '#9faad0',
     titleSize: 14,
-  },
-  {
-    id: 'brands-sites',
-    title: 'Three brand sites',
-    detail: 'Mobile responsive, from zero to launch',
-    width: 240,
-    background: '#9faad0',
-    color: '#1a1430',
-    detailColor: '#2a1b5e',
-    titleSize: 14,
-  },
-  {
-    id: 'brands-luxcrime',
-    title: 'Luxcrime',
-    width: 160,
-    background: '#ede9f7',
-    color: '#111111',
-    titleSize: 13,
+    padding: '16px 32px 16px 16px',
   },
   {
     id: 'brands-boho',
     title: 'Bohopanna',
     width: 200,
-    background: '#3d2e6b',
-    color: '#e8e4f0',
+    background: '#e8dcd0',
+    color: '#393939',
     titleSize: 14,
+  },
+  {
+    id: 'brands-cessa',
+    title: 'Cessa',
+    width: 188,
+    background: '#a7ddf7',
+    color: '#1a1430',
+    titleSize: 14,
+  },
+  {
+    id: 'brands-luxcrime',
+    title: 'Luxcrime',
+    width: 180,
+    background: '#973455',
+    color: '#e5e5e5',
+    titleSize: 13,
+  },
+];
+
+const NOTES_TILES: TileSpec[] = [
+  {
+    id: 'notes-ghostty',
+    title: 'Ghostty: terminal new experience',
+    width: 260,
+    background: '#f3f1ec',
+    color: '#111111',
+    titleSize: 14,
+    page: `cms-post:${GHOSTTY_SLUG}`,
+  },
+  {
+    id: 'notes-flowchart',
+    title: 'Flowchart: tech sharing session',
+    width: 260,
+    background: '#f3f1ec',
+    color: '#111111',
+    titleSize: 14,
+    page: `cms-post:${FLOWCHART_SLUG}`,
   },
 ];
 
@@ -292,7 +218,11 @@ function ProjectStrip({
   );
 
   return (
-    <section className="project" ref={ref} aria-labelledby={`${strip.id}-label`}>
+    <section
+      className={strip.lead ? 'project project--lead' : 'project'}
+      ref={ref}
+      aria-labelledby={`${strip.id}-label`}
+    >
       <h2 className={labelClass} id={`${strip.id}-label`}>
         {strip.page ? (
           <a
@@ -309,24 +239,22 @@ function ProjectStrip({
       <div className="project-strip">
         {strip.tiles.map((tile) => {
           const destination = tile.page ?? strip.page;
-          const className = tile.center ? 'tile tile--center' : 'tile';
-          const style = {
+          const style: CSSProperties = {
             width: tile.width,
             background: tile.background,
             color: tile.color,
+            ...(tile.padding ? { padding: tile.padding } : {}),
           };
-          const media = tile.imageUrl ?? (tile.photo ? HERO_PHOTO : null);
           const face = (
             <>
-              {media ? (
+              {tile.photo ? (
                 <img
                   className="tile-media"
-                  src={media}
+                  src={HERO_PHOTO}
                   alt=""
-                  width={tile.imageUrl ? 640 : 1672}
-                  height={tile.imageUrl ? 384 : 941}
+                  width={1672}
+                  height={941}
                   decoding="async"
-                  loading={tile.imageUrl ? 'lazy' : undefined}
                 />
               ) : null}
               <p
@@ -345,7 +273,7 @@ function ProjectStrip({
 
           if (!destination) {
             return (
-              <article key={tile.id} data-tile="" className={className} style={style}>
+              <article key={tile.id} data-tile="" className="tile" style={style}>
                 {face}
               </article>
             );
@@ -355,7 +283,7 @@ function ProjectStrip({
             <a
               key={tile.id}
               data-tile=""
-              className={className}
+              className="tile"
               style={style}
               href={pageHref(destination)}
               onClick={(event) => followPageLink(event, destination, onPageChange)}
@@ -369,82 +297,40 @@ function ProjectStrip({
   );
 }
 
+const STRIPS: StripSpec[] = [
+  {
+    id: 'melaka',
+    title: 'Melaka',
+    meta: 'Internal platform & Online Catalog at Hypefast',
+    page: MELAKA_PAGE,
+    lead: true,
+    tiles: MELAKA_TILES,
+  },
+  {
+    id: 'brands',
+    title: 'Build Site 0 → 1',
+    meta: 'D2C websites and ops dashboard',
+    tiles: BRAND_TILES,
+  },
+  {
+    id: 'notes',
+    title: 'Notes',
+    meta: 'Writing',
+    mutedLabel: true,
+    tiles: NOTES_TILES,
+  },
+  {
+    id: 'between',
+    title: 'Between projects',
+    meta: 'Tools I design and ship',
+    tiles: BETWEEN_TILES,
+  },
+];
+
 export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
-  const [melakaPage, setMelakaPage] = useState(`cms-post:${PINNED_FIRST_SLUG}`);
-  const [notesTiles, setNotesTiles] = useState<TileSpec[] | null>(() =>
-    hasSanityConfig ? null : notesTilesFromPosts(NOTES_FALLBACK),
-  );
-
-  useEffect(() => {
-    if (!hasSanityConfig) return;
-
-    const query = `*[_type == "post"
-      && defined(slug.current)
-      && !(_id in path("drafts.**"))
-    ] | order(coalesce(publishedAt, _createdAt) desc){
-      _id,
-      title,
-      mainImage,
-      cover,
-      coverImage,
-      "slug": slug.current
-    }`;
-
-    let cancelled = false;
-
-    sanityFetch<CmsPost[]>(query)
-      .then((posts) => {
-        if (cancelled) return;
-        const published = posts ?? [];
-        const pinned = published.find((post) => post.slug === PINNED_FIRST_SLUG);
-        if (pinned?.slug) setMelakaPage(`cms-post:${pinned.slug}`);
-        setNotesTiles(notesTilesFromPosts(published));
-      })
-      .catch(() => {
-        if (!cancelled) setNotesTiles(notesTilesFromPosts(NOTES_FALLBACK));
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const strips: StripSpec[] = [
-    {
-      id: 'melaka',
-      title: 'Melaka',
-      meta: 'Internal platform at Hypefast',
-      page: melakaPage,
-      tiles: MELAKA_TILES,
-    },
-    ...(notesTiles?.length
-      ? [
-          {
-            id: 'notes',
-            title: 'Notes',
-            meta: 'Writing',
-            mutedLabel: true,
-            tiles: notesTiles,
-          },
-        ]
-      : []),
-    {
-      id: 'brands',
-      title: 'Brand sites and Brands',
-      meta: 'D2C websites and ops dashboard',
-      tiles: BRAND_TILES,
-    },
-    {
-      id: 'between',
-      title: 'Between projects',
-      meta: 'Tools I design and ship',
-      tiles: BETWEEN_TILES,
-    },
-  ];
-
   return (
     <div className="projects" id="work">
-      {strips.map((strip) => (
+      {STRIPS.map((strip) => (
         <ProjectStrip key={strip.id} strip={strip} onPageChange={onPageChange} />
       ))}
     </div>
