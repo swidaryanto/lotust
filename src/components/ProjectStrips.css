@@ -1,12 +1,11 @@
 .projects {
-  --strip-label-gap: 16px;
   --strip-tile-gutter: 12px;
-  --strip-block-gap: 72px;
+  --strip-block-gap: 48px;
   --strip-inline: 24px;
   display: flex;
   flex-direction: column;
   gap: var(--strip-block-gap);
-  padding: 8px 0 72px;
+  padding: 8px 0 32px;
 }
 
 .project {
@@ -17,19 +16,25 @@
 
 .office-home h2.project-label {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 0;
-  margin: 0 0 var(--strip-label-gap);
+  height: 32px;
+  margin: 0;
   padding: 0 var(--strip-inline);
   color: var(--muted, #8a8a8a);
   font-size: 13px;
   font-weight: 400;
   line-height: normal;
+  letter-spacing: 0;
   white-space: nowrap;
   max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
   opacity: 0;
+}
+
+.office-home .project--lead h2.project-label {
+  height: 34px;
 }
 
 .project-label::-webkit-scrollbar {
@@ -150,12 +155,6 @@ a.tile {
   cursor: pointer;
 }
 
-.tile--center {
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-}
-
 .tile-media {
   position: absolute;
   inset: 0;
@@ -176,6 +175,7 @@ a.tile {
 .tile-title {
   font-weight: 500;
   line-height: normal;
+  letter-spacing: 0;
 }
 
 .tile-title--regular {
@@ -185,7 +185,8 @@ a.tile {
 .tile-detail {
   font-size: 11px;
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 14.85px;
+  letter-spacing: 0;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -214,9 +215,7 @@ a.tile {
 @media (max-width: 640px) {
   .projects {
     --strip-tile-gutter: 8px;
-    --strip-block-gap: 56px;
     --strip-inline: 16px;
-    padding-bottom: 56px;
   }
 }
 
