@@ -21,7 +21,7 @@
   height: 32px;
   margin: 0;
   padding: 0 var(--strip-inline);
-  color: var(--muted, #8a8a8a);
+  color: var(--muted, #6b6b6b);
   font-size: 13px;
   font-weight: 400;
   line-height: normal;
@@ -54,7 +54,7 @@
 }
 
 .office-home .project-label--muted .project-name {
-  color: var(--muted, #8a8a8a);
+  color: var(--muted, #6b6b6b);
   font-weight: 400;
 }
 
@@ -91,7 +91,7 @@
 }
 
 .office-home .project-label-meta {
-  color: var(--muted, #8a8a8a);
+  color: var(--muted, #6b6b6b);
   transition: color 150ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
 

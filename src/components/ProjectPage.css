@@ -129,8 +129,12 @@
 .project-date {
     display: inline-block;
     font-size: 12px;
-    color: #9a9da3;
+    color: #6b6b6b;
     opacity: 1;
+}
+
+body[data-theme='dark'] .project-date {
+    color: #9a9da3;
 }
 
 .project-content {

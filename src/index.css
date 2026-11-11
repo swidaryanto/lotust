@@ -361,7 +361,7 @@ body[data-theme='dark'] a {
   font-weight: 500;
   letter-spacing: 0.01em;
   color: transparent;
-  background-image: linear-gradient(90deg, #9a9da3 35%, #1f2124 50%, #9a9da3 65%);
+  background-image: linear-gradient(90deg, #6b6b6b 35%, #1f2124 50%, #6b6b6b 65%);
   background-size: 200% 100%;
   background-clip: text;
   -webkit-background-clip: text;
@@ -430,7 +430,12 @@ body[data-theme='dark'] .page-loading-text {
 
   .page-loading-text {
     animation: none;
-    color: #9a9da3;
+    color: #6b6b6b;
     background-image: none;
+  }
+
+  /* #6b6b6b is about 3.2:1 on the dark page. This gray stays above 4.5:1. */
+  body[data-theme='dark'] .page-loading-text {
+    color: #9a9da3;
   }
 }
