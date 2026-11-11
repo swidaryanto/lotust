@@ -3,7 +3,7 @@
   --paper: #fafaf9;
   --ink: #111111;
   --body: #444444;
-  --muted: #8a8a8a;
+  --muted: #6b6b6b;
   --strip-label-gap: 16px;
   min-height: 100vh;
   background: var(--paper);

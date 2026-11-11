@@ -43,7 +43,7 @@
 
 .showcase-item-index {
   flex-shrink: 0;
-  color: #9a9da3;
+  color: #6b6b6b;
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 500;
@@ -80,7 +80,7 @@
 .showcase-item-desc {
   margin: 0;
   overflow: hidden;
-  color: #9a9da3;
+  color: #6b6b6b;
   font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 400;
@@ -320,7 +320,7 @@
 }
 
 .hover-card-subtitle {
-  color: #9a9da3;
+  color: #6b6b6b;
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 400;
@@ -480,7 +480,7 @@
 }
 
 .toast-desc {
-  color: #9a9da3;
+  color: #6b6b6b;
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 400;
@@ -698,4 +698,10 @@
   .showcase-item-surface--demo-toast {
     min-height: 212px;
   }
+}
+
+/* These sit on the page background. #6b6b6b fails on the dark page; this gray still clears 4.5:1. */
+body[data-theme='dark'] .showcase-item-index,
+body[data-theme='dark'] .showcase-item-desc {
+  color: #9a9da3;
 }

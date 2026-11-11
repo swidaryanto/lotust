@@ -147,7 +147,7 @@ const BETWEEN_TILES: TileSpec[] = [
     width: 200,
     background: '#f5ede3',
     color: '#111111',
-    detailColor: '#8a8a8a',
+    detailColor: 'var(--muted)',
     titleSize: 16,
   },
   {
@@ -157,7 +157,7 @@ const BETWEEN_TILES: TileSpec[] = [
     width: 240,
     background: '#e8f0e9',
     color: '#111111',
-    detailColor: '#8a8a8a',
+    detailColor: 'var(--muted)',
     titleSize: 16,
   },
   {
@@ -167,6 +167,7 @@ const BETWEEN_TILES: TileSpec[] = [
     width: 220,
     background: '#111111',
     color: '#fafaf9',
+    // #8a8a8a is 5.47:1 on this tile. --muted (#6b6b6b) falls to 3.54:1.
     detailColor: '#8a8a8a',
     titleSize: 14,
   },
