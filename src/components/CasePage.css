@@ -88,6 +88,15 @@
   margin: 0;
 }
 
+/* One reading column like pierre.computer: images stop at 40rem (640px). */
+.case-figure,
+.case-pair {
+  max-width: 40rem;
+}
+
+/* Images keep their own shape, like pierre.computer/writing:
+   real width and height on the <img>, then width 100% and height auto.
+   No forced aspect ratio, no cropping, no stretching. */
 .case-media {
   background: #ededed;
   overflow: hidden;
@@ -96,24 +105,7 @@
 .case-media img {
   display: block;
   width: 100%;
-}
-
-.case-media--hero {
-  aspect-ratio: 16 / 9;
-}
-
-.case-media--hero img,
-.case-media--portrait img {
-  height: 100%;
-  object-fit: cover;
-}
-
-.case-media--wide img {
   height: auto;
-}
-
-.case-media--portrait {
-  aspect-ratio: 3 / 4;
 }
 
 .case-pair {
@@ -124,7 +116,7 @@
 }
 
 .case-single {
-  max-width: calc(50% - 4px);
+  max-width: calc(20rem - 4px);
 }
 
 .case-caption {
