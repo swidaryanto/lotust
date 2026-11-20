@@ -1,0 +1,50 @@
+/* Click-to-zoom for article images. Motion lives in ZoomImage.tsx. */
+.zoom-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.zoom-trigger:focus-visible {
+  outline: 2px solid var(--focus-ring-color, #5c5ef4);
+  outline-offset: 2px;
+}
+
+.zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background: rgba(250, 250, 249, 0.94);
+  cursor: zoom-out;
+  outline: none;
+}
+
+.zoom-image {
+  position: fixed;
+  display: block;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.zoom-caption {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 24px;
+  margin: 0;
+  color: #6b6b6b;
+  font-family: 'Inter Variable', Inter, var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.zoom-caption[data-visible] {
+  opacity: 1;
+}

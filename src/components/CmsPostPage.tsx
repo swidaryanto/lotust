@@ -3,6 +3,7 @@ import { sanityFetch, urlFor } from '../lib/sanity';
 import { useOnceVisible } from './useOnceVisible';
 import PromoVisibility from './PromoVisibility';
 import PageLoading from './PageLoading';
+import ZoomImage from './ZoomImage';
 import './Hero.css';
 import './CasePage.css';
 
@@ -377,11 +378,12 @@ function CaseImageFrame({
   return (
     <figure className="case-figure">
       <div className={`case-media case-media--${variant}`}>
-        <img
+        <ZoomImage
           src={image.url}
           alt={image.alt}
-          width={variant === 'hero' ? 1600 : image.width || 1200}
-          height={variant === 'hero' ? 900 : image.height || 800}
+          caption={image.caption}
+          width={image.width || 1600}
+          height={image.height || 900}
           decoding="async"
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : undefined}
@@ -526,8 +528,8 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
           <p className="case-lede">Post not found or not published in Sanity Studio yet.</p>
         </main>
         <p className="case-back">
-          <a className="case-back-link" href="/#work" onClick={(event) => goHome(event, 'work')}>
-            ← Work
+          <a className="case-back-link" href="/" onClick={(event) => goHome(event, '')}>
+            ← Home
           </a>
         </p>
       </div>
@@ -578,8 +580,8 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
         })}
 
         <p className="case-back">
-          <a className="case-back-link" href="/#work" onClick={(event) => goHome(event, 'work')}>
-            ← Work
+          <a className="case-back-link" href="/" onClick={(event) => goHome(event, '')}>
+            ← Home
           </a>
         </p>
       </main>
