@@ -1,0 +1,19 @@
+src/components/Hero.css
+  s_038f64aa14f16f::t_98e14e6b716cc2 135-136,208,466
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0e6bef19b84e0dc931bbd4bac6d9138435ad9353",
+  "prompts": {},
+  "sessions": {
+    "s_038f64aa14f16f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7f68bfe6-c593-4a51-a2e0-068261e454e2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
