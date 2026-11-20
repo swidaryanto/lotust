@@ -312,10 +312,10 @@ export default function Hero({ onPageChange }: HeroProps) {
 
         <Reveal className="intro">
           <p className="intro-pitch">
-            I design flows and interfaces from research to polished UI, and use AI to prototype faster without skipping craft.
+            I design internal tools and design systems, and build many of them myself with AI.
           </p>
           <p className="intro-bridge">
-            At Hypefast I lead product design for internal platforms and D2C brand websites. Details live in the work below and on my resume.
+            At Hypefast I lead design for Melaka, our B2B catalog, and Odoo, which had no design system until I built one.
           </p>
         </Reveal>
 
@@ -330,10 +330,6 @@ export default function Hero({ onPageChange }: HeroProps) {
                 <li>
                   <span className="edu-degree">Master&apos;s, Digital Business Strategy</span>
                   <span className="edu-school">Universitas Telkom</span>
-                </li>
-                <li>
-                  <span className="edu-degree">B.Eng, Informatics</span>
-                  <span className="edu-school">IT Telkom Purwokerto</span>
                 </li>
               </ul>
             </div>
