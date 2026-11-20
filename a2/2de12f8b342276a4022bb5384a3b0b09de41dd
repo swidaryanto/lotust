@@ -1,0 +1,28 @@
+src/components/HomeShowcase.tsx
+  s_038f64aa14f16f::t_f68456644a2e08 1,3,15-17,33-36,81-83,93-95,100-101,105-116,120-127,131-138,142-147,279-354,383-387,402-403,406-407
+  s_038f64aa14f16f::t_edfd0a1628e427 78-79,90-91,102-103,117-118,128-129,139-140
+  s_038f64aa14f16f::t_08d71ca95c8c4d 397,404-405
+  s_038f64aa14f16f::t_9dcbb16d5c1f14 18-19,80,92,104,119,130,141,190,200
+src/components/useStripDrift.ts
+  s_038f64aa14f16f::t_f68456644a2e08 1-164
+src/components/Hero.tsx
+  s_038f64aa14f16f::t_370e0d1d403a99 315,318
+src/components/ProjectStrips.css
+  s_038f64aa14f16f::t_f68456644a2e08 131-147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a22de12f8b342276a4022bb5384a3b0b09de41dd",
+  "prompts": {},
+  "sessions": {
+    "s_038f64aa14f16f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7f68bfe6-c593-4a51-a2e0-068261e454e2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
