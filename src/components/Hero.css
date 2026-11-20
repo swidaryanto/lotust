@@ -250,17 +250,60 @@
   line-height: 20px;
 }
 
-.experience {
+.edu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.edu-list li {
+  display: flex;
+  flex-direction: column;
+}
+
+.edu-degree {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.edu-school {
+  color: var(--muted);
+}
+
+/* Experience summary on the page; the full list lives in the pop-up. */
+.experience-summary {
+  display: flex;
   flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
   min-width: 0;
 }
 
-.experience > .section-label {
-  opacity: 0;
+.office-home .experience-summary > h2.section-label {
+  margin-bottom: 4px;
 }
 
-.experience[data-inview='true'] > .section-label {
-  animation: officeFade 200ms var(--ease-out) both;
+.resume-trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: text-decoration-color 150ms var(--ease-out);
+}
+
+.resume-trigger:hover,
+.resume-trigger:focus-visible {
+  text-decoration-color: var(--ink);
 }
 
 .experience-list {
@@ -310,21 +353,6 @@
 
 .reveal[data-inview='true'] {
   animation: officeRise6 350ms var(--ease-out) both;
-}
-
-.reveal-row,
-.reveal-group {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.experience[data-inview='true'] .reveal-row {
-  animation: officeRise6 350ms var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 60ms);
-}
-
-.experience[data-inview='true'] .reveal-group {
-  animation: officeFade 350ms var(--ease-out) 300ms both;
 }
 
 .office-footer {
@@ -462,18 +490,13 @@
   .office-nav,
   .hero-title,
   .hero-kicker,
-  .reveal[data-inview='true'],
-  .experience[data-inview='true'] > .section-label,
-  .experience[data-inview='true'] .reveal-row,
-  .experience[data-inview='true'] .reveal-group {
+  .reveal[data-inview='true'] {
     animation-name: officeFade;
     animation-duration: 350ms;
     animation-delay: 0ms;
   }
 
   .reveal,
-  .reveal-row,
-  .reveal-group,
   .hero-title,
   .hero-kicker {
     transform: none;
@@ -489,5 +512,140 @@
   .office-nav-links a:hover::after,
   .office-nav-links a:focus-visible::after {
     transform: scaleX(1);
+  }
+}
+
+/* Resume drawer. Motion and gestures studied from Vaul by Emil Kowalski:
+   500ms with cubic-bezier(0.32, 0.72, 0, 1), the iOS sheet curve. */
+.resume-drawer {
+  --drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+}
+
+.resume-drawer::backdrop {
+  background: rgba(17, 17, 17, 0.4);
+  opacity: var(--overlay-opacity, 1);
+  transition: opacity 500ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.resume-drawer[open]::backdrop {
+  animation: officeFade 500ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+}
+
+.resume-drawer[data-dragging]::backdrop {
+  transition: none;
+}
+
+.resume-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+  border-radius: 16px 16px 0 0;
+  background: var(--paper);
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.1);
+  will-change: transform;
+}
+
+/* "backwards" fill: once it lands, inline drag transforms take over. */
+.resume-drawer[open] .resume-sheet {
+  animation: drawerIn 500ms var(--drawer-ease) backwards;
+}
+
+/* Extra panel below the sheet so a bounce never shows a gap. */
+.resume-sheet::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 200%;
+  background: inherit;
+}
+
+.resume-head {
+  flex: none;
+  padding: 10px 24px 16px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.resume-drawer[data-dragging] .resume-head {
+  cursor: grabbing;
+}
+
+.resume-handle {
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 14px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.14);
+}
+
+.resume-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.office-home .resume-head h2.section-label {
+  margin: 0;
+}
+
+.resume-close {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition: color 150ms var(--ease-out);
+}
+
+.resume-close:hover,
+.resume-close:focus-visible {
+  color: var(--ink);
+}
+
+.resume-body {
+  padding: 4px 24px calc(36px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+html:has(.resume-drawer[open]) {
+  overflow: hidden;
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .resume-head {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .resume-body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-drawer[open] .resume-sheet {
+    animation: officeFade 150ms linear backwards;
   }
 }

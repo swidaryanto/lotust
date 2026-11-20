@@ -34,6 +34,8 @@ interface StripSpec {
   page?: string;
   mutedLabel?: boolean;
   lead?: boolean;
+  /** Keep the strip in code but leave it off the page. */
+  hidden?: boolean;
   tiles: TileSpec[];
 }
 
@@ -77,7 +79,8 @@ const MELAKA_TILES: TileSpec[] = [
     width: 260,
     background: '#f3f1ec',
     color: '#111111',
-    titleSize: 14,
+    titleSize: 13,
+    regular: true,
     page: `cms-post:${CONVERSION_SLUG}`,
   },
 ];
@@ -125,7 +128,8 @@ const NOTES_TILES: TileSpec[] = [
     width: 260,
     background: '#f3f1ec',
     color: '#111111',
-    titleSize: 14,
+    titleSize: 13,
+    regular: true,
     page: `cms-post:${GHOSTTY_SLUG}`,
   },
   {
@@ -134,7 +138,8 @@ const NOTES_TILES: TileSpec[] = [
     width: 260,
     background: '#f3f1ec',
     color: '#111111',
-    titleSize: 14,
+    titleSize: 13,
+    regular: true,
     page: `cms-post:${FLOWCHART_SLUG}`,
   },
 ];
@@ -311,19 +316,20 @@ const STRIPS: StripSpec[] = [
     id: 'brands',
     title: 'Build Site 0 → 1',
     meta: 'D2C websites and ops dashboard',
+    hidden: true,
     tiles: BRAND_TILES,
   },
   {
     id: 'notes',
     title: 'Notes',
     meta: 'Writing',
-    mutedLabel: true,
     tiles: NOTES_TILES,
   },
   {
     id: 'between',
     title: 'Between projects',
     meta: 'Tools I design and ship',
+    hidden: true,
     tiles: BETWEEN_TILES,
   },
 ];
@@ -331,7 +337,7 @@ const STRIPS: StripSpec[] = [
 export default function HomeShowcase({ onPageChange }: HomeShowcaseProps) {
   return (
     <div className="projects" id="work">
-      {STRIPS.map((strip) => (
+      {STRIPS.filter((strip) => !strip.hidden).map((strip) => (
         <ProjectStrip key={strip.id} strip={strip} onPageChange={onPageChange} />
       ))}
     </div>
