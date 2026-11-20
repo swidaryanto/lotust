@@ -1,5 +1,6 @@
-import { type CSSProperties, type MouseEvent } from 'react';
+import { useRef, type CSSProperties, type MouseEvent } from 'react';
 import { useOnceVisible } from './useOnceVisible';
+import { useStripDrift } from './useStripDrift';
 import './ProjectStrips.css';
 
 interface HomeShowcaseProps {
@@ -11,6 +12,11 @@ const CONVERSION_SLUG = 'aligning-ui-to-user-expectations-to-increase-conversion
 const GHOSTTY_SLUG = 'ghostty-terminal-new-experience';
 const FLOWCHART_SLUG = 'what-is-flowchart';
 const HERO_PHOTO = '/hero/ghibli-coast.png';
+// Strip drift is off for now: moving tiles can make it unclear what to click.
+// Set to true to turn the slow sideways drift back on.
+const DRIFT_ENABLED = false;
+// One width for every visible tile, so each strip reads as an even row.
+const TILE_WIDTH = 240;
 
 interface TileSpec {
   id: string;
@@ -24,6 +30,10 @@ interface TileSpec {
   regular?: boolean;
   padding?: string;
   photo?: boolean;
+  /** Background image path, cropped to fill the tile. */
+  image?: string;
+  /** Which part of the image shows, e.g. 'right bottom'. */
+  imagePosition?: string;
   page?: string;
 }
 
@@ -65,23 +75,75 @@ const MELAKA_PAGE = `cms-post:${MELAKA_SLUG}`;
 const MELAKA_TILES: TileSpec[] = [
   {
     id: 'melaka-tooling',
-    title: 'Cut about $4,000 a year in tooling.',
-    width: 220,
-    background: '#f3f1ec',
-    color: '#111111',
+    title: 'Moved internal tools off Retool',
+    detail: 'saves about $4,000 a year',
+    width: TILE_WIDTH,
+    background: '#0083db',
+    color: '#ffffff',
+    detailColor: 'rgba(255, 255, 255, 0.85)',
     titleSize: 13,
     regular: true,
     page: MELAKA_PAGE,
   },
   {
     id: 'melaka-conversion',
-    title: 'Aligning UI to user expectations to increase conversion rate',
-    width: 260,
-    background: '#f3f1ec',
-    color: '#111111',
+    title: 'Case study: lifting catalog conversion',
+    detail: 'aligning the UI with what buyers expect',
+    width: TILE_WIDTH,
+    background: '#0083db',
+    color: '#ffffff',
+    detailColor: 'rgba(255, 255, 255, 0.85)',
     titleSize: 13,
     regular: true,
     page: `cms-post:${CONVERSION_SLUG}`,
+  },
+  {
+    id: 'melaka-revenue',
+    title: 'Redesigned the online catalog',
+    detail: 'partner brands grew revenue 200% in 4 months',
+    width: TILE_WIDTH,
+    background: '#0083db',
+    color: '#ffffff',
+    detailColor: 'rgba(255, 255, 255, 0.85)',
+    titleSize: 13,
+    regular: true,
+    page: MELAKA_PAGE,
+  },
+];
+
+const ODOO_TILES: TileSpec[] = [
+  {
+    id: 'odoo-components',
+    title: 'Rebuilt Odoo\'s UI in Figma',
+    detail: '28 components and 220+ variants',
+    width: TILE_WIDTH,
+    background: '#714b67',
+    color: '#ffffff',
+    detailColor: 'rgba(255, 255, 255, 0.78)',
+    titleSize: 13,
+    regular: true,
+  },
+  {
+    id: 'odoo-stories',
+    title: 'Designs ready before dev planning',
+    detail: '60 of 62 ERP stories',
+    width: TILE_WIDTH,
+    background: '#714b67',
+    color: '#ffffff',
+    detailColor: 'rgba(255, 255, 255, 0.78)',
+    titleSize: 13,
+    regular: true,
+  },
+  {
+    id: 'odoo-orca',
+    title: 'Built with Claude in Orca',
+    detail: 'by prompting and iterating, no ready-made skill',
+    width: TILE_WIDTH,
+    background: '#714b67',
+    color: '#ffffff',
+    detailColor: 'rgba(255, 255, 255, 0.78)',
+    titleSize: 13,
+    regular: true,
   },
 ];
 
@@ -125,7 +187,7 @@ const NOTES_TILES: TileSpec[] = [
   {
     id: 'notes-ghostty',
     title: 'Ghostty: terminal new experience',
-    width: 260,
+    width: TILE_WIDTH,
     background: '#f3f1ec',
     color: '#111111',
     titleSize: 13,
@@ -135,7 +197,7 @@ const NOTES_TILES: TileSpec[] = [
   {
     id: 'notes-flowchart',
     title: 'Flowchart: tech sharing session',
-    width: 260,
+    width: TILE_WIDTH,
     background: '#f3f1ec',
     color: '#111111',
     titleSize: 13,
@@ -214,6 +276,82 @@ function ProjectStrip({
 }) {
   const ref = useOnceVisible<HTMLElement>(markFirstViewportTiles);
 
+  const stripRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const loop = useStripDrift(stripRef, trackRef, DRIFT_ENABLED);
+
+  const renderTile = (tile: TileSpec, clone: boolean) => {
+    const key = clone ? `${tile.id}-clone` : tile.id;
+    // Clones only fill the drift loop: hidden from screen readers and skipped by Tab.
+    const tileAttrs = clone ? { 'aria-hidden': true } : { 'data-tile': '' };
+    const destination = tile.page ?? strip.page;
+    const style: CSSProperties = {
+      width: tile.width,
+      background: tile.background,
+      color: tile.color,
+      ...(tile.padding ? { padding: tile.padding } : {}),
+    };
+    const face = (
+      <>
+        {tile.photo ? (
+          <img
+            className="tile-media"
+            src={HERO_PHOTO}
+            alt=""
+            width={1672}
+            height={941}
+            decoding="async"
+          />
+        ) : null}
+        {tile.image ? (
+          <img
+            className="tile-media"
+            src={tile.image}
+            alt=""
+            width={1200}
+            height={835}
+            decoding="async"
+            loading="lazy"
+            style={tile.imagePosition ? { objectPosition: tile.imagePosition } : undefined}
+          />
+        ) : null}
+        <p
+          className={tile.regular ? 'tile-title tile-title--regular' : 'tile-title'}
+          style={{ fontSize: tile.titleSize }}
+        >
+          {tile.title}
+        </p>
+        {tile.detail ? (
+          <p className="tile-detail" style={{ color: tile.detailColor }}>
+            {tile.detail}
+          </p>
+        ) : null}
+      </>
+    );
+
+    if (!destination) {
+      return (
+        <article key={key} {...tileAttrs} className="tile" style={style}>
+          {face}
+        </article>
+      );
+    }
+
+    return (
+      <a
+        key={key}
+        {...tileAttrs}
+        tabIndex={clone ? -1 : undefined}
+        className="tile"
+        style={style}
+        href={pageHref(destination)}
+        onClick={(event) => followPageLink(event, destination, onPageChange)}
+      >
+        {face}
+      </a>
+    );
+  };
+
   const labelClass = strip.mutedLabel ? 'project-label project-label--muted' : 'project-label';
   const label = (
     <>
@@ -242,62 +380,11 @@ function ProjectStrip({
           label
         )}
       </h2>
-      <div className="project-strip">
-        {strip.tiles.map((tile) => {
-          const destination = tile.page ?? strip.page;
-          const style: CSSProperties = {
-            width: tile.width,
-            background: tile.background,
-            color: tile.color,
-            ...(tile.padding ? { padding: tile.padding } : {}),
-          };
-          const face = (
-            <>
-              {tile.photo ? (
-                <img
-                  className="tile-media"
-                  src={HERO_PHOTO}
-                  alt=""
-                  width={1672}
-                  height={941}
-                  decoding="async"
-                />
-              ) : null}
-              <p
-                className={tile.regular ? 'tile-title tile-title--regular' : 'tile-title'}
-                style={{ fontSize: tile.titleSize }}
-              >
-                {tile.title}
-              </p>
-              {tile.detail ? (
-                <p className="tile-detail" style={{ color: tile.detailColor }}>
-                  {tile.detail}
-                </p>
-              ) : null}
-            </>
-          );
-
-          if (!destination) {
-            return (
-              <article key={tile.id} data-tile="" className="tile" style={style}>
-                {face}
-              </article>
-            );
-          }
-
-          return (
-            <a
-              key={tile.id}
-              data-tile=""
-              className="tile"
-              style={style}
-              href={pageHref(destination)}
-              onClick={(event) => followPageLink(event, destination, onPageChange)}
-            >
-              {face}
-            </a>
-          );
-        })}
+      <div className="project-strip" ref={stripRef} data-drift={loop || undefined}>
+        <div className="project-strip-track" ref={trackRef}>
+          {strip.tiles.map((tile) => renderTile(tile, false))}
+          {loop ? strip.tiles.map((tile) => renderTile(tile, true)) : null}
+        </div>
       </div>
     </section>
   );
@@ -307,10 +394,16 @@ const STRIPS: StripSpec[] = [
   {
     id: 'melaka',
     title: 'Melaka',
-    meta: 'Internal platform & Online Catalog at Hypefast',
+    meta: 'B2B catalog and internal tools',
     page: MELAKA_PAGE,
     lead: true,
     tiles: MELAKA_TILES,
+  },
+  {
+    id: 'odoo',
+    title: 'Odoo Design System',
+    meta: 'Figma library for Hypefast\'s ERP',
+    tiles: ODOO_TILES,
   },
   {
     id: 'brands',

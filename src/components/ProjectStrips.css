@@ -128,6 +128,23 @@
   display: none;
 }
 
+.project-strip-track {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: var(--strip-tile-gutter);
+}
+
+/* Drifting strips move by transform, not scroll, so the motion stays sub-pixel smooth. */
+.project-strip[data-drift] {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.project-strip[data-drift] .project-strip-track {
+  will-change: transform;
+}
+
 .project:not([data-inview='true']) .tile {
   opacity: 0;
 }
