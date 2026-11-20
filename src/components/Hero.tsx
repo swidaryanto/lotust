@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import HomeShowcase from './HomeShowcase';
 import { useOnceVisible } from './useOnceVisible';
 import './Hero.css';
@@ -21,10 +21,6 @@ const FOOTER_LINKS = [
   { href: 'https://github.com/swidaryanto', label: 'GitHub' },
   { href: 'mailto:septianwidaryanto@gmail.com', label: 'Email' },
 ];
-
-const rowStyle = (index: number): CSSProperties => ({
-  ['--i' as string]: index,
-});
 
 function HeroLandscape() {
   const imgRef = useRef<HTMLImageElement>(null);
@@ -78,8 +74,199 @@ function Reveal({
   );
 }
 
+// Motion values studied from Vaul (github.com/emilkowalski/vaul), Emil Kowalski's drawer.
+const DRAWER_MS = 500; // mimics the iOS sheet
+const DRAWER_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
+const VELOCITY_THRESHOLD = 0.4; // px per ms: a quick flick closes it
+const CLOSE_THRESHOLD = 0.25; // or drag it down a quarter of its height
+
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function useResumeDrawer() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const closing = useRef(false);
+
+  const openResume = useCallback(() => {
+    const dialog = dialogRef.current;
+    const sheet = sheetRef.current;
+    if (!dialog || !sheet || dialog.open) return;
+    closing.current = false;
+    sheet.style.transition = '';
+    sheet.style.transform = '';
+    dialog.style.setProperty('--overlay-opacity', '1');
+    dialog.showModal();
+  }, []);
+
+  const closeResume = useCallback(() => {
+    const dialog = dialogRef.current;
+    const sheet = sheetRef.current;
+    if (!dialog || !sheet || !dialog.open || closing.current) return;
+    closing.current = true;
+    const duration = prefersReducedMotion() ? 0 : DRAWER_MS;
+    sheet.style.transition = duration ? `transform ${duration}ms ${DRAWER_EASE}` : 'none';
+    sheet.style.transform = 'translate3d(0, 100%, 0)';
+    dialog.style.setProperty('--overlay-opacity', '0');
+    window.setTimeout(() => {
+      dialog.close();
+      closing.current = false;
+    }, duration);
+  }, []);
+
+  // Old links to /#resume still open the drawer.
+  useEffect(() => {
+    if (window.location.hash === '#resume') openResume();
+  }, [openResume]);
+
+  return { dialogRef, sheetRef, openResume, closeResume };
+}
+
+function ResumeDrawer({
+  dialogRef,
+  sheetRef,
+  onClose,
+}: {
+  dialogRef: RefObject<HTMLDialogElement>;
+  sheetRef: RefObject<HTMLDivElement>;
+  onClose: () => void;
+}) {
+  const drag = useRef<{ startY: number; startTime: number; y: number; active: boolean } | null>(null);
+
+  const setOffset = (y: number) => {
+    const sheet = sheetRef.current;
+    const dialog = dialogRef.current;
+    if (!sheet || !dialog) return;
+    sheet.style.transform = `translate3d(0, ${y}px, 0)`;
+    const progress = Math.max(0, y) / sheet.offsetHeight;
+    dialog.style.setProperty('--overlay-opacity', String(1 - progress));
+  };
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    if ((event.target as HTMLElement).closest('button, a')) return;
+    drag.current = { startY: event.clientY, startTime: performance.now(), y: 0, active: false };
+  };
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const state = drag.current;
+    const sheet = sheetRef.current;
+    if (!state || !sheet) return;
+    const dy = event.clientY - state.startY;
+    if (!state.active) {
+      if (Math.abs(dy) < 4) return; // ignore tiny jitters so taps stay taps
+      state.active = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      sheet.style.transition = 'none';
+      dialogRef.current?.setAttribute('data-dragging', '');
+    }
+    // Pulling up past the top meets resistance: the further you pull, the less it moves.
+    state.y = dy >= 0 ? dy : -16 * Math.log1p(-dy / 16);
+    setOffset(state.y);
+  };
+
+  const onPointerEnd = () => {
+    const state = drag.current;
+    const sheet = sheetRef.current;
+    drag.current = null;
+    if (!state?.active || !sheet) return;
+    dialogRef.current?.removeAttribute('data-dragging');
+    const velocity = Math.abs(state.y) / (performance.now() - state.startTime);
+    const farEnough = state.y >= sheet.offsetHeight * CLOSE_THRESHOLD;
+    if (state.y > 0 && (velocity > VELOCITY_THRESHOLD || farEnough)) {
+      onClose();
+      return;
+    }
+    sheet.style.transition = `transform ${DRAWER_MS}ms ${DRAWER_EASE}`;
+    setOffset(0);
+  };
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="resume-drawer"
+      aria-labelledby="resume-drawer-title"
+      onCancel={(event) => {
+        // Esc key: slide down instead of vanishing.
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        // A click on the dimmed backdrop lands on the dialog element itself.
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="resume-sheet" ref={sheetRef}>
+        <div
+          className="resume-head"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+        >
+          <div className="resume-handle" aria-hidden="true" />
+          <div className="resume-head-row">
+            <h2 id="resume-drawer-title" className="section-label">Experience</h2>
+            <button type="button" className="resume-close" onClick={onClose}>
+              Close
+            </button>
+          </div>
+        </div>
+
+        <div className="resume-body">
+          <div className="experience-list">
+            <article className="role">
+              <div className="role-line">
+                <p className="role-title">Senior Product Designer · Hypefast</p>
+                <p className="role-date">May 2025 to Present</p>
+              </div>
+              <p className="role-copy">
+                Designed and built the Melaka Internal Platform with Figma and Claude Code, cutting about $4,000 a year in third-party tooling.
+              </p>
+              <p className="role-copy">
+                Rebuilt Odoo&apos;s missing design system in Figma with Claude in Orca: 28 components, 220+ variants. 60 of 62 ERP stories (97%) reached grooming with a ready design, so engineers stopped deciding forms, buttons and layouts on their own.
+              </p>
+              <p className="role-copy">
+                Built the Brands dashboard in Apps Script for Retail Ops, so duplicate rows surface in seconds instead of after a 10 minute sheet load.
+              </p>
+              <p className="role-copy">
+                Shipped three mobile responsive D2C brand websites from zero to launch, cutting dev cycles by 70% with Claude Code.
+              </p>
+            </article>
+
+            <article className="role">
+              <div className="role-line">
+                <p className="role-title">Product Designer II · Hypefast</p>
+                <p className="role-date">Aug 2022 to May 2025</p>
+              </div>
+              <p className="role-copy">
+                Led the Melaka catalog redesign. Partner brands grew revenue 200% in 4 months after the pilot.
+              </p>
+              <p className="role-copy">
+                Established Merchanto, the Hypefast design system, cutting a 3 hour design workflow to under 1 hour.
+              </p>
+            </article>
+
+            <article className="role">
+              <div className="role-line">
+                <p className="role-title">Senior UI/UX Designer · PasarPolis</p>
+                <p className="role-date">Apr 2021 to Aug 2022</p>
+              </div>
+              <p className="role-copy">
+                Led the Mitra app redesign for 60k+ insurance agents, improving engagement and sales conversion.
+              </p>
+              <p className="role-copy">
+                Scaled the Mitra design system, speeding design to development handoff by 40%.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
 export default function Hero({ onPageChange }: HeroProps) {
-  const experienceRef = useOnceVisible<HTMLDivElement>();
+  const { dialogRef, sheetRef, openResume, closeResume } = useResumeDrawer();
 
   return (
     <div className="office-home" id="top">
@@ -89,7 +276,18 @@ export default function Hero({ onPageChange }: HeroProps) {
         </a>
         <nav className="office-nav-links" aria-label="Primary">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href}>
+            <a
+              key={link.href}
+              href={link.href}
+              {...(link.href === '#resume'
+                ? {
+                    onClick: (event: MouseEvent) => {
+                      event.preventDefault();
+                      openResume();
+                    },
+                  }
+                : {})}
+            >
               {link.label}
             </a>
           ))}
@@ -128,50 +326,27 @@ export default function Hero({ onPageChange }: HeroProps) {
             <h2 className="section-label">About</h2>
             <div className="about-copy">
               <p>Based in Bekasi, Indonesia.</p>
-              <p>Master&apos;s in Management (Digital Business Strategy), Universitas Telkom.</p>
-              <p>B.Eng Informatics, Institut Teknologi Telkom Purwokerto.</p>
+              <ul className="edu-list" aria-label="Education">
+                <li>
+                  <span className="edu-degree">Master&apos;s, Digital Business Strategy</span>
+                  <span className="edu-school">Universitas Telkom</span>
+                </li>
+                <li>
+                  <span className="edu-degree">B.Eng, Informatics</span>
+                  <span className="edu-school">IT Telkom Purwokerto</span>
+                </li>
+              </ul>
             </div>
           </Reveal>
 
-          <div className="experience" ref={experienceRef}>
+          <div className="experience-summary">
             <h2 className="section-label">Experience</h2>
-            <div className="experience-list">
-              <article className="role">
-                <div className="role-line reveal-row" style={rowStyle(0)}>
-                  <p className="role-title">Senior Product Designer · Hypefast</p>
-                  <p className="role-date">May 2025 to Present</p>
-                </div>
-                <p className="role-copy reveal-row" style={rowStyle(1)}>
-                  Led design of Melaka Internal Platform with Figma and Claude Code.
-                </p>
-                <p className="role-copy reveal-row" style={rowStyle(2)}>
-                  Built the Brands dashboard in Apps Script so duplicate rows surface in seconds instead of after a 10 minute sheet load.
-                </p>
-                <p className="role-copy reveal-row" style={rowStyle(3)}>
-                  Shipped three mobile responsive D2C brand websites from zero to launch.
-                </p>
-              </article>
-
-              <article className="role">
-                <div className="role-line reveal-row" style={rowStyle(4)}>
-                  <p className="role-title">Product Designer II · Hypefast</p>
-                  <p className="role-date">Aug 2022 to May 2025</p>
-                </div>
-                <p className="role-copy reveal-group">
-                  Designed D2C brand systems and internal tools. Established Merchanto, the Hypefast design system.
-                </p>
-              </article>
-
-              <article className="role reveal-group">
-                <div className="role-line">
-                  <p className="role-title">Product Designer · PasarPolis</p>
-                  <p className="role-date">Earlier</p>
-                </div>
-                <p className="role-copy">
-                  Designed for 60k+ insurance agents across insurtech workflows.
-                </p>
-              </article>
-            </div>
+            <p className="role-copy">
+              Senior Product Designer at Hypefast. Before that, PasarPolis.
+            </p>
+            <button type="button" className="resume-trigger" onClick={openResume}>
+              View experience
+            </button>
           </div>
         </section>
       </main>
@@ -194,6 +369,8 @@ export default function Hero({ onPageChange }: HeroProps) {
           </nav>
         </Reveal>
       </footer>
+
+      <ResumeDrawer dialogRef={dialogRef} sheetRef={sheetRef} onClose={closeResume} />
     </div>
   );
 }
