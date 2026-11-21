@@ -403,10 +403,10 @@ function ProjectStrip({
           label
         )}
       </h2>
-      {/* Phones: one card per project, results as tappable lines (no sideways swipe). */}
+      {/* Phones: a plain list, no boxes. A small dot in the project's colour marks each line. */}
       <ul
         className="project-card"
-        style={{ background: strip.tiles[0]?.background, color: strip.tiles[0]?.color }}
+        style={{ '--dot': strip.tiles[0]?.background } as CSSProperties}
       >
         {strip.tiles.map((tile) => {
           const external = tile.href ?? strip.href;
@@ -416,7 +416,7 @@ function ProjectStrip({
               <span className="project-card-text">
                 <span className="project-card-title">{tile.title}</span>
                 {tile.detail ? (
-                  <span className="project-card-detail" style={{ color: strip.tiles[0]?.detailColor }}>
+                  <span className="project-card-detail">
                     {tile.detail}
                   </span>
                 ) : null}

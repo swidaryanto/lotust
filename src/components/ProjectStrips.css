@@ -233,7 +233,7 @@ a.tile {
   .projects {
     --strip-tile-gutter: 8px;
     --strip-inline: 16px;
-    --strip-block-gap: 32px;
+    --strip-block-gap: 28px;
   }
 }
 
@@ -250,22 +250,29 @@ a.tile {
   .project-card {
     display: block;
     margin: 0 var(--strip-inline, 16px);
-    padding: 4px 16px;
+    padding: 0;
     list-style: none;
-  }
-
-  .project-card li + li {
-    border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
   }
 
   .project-card-row {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    padding: 10px 0;
-    color: inherit;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    color: var(--body, #111111);
     text-decoration: none;
+  }
+
+  /* Dot in the project's colour, with a hairline ring so light colours still show */
+  .project-card-row::before {
+    content: '';
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: var(--dot, #111111);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
   }
 
   .project-card-text {
@@ -273,7 +280,7 @@ a.tile {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
   }
 
   .project-card-title {
@@ -282,14 +289,16 @@ a.tile {
   }
 
   .project-card-detail {
-    font-size: 11px;
-    line-height: 15px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted, #6b6b6b);
   }
 
   .project-card-chevron {
     flex-shrink: 0;
-    font-size: 15px;
-    opacity: 0.6;
+    font-size: 14px;
+    line-height: 18px;
+    color: var(--muted, #6b6b6b);
   }
 
   a.project-card-row:active {
