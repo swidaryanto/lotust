@@ -137,6 +137,12 @@ h1 {
   border-left: 2px solid var(--line);
 }
 
+.cta-row {
+  display: flex;
+  gap: 20px;
+  align-items: baseline;
+}
+
 .cta {
   justify-self: start;
   font-weight: 500;

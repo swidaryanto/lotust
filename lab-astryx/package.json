@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "push": "npm run build && rsync -avz --delete --exclude 'brim/' dist/ ubuntu@100.100.14.23:~/lab/",
+    "push": "npm run build && rsync -avz --delete --exclude 'brim/voice-benchmark/' dist/ ubuntu@100.100.14.23:~/lab/",
     "lint": "oxlint",
     "preview": "vite preview"
   },
