@@ -85,9 +85,12 @@ export default function App() {
             voice typing. Whisper got the words right and cut the time to send
             from about 10 s to 2–3 s.
           </p>
-          <a className="cta" href="./brim/voice-benchmark/">
-            Read the benchmark →
-          </a>
+          <p className="cta-row">
+            <a className="cta" href="./brim/">
+              Get Brim →
+            </a>
+            <a href="./brim/voice-benchmark/">Read the benchmark</a>
+          </p>
         </div>
       </section>
 

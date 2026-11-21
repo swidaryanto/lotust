@@ -224,7 +224,7 @@ const LAB_TILES: TileSpec[] = [
     detailColor: 'rgba(255, 255, 255, 0.72)',
     titleSize: 13,
     regular: true,
-    href: LAB_URL,
+    href: `${LAB_URL}/brim/`,
   },
   {
     id: 'lab-tomat',
