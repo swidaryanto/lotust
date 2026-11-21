@@ -26,42 +26,6 @@ const FOOTER_LINKS = [
   { href: 'mailto:septianwidaryanto@gmail.com', label: 'Email' },
 ];
 
-function HeroLandscape() {
-  const imgRef = useRef<HTMLImageElement>(null);
-  const [sharp, setSharp] = useState(false);
-
-  useEffect(() => {
-    const img = imgRef.current;
-    if (!img) return;
-
-    const markSharp = () => setSharp(true);
-    if (img.complete && img.naturalWidth > 0) {
-      markSharp();
-      return;
-    }
-
-    img.addEventListener('load', markSharp);
-    img.addEventListener('error', markSharp);
-    return () => {
-      img.removeEventListener('load', markSharp);
-      img.removeEventListener('error', markSharp);
-    };
-  }, []);
-
-  return (
-    <img
-      ref={imgRef}
-      className={sharp ? 'hero-photo is-sharp' : 'hero-photo'}
-      src="/hero/ghibli-coast.png"
-      alt=""
-      width={1672}
-      height={941}
-      decoding="async"
-      fetchPriority="high"
-    />
-  );
-}
-
 function Reveal({
   className,
   children,
@@ -100,6 +64,8 @@ function useResumeDrawer() {
     sheet.style.transform = '';
     dialog.style.setProperty('--overlay-opacity', '1');
     dialog.showModal();
+    // Focus the sheet, not the Close button, so no focus ring flashes on open
+    sheet.focus({ preventScroll: true });
   }, []);
 
   const closeResume = useCallback(() => {
@@ -199,7 +165,7 @@ function ResumeDrawer({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="resume-sheet" ref={sheetRef}>
+      <div className="resume-sheet" ref={sheetRef} tabIndex={-1}>
         <div
           className="resume-head"
           onPointerDown={onPointerDown}
@@ -269,6 +235,42 @@ function ResumeDrawer({
   );
 }
 
+function HeroLandscape() {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [sharp, setSharp] = useState(false);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img) return;
+
+    const markSharp = () => setSharp(true);
+    if (img.complete && img.naturalWidth > 0) {
+      markSharp();
+      return;
+    }
+
+    img.addEventListener('load', markSharp);
+    img.addEventListener('error', markSharp);
+    return () => {
+      img.removeEventListener('load', markSharp);
+      img.removeEventListener('error', markSharp);
+    };
+  }, []);
+
+  return (
+    <img
+      ref={imgRef}
+      className={sharp ? 'hero-photo is-sharp' : 'hero-photo'}
+      src="/hero/ghibli-coast.png"
+      alt=""
+      width={1672}
+      height={941}
+      decoding="async"
+      fetchPriority="high"
+    />
+  );
+}
+
 export default function Hero({ onPageChange }: HeroProps) {
   const { dialogRef, sheetRef, openResume, closeResume } = useResumeDrawer();
 
@@ -276,6 +278,7 @@ export default function Hero({ onPageChange }: HeroProps) {
     <div className="office-home" id="top">
       <header className="office-nav">
         <a className="office-wordmark" href="#top">
+          <img className="office-wordmark-icon" src="/hero/ghibli-coast.png" alt="" width={20} height={20} />
           Septian Widaryanto
         </a>
         <nav className="office-nav-links" aria-label="Primary">
@@ -300,33 +303,34 @@ export default function Hero({ onPageChange }: HeroProps) {
       </header>
 
       <main id="main-content">
-        <section className="hero" aria-label="Introduction">
+        {/* The 10-second hook: who, what, and proof, before anything else */}
+        <section className="hero" aria-hidden="true">
           <HeroLandscape />
           <div className="hero-spacer" />
-          <div className="hero-scrim">
-            <div className="hero-type">
-              <h1 className="hero-title">
-                Senior Product
-                <br />
-                Designer
-              </h1>
-              <p className="hero-kicker">AI-Native</p>
-            </div>
-          </div>
         </section>
 
-        <Reveal className="intro">
-          <p className="intro-pitch">
-            I design internal tools and design systems, and build many of them{' '}
+        <section className="hook" aria-label="Introduction">
+          <h1 className="hook-role">Product Designer · Building with AI</h1>
+          <h2 className="hook-label">2026 highlights</h2>
+          <ul className="hook-list">
+            <li>
+              Rebuilt the missing design system for <a className="hook-link" href="#odoo">Odoo</a>, our ERP
+            </li>
+            <li>
+              Moved <a className="hook-link" href="#melaka">Melaka&apos;s</a> internal tools off Retool
+            </li>
+            <li>
+              Designed and built <BrimInline />, a Dynamic Island for the Mac
+            </li>
+          </ul>
+          <p className="hook-bridge">
+            I lead design for Hypefast&apos;s digital products, from D2C brand websites to Melaka and our Odoo ERP, and build much of what I design{' '}
             <a className="intro-lab-link" href={LAB_URL} target="_blank" rel="noopener">
               myself with AI
             </a>
-            , like <BrimInline />.
+            .
           </p>
-          <p className="intro-bridge">
-            At Hypefast I lead design for Melaka, our B2B catalog, and Odoo, which had no design system until I built one.
-          </p>
-        </Reveal>
+        </section>
 
         <HomeShowcase onPageChange={onPageChange} />
 
