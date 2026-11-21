@@ -1,63 +1,202 @@
-html,
-body,
-#root {
+/* Same type and calm palette as widaryanto.com */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --bg: #fafaf9;
+  --text: #111111;
+  --text-2: #555555;
+  --text-3: #8a8a8a;
+  --line: #e6e6e6;
+  --surface: #ffffff;
+  --focus: #5c5ef4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --text: #f2f2f2;
+    --text-2: #b0b0b0;
+    --text-3: #7a7a7a;
+    --line: #2a2a2a;
+    --surface: #181818;
+  }
+}
+
+* {
+  box-sizing: border-box;
   margin: 0;
-  min-height: 100%;
+  padding: 0;
 }
 
-#root {
-  min-height: 100dvh;
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
 }
 
-html {
-  font-family: var(--font-family-body);
-  background: var(--color-background-body);
-  color: var(--color-text-primary);
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
 }
 
-html.lab-void,
-html.lab-void body {
-  background: #050505;
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .lab {
-  min-height: 100dvh;
-  background: var(--color-background-body);
-  color: var(--color-text-primary);
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 96px 24px 64px;
 }
 
-.lab--void {
-  background: #050505;
+/* Intro */
+.eyebrow {
+  color: var(--text-2);
+  font-size: 14px;
+  margin-bottom: 16px;
 }
 
-.kit-tile {
-  height: 100%;
-  transition:
-    transform 180ms ease-out,
-    opacity 180ms ease-out;
+.eyebrow a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
 }
 
-@media (hover: hover) {
-  .kit-tile:hover {
-    transform: translateY(-4px);
+h1 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  color: var(--text-2);
+  margin-top: 8px;
+}
+
+/* Meta line: kind + status */
+.meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.status {
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+/* Featured: Brim */
+.featured {
+  margin: 56px 0 64px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.featured-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b0b0b;
+}
+
+.featured-body {
+  padding: 20px 24px 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.featured h2 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.featured-body > p:not(.meta) {
+  color: var(--text-2);
+}
+
+.finding {
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+}
+
+.cta {
+  justify-self: start;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Project list */
+.section-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.projects {
+  list-style: none;
+}
+
+.project {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+}
+
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.project h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.summary {
+  color: var(--text-2);
+}
+
+.project-link {
+  justify-self: start;
+  font-size: 14px;
+}
+
+.footer {
+  margin-top: 48px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+@media (max-width: 560px) {
+  .lab {
+    padding: 56px 16px 48px;
   }
-}
 
-.kit-stage[data-focus='on'] .kit-tile {
-  opacity: 0.32;
-}
-
-.kit-stage[data-focus='on'] .kit-tile:hover,
-.kit-stage[data-focus='on'] .kit-tile:focus-within {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kit-tile {
-    transition: opacity 120ms ease-out;
-  }
-
-  .kit-tile:hover {
-    transform: none;
+  .project-head {
+    flex-direction: column;
+    gap: 2px;
   }
 }
