@@ -39,7 +39,7 @@ body {
 a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: transparent;
   text-underline-offset: 3px;
   transition: text-decoration-color 0.2s ease;
 }
@@ -124,12 +124,17 @@ h1 {
 }
 
 .featured h2 {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 500;
 }
 
 .featured-body > p:not(.meta) {
   color: var(--text-2);
+  font-size: 14px;
+}
+
+.featured .cta-row {
+  font-size: 13px;
 }
 
 .finding {
@@ -177,31 +182,65 @@ h1 {
 }
 
 .project h3 {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
 }
 
 .summary {
   color: var(--text-2);
+  font-size: 14px;
+}
+
+.project .meta {
+  font-size: 12px;
+}
+
+.project .status {
+  font-size: 11px;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .project-link {
   justify-self: start;
-  font-size: 14px;
+  font-size: 13px;
+  transition:
+    text-decoration-color 0.2s ease,
+    transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.3);
 }
 
+.project-link:hover {
+  text-decoration-color: currentColor;
+  transform: translateX(3px);
+}
+
+/* Title gets an underline that grows from the left on hover. */
 .project h3 a {
   text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s ease;
 }
 
 .project h3 a:hover {
-  text-decoration: underline;
+  background-size: 100% 1px;
+}
+
+.project:hover .status {
+  border-color: var(--text-2);
+  color: var(--text-2);
 }
 
 .project-links {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-link,
+  .project h3 a,
+  .project .status {
+    transition: none;
+  }
 }
 
 /* Project detail page */
@@ -250,5 +289,23 @@ h1 {
   .project-head {
     flex-direction: column;
     gap: 2px;
+  }
+
+  /* Phones: a touch larger for easier reading and tapping. */
+  .project h3,
+  .summary {
+    font-size: 15px;
+  }
+
+  .project-link {
+    font-size: 14px;
+  }
+
+  .project .meta {
+    font-size: 13px;
+  }
+
+  .project .status {
+    font-size: 12px;
   }
 }

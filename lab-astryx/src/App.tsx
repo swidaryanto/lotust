@@ -1,4 +1,5 @@
 import BrimDemo from './BrimDemo.tsx'
+import TomatDemo from './TomatDemo.tsx'
 
 import { useEffect } from 'react'
 import { findProject, PROJECTS, type Project } from './projects.ts'
@@ -50,12 +51,33 @@ export default function App() {
         </div>
       </section>
 
+      <section className="featured" aria-labelledby="tomat-title">
+        <TomatDemo />
+        <div className="featured-body">
+          <p className="meta">
+            <span>Mac app</span>
+            <span className="status">Shipped</span>
+          </p>
+          <h2 id="tomat-title">Tomat</h2>
+          <p>
+            A Pomodoro timer in the menu bar. Each theme draws the timer as a
+            small piece of hardware, with focus music and a notch that pulses
+            to the song.
+          </p>
+          <p className="cta-row">
+            <a className="cta" href="?p=tomat">
+              How it's built →
+            </a>
+          </p>
+        </div>
+      </section>
+
       <section aria-labelledby="projects-title">
         <h2 id="projects-title" className="section-title">
-          Projects
+          More projects
         </h2>
         <ul className="projects">
-          {PROJECTS.map((p) => (
+          {PROJECTS.filter((p) => !p.featured).map((p) => (
             <li key={p.slug} className="project">
               <div className="project-head">
                 <h3>
