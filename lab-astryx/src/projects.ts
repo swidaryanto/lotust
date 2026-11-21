@@ -20,6 +20,26 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    slug: 'brim',
+    name: 'Brim',
+    summary:
+      'A Dynamic Island for the Mac notch: Claude and Grok Bot usage, music with synced lyrics, tasks and voice typing.',
+    kind: 'Mac app',
+    status: 'Shipped',
+    link: { label: 'Get Brim', href: './brim/' },
+    features: [
+      'Usage pills for Claude and Grok Bot, with alerts at 80% and 95% and a countdown when a limit runs out.',
+      'Now Playing from any app or browser tab. Hover to expand into a mini player with synced lyrics.',
+      'Todoist and Reminders in one list. The notch grows when a task is due.',
+      'Voice typing: press the globe key twice, talk in Indonesian, English or a mix, and it types where your cursor is.',
+      'Charging, low battery, brightness and volume show as small tabs at the top.',
+    ],
+    build: [
+      'Native macOS app, macOS 14 or newer.',
+      'Voice typing runs Whisper on the Mac, so no audio leaves the machine.',
+    ],
+  },
+  {
     slug: 'tomat',
     name: 'Tomat',
     summary:
@@ -67,7 +87,8 @@ export const PROJECTS: Project[] = [
     summary:
       'Pairs Google Fonts on a real article, not a specimen line, then copies the CSS for exactly what you used.',
     kind: 'Web app',
-    status: 'Prototype',
+    status: 'Live',
+    link: { label: 'Open Font Playground', href: 'https://font-playground-iota.vercel.app/' },
     features: [
       'Live preview on a real article with seven style levels, from eyebrow to caption.',
       'The full Google Fonts catalogue, about 1,900 families.',
@@ -106,7 +127,8 @@ export const PROJECTS: Project[] = [
     summary:
       'A journal organised by the hour of the day, so you can find what you were thinking at 9am or midnight.',
     kind: 'Web app',
-    status: 'Prototype',
+    status: 'Live',
+    link: { label: 'Open Ilo', href: 'https://ilojournal.vercel.app/' },
     features: [
       'Each hour of the day has its own space. The current hour is in focus, the rest are softened.',
       'Auto-saves as you type. Arrow keys move between hours.',
@@ -115,6 +137,24 @@ export const PROJECTS: Project[] = [
       'No account needed. Sign in with Google to sync.',
     ],
     build: ['Web app with Supabase for sync and Google sign-in.'],
+  },
+  {
+    slug: 'card-collector',
+    name: 'Card Collector',
+    summary:
+      'A chat companion for collectible creature cards. Ask it to open a booster pack or draw new card art.',
+    kind: 'Web app, AI agent',
+    status: 'Prototype',
+    features: [
+      'Browse the card catalog by element and rarity, and add or update cards by chatting.',
+      'Open a booster pack of three random cards.',
+      'Generates card artwork and a short card video.',
+      'Replies show up as real cards in the chat, not just text.',
+    ],
+    build: [
+      'Gemini agent built with Google\'s Agent Development Kit, made for Build with Gemini.',
+      'Cards live in Firestore. Artwork and videos are saved to Cloud Storage.',
+    ],
   },
 ]
 
