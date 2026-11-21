@@ -1,0 +1,25 @@
+lab-astryx/src/index.css
+  s_01749449c3922b::t_63f5ddd36de852 193-238
+lab-astryx/src/projects.ts
+  s_01749449c3922b::t_83246dccb43ba0 1-121
+lab-astryx/src/App.tsx
+  s_01749449c3922b::t_2a7c263dc649fc 3,93-95
+  s_01749449c3922b::t_63f5ddd36de852 4,6-8,11-13,59,61-63,70-72,74-79,91-92,96-140
+  s_01749449c3922b::t_a311e3472a83ad 141-144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cd0b82531160c66ae25600bd138078a36109f678",
+  "prompts": {},
+  "sessions": {
+    "s_01749449c3922b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79c2c5e4-4d3b-4d77-8391-91ff58efd606",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
