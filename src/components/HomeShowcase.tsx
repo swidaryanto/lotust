@@ -35,6 +35,8 @@ interface TileSpec {
   /** Which part of the image shows, e.g. 'right bottom'. */
   imagePosition?: string;
   page?: string;
+  /** Link to another site, opened in a new tab. */
+  href?: string;
 }
 
 interface StripSpec {
@@ -42,6 +44,8 @@ interface StripSpec {
   title: string;
   meta: string;
   page?: string;
+  /** Link to another site, opened in a new tab. */
+  href?: string;
   mutedLabel?: boolean;
   lead?: boolean;
   /** Keep the strip in code but leave it off the page. */
@@ -206,48 +210,45 @@ const NOTES_TILES: TileSpec[] = [
   },
 ];
 
-const BETWEEN_TILES: TileSpec[] = [
+const LAB_URL = 'https://lab.widaryanto.com';
+
+// Side products, built outside the day job. Every tile opens the lab.
+const LAB_TILES: TileSpec[] = [
   {
-    id: 'between-tomat',
-    title: 'Tomat',
-    detail: 'macOS app I designed and built',
-    width: 200,
+    id: 'lab-brim',
+    title: 'Brim: a Dynamic Island for the Mac',
+    detail: 'voice typing went from about 10s to 2–3s to send',
+    width: TILE_WIDTH,
+    background: '#000000',
+    color: '#ffffff',
+    detailColor: 'rgba(255, 255, 255, 0.72)',
+    titleSize: 13,
+    regular: true,
+    href: LAB_URL,
+  },
+  {
+    id: 'lab-tomat',
+    title: 'Tomat: a Pomodoro timer for the menu bar',
+    detail: 'macOS app, designed and built',
+    width: TILE_WIDTH,
     background: '#f5ede3',
     color: '#111111',
-    detailColor: 'var(--muted)',
-    titleSize: 16,
+    detailColor: '#5c5c5c',
+    titleSize: 13,
+    regular: true,
+    href: LAB_URL,
   },
   {
-    id: 'between-mdtoppt',
-    title: 'mdtoppt',
-    detail: 'Web app. Markdown to decks.',
-    width: 240,
+    id: 'lab-mdtoppt',
+    title: 'mdtoppt: Markdown to slides',
+    detail: 'live web app with PPTX export',
+    width: TILE_WIDTH,
     background: '#e8f0e9',
     color: '#111111',
-    detailColor: 'var(--muted)',
-    titleSize: 16,
-  },
-  {
-    id: 'between-merchanto',
-    title: 'Merchanto',
-    detail: 'Design system at Hypefast',
-    width: 220,
-    background: '#111111',
-    color: '#fafaf9',
-    // #8a8a8a is 5.47:1 on this tile. --muted (#6b6b6b) falls to 3.54:1.
-    detailColor: '#8a8a8a',
-    titleSize: 14,
-  },
-  {
-    id: 'between-research',
-    title: 'AI assisted UX research',
-    detail: 'DeepSeek and Claude',
-    width: 260,
-    background: '#fafaf9',
-    color: '#ffffff',
-    detailColor: 'rgba(255, 255, 255, 0.8)',
-    titleSize: 14,
-    photo: true,
+    detailColor: '#5c5c5c',
+    titleSize: 13,
+    regular: true,
+    href: LAB_URL,
   },
 ];
 
@@ -284,6 +285,7 @@ function ProjectStrip({
     const key = clone ? `${tile.id}-clone` : tile.id;
     // Clones only fill the drift loop: hidden from screen readers and skipped by Tab.
     const tileAttrs = clone ? { 'aria-hidden': true } : { 'data-tile': '' };
+    const external = tile.href ?? strip.href;
     const destination = tile.page ?? strip.page;
     const style: CSSProperties = {
       width: tile.width,
@@ -329,6 +331,23 @@ function ProjectStrip({
       </>
     );
 
+    if (external) {
+      return (
+        <a
+          key={key}
+          {...tileAttrs}
+          tabIndex={clone ? -1 : undefined}
+          className="tile"
+          style={style}
+          href={external}
+          target="_blank"
+          rel="noopener"
+        >
+          {face}
+        </a>
+      );
+    }
+
     if (!destination) {
       return (
         <article key={key} {...tileAttrs} className="tile" style={style}>
@@ -368,7 +387,11 @@ function ProjectStrip({
       aria-labelledby={`${strip.id}-label`}
     >
       <h2 className={labelClass} id={`${strip.id}-label`}>
-        {strip.page ? (
+        {strip.href ? (
+          <a className="project-label-link" href={strip.href} target="_blank" rel="noopener">
+            {label}
+          </a>
+        ) : strip.page ? (
           <a
             className="project-label-link"
             href={pageHref(strip.page)}
@@ -380,6 +403,52 @@ function ProjectStrip({
           label
         )}
       </h2>
+      {/* Phones: a plain list, no boxes. A small dot in the project's colour marks each line. */}
+      <ul
+        className="project-card"
+        style={{ '--dot': strip.tiles[0]?.background } as CSSProperties}
+      >
+        {strip.tiles.map((tile) => {
+          const external = tile.href ?? strip.href;
+          const destination = tile.page ?? strip.page;
+          const body = (
+            <>
+              <span className="project-card-text">
+                <span className="project-card-title">{tile.title}</span>
+                {tile.detail ? (
+                  <span className="project-card-detail">
+                    {tile.detail}
+                  </span>
+                ) : null}
+              </span>
+              {external || destination ? (
+                <span className="project-card-chevron" aria-hidden="true">
+                  {external ? '↗' : '›'}
+                </span>
+              ) : null}
+            </>
+          );
+          return (
+            <li key={tile.id}>
+              {external ? (
+                <a className="project-card-row" href={external} target="_blank" rel="noopener">
+                  {body}
+                </a>
+              ) : destination ? (
+                <a
+                  className="project-card-row"
+                  href={pageHref(destination)}
+                  onClick={(event) => followPageLink(event, destination, onPageChange)}
+                >
+                  {body}
+                </a>
+              ) : (
+                <div className="project-card-row">{body}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
       <div className="project-strip" ref={stripRef} data-drift={loop || undefined}>
         <div className="project-strip-track" ref={trackRef}>
           {strip.tiles.map((tile) => renderTile(tile, false))}
@@ -413,17 +482,17 @@ const STRIPS: StripSpec[] = [
     tiles: BRAND_TILES,
   },
   {
+    id: 'lab',
+    title: 'Lab',
+    meta: 'Side products I build with AI ↗',
+    href: LAB_URL,
+    tiles: LAB_TILES,
+  },
+  {
     id: 'notes',
     title: 'Notes',
     meta: 'Writing',
     tiles: NOTES_TILES,
-  },
-  {
-    id: 'between',
-    title: 'Between projects',
-    meta: 'Tools I design and ship',
-    hidden: true,
-    tiles: BETWEEN_TILES,
   },
 ];
 

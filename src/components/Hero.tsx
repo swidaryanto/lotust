@@ -7,8 +7,11 @@ interface HeroProps {
   onPageChange?: (page: string | null) => void;
 }
 
-const NAV_LINKS = [
+const LAB_URL = 'https://lab.widaryanto.com';
+
+const NAV_LINKS: { href: string; label: string; external?: boolean }[] = [
   { href: '#work', label: 'Work' },
+  { href: LAB_URL, label: 'Lab ↗', external: true },
   { href: '#resume', label: 'Resume' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -279,6 +282,7 @@ export default function Hero({ onPageChange }: HeroProps) {
             <a
               key={link.href}
               href={link.href}
+              {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}
               {...(link.href === '#resume'
                 ? {
                     onClick: (event: MouseEvent) => {
@@ -312,7 +316,11 @@ export default function Hero({ onPageChange }: HeroProps) {
 
         <Reveal className="intro">
           <p className="intro-pitch">
-            I design internal tools and design systems, and build many of them myself with AI.
+            I design internal tools and design systems, and build many of them{' '}
+            <a className="intro-lab-link" href={LAB_URL} target="_blank" rel="noopener">
+              myself with AI
+            </a>
+            .
           </p>
           <p className="intro-bridge">
             At Hypefast I lead design for Melaka, our B2B catalog, and Odoo, which had no design system until I built one.
