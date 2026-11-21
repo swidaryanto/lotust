@@ -1,0 +1,598 @@
+/* Brim's spring(response: 0.35, dampingFraction: 0.8), approximated */
+.brim-stage {
+  --spring: cubic-bezier(0.3, 1.25, 0.5, 1);
+  --spring-time: 480ms;
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 15% 100%, #f3b98a 0%, transparent 55%),
+    radial-gradient(100% 90% at 90% 90%, #9db7e8 0%, transparent 60%),
+    linear-gradient(180deg, #e9e4f2 0%, #d9dff0 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  color: #fff;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.brim-stage button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.brim-stage button:focus-visible {
+  outline: 2px solid #5c9dff;
+  outline-offset: 2px;
+}
+
+/* Fake macOS menu bar, the notch sits in its centre */
+.menubar {
+  height: 32px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.78);
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.menubar-left b {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.menubar-left,
+.menubar-right {
+  white-space: nowrap;
+}
+
+/* The black shape: flat top, ears into the menu bar, round bottom corners */
+.island {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 190px;
+  background: #000;
+  border-radius: 0 0 12px 12px;
+  transition:
+    width var(--spring-time) var(--spring),
+    height var(--spring-time) var(--spring),
+    border-radius var(--spring-time) var(--spring);
+  z-index: 2;
+}
+
+.island::before,
+.island::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 10px;
+}
+
+.island::before {
+  left: -10px;
+  background: radial-gradient(circle at 0 100%, transparent 9.5px, #000 10px);
+}
+
+.island::after {
+  right: -10px;
+  background: radial-gradient(circle at 100% 100%, transparent 9.5px, #000 10px);
+}
+
+.island-panel,
+.island-voice {
+  width: min(440px, calc(100% - 40px));
+  border-radius: 0 0 24px 24px;
+}
+
+.island-closed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+
+.mini-art {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #ff9a5a, #c2417a 60%, #3b2f8f);
+}
+
+.wave {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  height: 14px;
+}
+
+.wave i {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: #ff9a5a;
+  transform-origin: center;
+  animation: wave 0.9s ease-in-out infinite;
+}
+
+.wave[data-playing='false'] i {
+  animation: none;
+  transform: scaleY(0.25);
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Content fades in after the shape starts to grow, as in Brim */
+.island-content {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  padding: 0 16px 0;
+  opacity: 0;
+  transition: opacity 80ms ease-in;
+  pointer-events: none;
+}
+
+.island-content[data-visible='true'] {
+  opacity: 1;
+  transition: opacity 180ms ease-out 80ms;
+  pointer-events: auto;
+}
+
+.island-voice .island-content {
+  padding: 0 24px;
+}
+
+/* Tabs: 34 x 20 capsules */
+.tabs {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.tab {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.85) !important;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tab[aria-selected='true'] {
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: none;
+  color: #000 !important;
+}
+
+.tab-dot {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+.tab-dot.green {
+  background: #34c759;
+}
+
+.tab-dot.red {
+  background: #ff3b30;
+}
+
+.close {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 16px !important;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.close:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.muted {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+}
+
+.small {
+  font-size: 10px;
+}
+
+/* Usage */
+.usage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.usage-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.usage-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.usage-name strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.plan {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+}
+
+.usage-value {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.usage-value small {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  margin-left: 2px;
+}
+
+/* Music */
+.music-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.art {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #ff9a5a, #c2417a 60%, #3b2f8f);
+}
+
+.music-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.music-meta strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.music-meta span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.play {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.play:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.lyric {
+  height: 20px;
+  margin: 10px 0 8px;
+  overflow: hidden;
+  font-size: 12px;
+}
+
+.lyric span {
+  display: block;
+  animation: lyric-in 420ms var(--spring) both;
+}
+
+@keyframes lyric-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.seek {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.seek span {
+  display: block;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  transition: width 2.6s linear;
+}
+
+/* Tasks */
+.tasks {
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.tasks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 12px;
+}
+
+.check {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.check[aria-pressed='true'] {
+  background: #34c759 !important;
+  box-shadow: none;
+}
+
+.task-title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.2s ease;
+}
+
+.tasks li[data-done='true'] .task-title {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.due {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}
+
+.due.overdue {
+  color: #ff6b5e;
+}
+
+/* Voice typing */
+.voice-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.voice-head strong {
+  font-weight: 600;
+}
+
+.hint {
+  margin-left: auto;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+}
+
+.pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3b30;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.levels {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  height: 16px;
+}
+
+.levels i {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  animation: wave 0.45s ease-in-out infinite;
+}
+
+.live {
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.live.empty {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.voice-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+}
+
+.voice-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  min-width: 0;
+}
+
+.voice-row strong {
+  font-weight: 600;
+}
+
+.sent-text {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.check-icon {
+  flex-shrink: 0;
+  animation: pop 360ms var(--spring) both;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Controls under the island */
+.stage-actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stage-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px !important;
+  font-weight: 500;
+  color: #111 !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.stage-button:hover:not(:disabled) {
+  background: #fff !important;
+  transform: translateY(-1px);
+}
+
+.stage-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.stage-hint {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 560px) {
+  .brim-stage {
+    height: 320px;
+  }
+
+  .menubar-left {
+    visibility: hidden;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .usage-name strong {
+    font-size: 12px;
+  }
+
+  .island-panel,
+  .island-voice {
+    width: calc(100% - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brim-stage *,
+  .island {
+    animation: none !important;
+    transition: none !important;
+  }
+}

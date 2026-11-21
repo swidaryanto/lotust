@@ -1,3 +1,5 @@
+import BrimDemo from './BrimDemo.tsx'
+
 // The lab homepage: a short intro, Brim as the featured project, then one
 // even row per project. Edit the PROJECTS list below to add or change rows.
 
@@ -67,13 +69,7 @@ export default function App() {
       </header>
 
       <section className="featured" aria-labelledby="brim-title">
-        <img
-          className="featured-shot"
-          src="./brim.png"
-          alt="Brim's notch panel showing Claude and Grok Bot usage, music and tasks tabs"
-          width={880}
-          height={320}
-        />
+        <BrimDemo />
         <div className="featured-body">
           <p className="meta">
             <span>Mac app</span>
