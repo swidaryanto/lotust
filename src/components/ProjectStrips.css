@@ -233,6 +233,67 @@ a.tile {
   .projects {
     --strip-tile-gutter: 8px;
     --strip-inline: 16px;
+    --strip-block-gap: 32px;
+  }
+}
+
+/* Phones: one coloured card per project instead of a swipe row of tiles. */
+.project-card {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .project-strip {
+    display: none;
+  }
+
+  .project-card {
+    display: block;
+    margin: 0 var(--strip-inline, 16px);
+    padding: 4px 16px;
+    list-style: none;
+  }
+
+  .project-card li + li {
+    border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  }
+
+  .project-card-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .project-card-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .project-card-title {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .project-card-detail {
+    font-size: 11px;
+    line-height: 15px;
+  }
+
+  .project-card-chevron {
+    flex-shrink: 0;
+    font-size: 15px;
+    opacity: 0.6;
+  }
+
+  a.project-card-row:active {
+    opacity: 0.7;
   }
 }
 

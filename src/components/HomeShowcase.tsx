@@ -403,6 +403,52 @@ function ProjectStrip({
           label
         )}
       </h2>
+      {/* Phones: one card per project, results as tappable lines (no sideways swipe). */}
+      <ul
+        className="project-card"
+        style={{ background: strip.tiles[0]?.background, color: strip.tiles[0]?.color }}
+      >
+        {strip.tiles.map((tile) => {
+          const external = tile.href ?? strip.href;
+          const destination = tile.page ?? strip.page;
+          const body = (
+            <>
+              <span className="project-card-text">
+                <span className="project-card-title">{tile.title}</span>
+                {tile.detail ? (
+                  <span className="project-card-detail" style={{ color: strip.tiles[0]?.detailColor }}>
+                    {tile.detail}
+                  </span>
+                ) : null}
+              </span>
+              {external || destination ? (
+                <span className="project-card-chevron" aria-hidden="true">
+                  {external ? '↗' : '›'}
+                </span>
+              ) : null}
+            </>
+          );
+          return (
+            <li key={tile.id}>
+              {external ? (
+                <a className="project-card-row" href={external} target="_blank" rel="noopener">
+                  {body}
+                </a>
+              ) : destination ? (
+                <a
+                  className="project-card-row"
+                  href={pageHref(destination)}
+                  onClick={(event) => followPageLink(event, destination, onPageChange)}
+                >
+                  {body}
+                </a>
+              ) : (
+                <div className="project-card-row">{body}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
       <div className="project-strip" ref={stripRef} data-drift={loop || undefined}>
         <div className="project-strip-track" ref={trackRef}>
           {strip.tiles.map((tile) => renderTile(tile, false))}
