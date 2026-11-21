@@ -1,11 +1,12 @@
-// A live, clickable copy of Brim for the lab page, in island style.
-// Layout, sizes, colours and timing follow Brim's SwiftUI code: the menu bar
-// pill, PanelTabs, QuotaPanel, TasksView and VoiceIslandView.
+// A live, clickable copy of Brim for the lab page, in island style, the way
+// it looks on the Mac today. Sizes, colours and timing follow Brim's SwiftUI
+// code: CompactNowPlayingView (resting pill + hover player), QuotaPanel,
+// PanelTabs, MusicPlayerView, TasksView and VoiceIslandView.
 // All data here is made up for the demo.
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import './BrimDemo.css'
 
-type Mode = 'closed' | 'panel' | 'voice'
+type Mode = 'rest' | 'hover' | 'panel' | 'voice'
 type Tab = 'usage' | 'music' | 'tasks'
 type TaskSection = 'today' | 'overdue' | 'new'
 type VoicePhase = 'listening' | 'finishing' | 'sent'
@@ -18,12 +19,19 @@ interface Task {
   reminder?: boolean
 }
 
-const LYRICS = [
-  'Lampu kota pelan-pelan padam',
-  'kita masih di jalan pulang',
-  'radio memutar lagu lama',
-  'yang dulu kita hafal bersama',
+const SONG = { title: 'Jalan Pulang', artist: 'Demo Band', duration: 211 }
+
+// Synced lyrics: [seconds into the loop, line]. Empty = between lines, when
+// the pill shows the art and title instead, as in Brim.
+const LYRICS: [number, string][] = [
+  [0, ''],
+  [3, 'Lampu kota pelan-pelan padam'],
+  [7, 'kita masih di jalan pulang'],
+  [11, 'radio memutar lagu lama'],
+  [15, 'yang dulu kita hafal bersama'],
+  [19, ''],
 ]
+const LYRIC_LOOP = 22
 
 // What the user "says" (with a filler and a repeated word), then the
 // clean text Brim types. Ending with "kirim" also presses Enter.
@@ -37,10 +45,30 @@ const INITIAL_TASKS: Task[] = [
   { id: 4, title: 'Pay electricity bill', due: 'Yesterday', overdue: true, reminder: true },
 ]
 
-const CLAUDE_LEFT = 67
+// Brim's sizes (points): island pill 32 tall, 6 from the top; resting
+// lyric pill 247 to 420 wide; hover player 380; panel 440.
+const PILL_H = 32
+const PILL_MIN = 247
+const PILL_MAX = 420
+const PILL_CHROME = 16 + 8 + 18 + 16
+const HOVER_W = 380
+const PANEL_W = 440
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+let measureCtx: CanvasRenderingContext2D | null = null
+function textWidth(text: string) {
+  if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d')
+  if (!measureCtx) return text.length * 6
+  measureCtx.font = '400 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif'
+  return Math.ceil(measureCtx.measureText(text).width) + 2
+}
+
+function timeText(seconds: number) {
+  const s = Math.max(0, Math.floor(seconds))
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
 // "Call the bank 14.30" -> title "Call the bank", due "14.30"
@@ -51,42 +79,33 @@ function parseTask(text: string): { title: string; due?: string } {
 }
 
 export default function BrimDemo() {
-  const [mode, setMode] = useState<Mode>(() => (prefersReducedMotion() ? 'panel' : 'closed'))
+  const [mode, setMode] = useState<Mode>(() => (prefersReducedMotion() ? 'panel' : 'rest'))
   const [tab, setTab] = useState<Tab>('usage')
   const [section, setSection] = useState<TaskSection>('today')
   const [tasks, setTasks] = useState(INITIAL_TASKS)
   const [ticked, setTicked] = useState<number[]>([])
   const [draft, setDraft] = useState('')
   const [added, setAdded] = useState<string | null>(null)
-  const [lyric, setLyric] = useState(0)
-  const [progress, setProgress] = useState(38)
+  const [elapsed, setElapsed] = useState(64)
   const [playing, setPlaying] = useState(true)
+  const [syncing, setSyncing] = useState(false)
   const [voicePhase, setVoicePhase] = useState<VoicePhase>('listening')
   const [wordCount, setWordCount] = useState(0)
   const [voiceSeconds, setVoiceSeconds] = useState(0)
   const [contentHeight, setContentHeight] = useState(0)
+  const [stageWidth, setStageWidth] = useState(PANEL_W + 40)
 
   const stageRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const timers = useRef<number[]>([])
 
-  // Open the panel by itself the first time the demo scrolls into view.
+  // The song plays on: one tick per second.
   useEffect(() => {
-    const stage = stageRef.current
-    if (!stage || prefersReducedMotion()) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          timers.current.push(window.setTimeout(() => setMode((m) => (m === 'closed' ? 'panel' : m)), 700))
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.6 },
-    )
-    observer.observe(stage)
-    return () => observer.disconnect()
-  }, [])
+    if (!playing) return
+    const id = window.setInterval(() => setElapsed((e) => (e + 1 >= SONG.duration ? 0 : e + 1)), 1000)
+    return () => window.clearInterval(id)
+  }, [playing])
 
   // The black shape follows the real height of what's inside it.
   useLayoutEffect(() => {
@@ -99,15 +118,15 @@ export default function BrimDemo() {
     return () => observer.disconnect()
   }, [mode])
 
-  // Music: the song moves on and the lyric line slides up.
-  useEffect(() => {
-    if (!playing) return
-    const id = window.setInterval(() => {
-      setLyric((i) => (i + 1) % LYRICS.length)
-      setProgress((p) => (p >= 96 ? 4 : p + 3))
-    }, 2600)
-    return () => window.clearInterval(id)
-  }, [playing])
+  useLayoutEffect(() => {
+    const el = stageRef.current
+    if (!el) return
+    const update = () => setStageWidth(el.clientWidth)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), [])
 
@@ -124,9 +143,10 @@ export default function BrimDemo() {
     timers.current = []
   }
 
-  const togglePanel = () => {
-    if (mode === 'voice') clearTimers()
-    setMode((m) => (m === 'panel' ? 'closed' : 'panel'))
+  const openPanel = (next?: Tab) => {
+    clearTimers()
+    if (next) setTab(next)
+    setMode('panel')
   }
 
   const playVoice = () => {
@@ -141,7 +161,12 @@ export default function BrimDemo() {
     const stopAt = 600 + SPOKEN.length * step + 300
     later(stopAt, () => setVoicePhase('finishing'))
     later(stopAt + 900, () => setVoicePhase('sent'))
-    later(stopAt + 3600, () => setMode('closed'))
+    later(stopAt + 3600, () => setMode('rest'))
+  }
+
+  const refresh = () => {
+    setSyncing(true)
+    later(1000, () => setSyncing(false))
   }
 
   const complete = (id: number) => {
@@ -168,65 +193,118 @@ export default function BrimDemo() {
     setAdded(null)
   }
 
+  // Current lyric line, from the song's position.
+  const loopAt = elapsed % LYRIC_LOOP
+  let lyricIndex = 0
+  LYRICS.forEach(([t], i) => {
+    if (loopAt >= t) lyricIndex = i
+  })
+  const lyric = LYRICS[lyricIndex][1]
+
   const todayTasks = tasks.filter((t) => !t.overdue)
   const overdueTasks = tasks.filter((t) => t.overdue)
-  const open = mode !== 'closed'
-  const islandHeight = open ? contentHeight + 30 : 34
+  const room = stageWidth - 24
+  const restWidth = Math.min(room, lyric ? Math.min(PILL_MAX, Math.max(PILL_MIN, textWidth(lyric) + PILL_CHROME)) : PILL_MIN)
+  const width =
+    mode === 'rest' ? restWidth : Math.min(room, mode === 'hover' ? HOVER_W : PANEL_W)
+  const height = mode === 'rest' ? PILL_H : Math.max(PILL_H, contentHeight)
 
   return (
     <div
       className="brim-stage"
       ref={stageRef}
       onClick={(e) => {
-        // Clicking the wallpaper closes the panel, like clicking away on a Mac.
-        if (e.target === e.currentTarget && mode === 'panel') setMode('closed')
+        // Clicking away closes the panel, as on the Mac.
+        if (e.target === e.currentTarget && mode === 'panel') setMode('rest')
       }}
     >
-      <div className="menubar">
-        <span className="menubar-left" aria-hidden="true">
+      <div className="menubar" aria-hidden="true">
+        <span className="menubar-left">
           <b>Finder</b> File Edit View Go
         </span>
-        <span className="menubar-right">
-          <button
-            className="menu-pill"
-            onClick={togglePanel}
-            aria-label={`Brim: Claude ${CLAUDE_LEFT}% left. ${mode === 'panel' ? 'Close' : 'Open'} panel`}
-            aria-expanded={mode === 'panel'}
-          >
-            <MenuPill value={CLAUDE_LEFT} />
-          </button>
-          <span aria-hidden="true">Sat 21 Nov 10.03</span>
-        </span>
+        <span className="menubar-right">Sat 21 Nov 10.26</span>
       </div>
 
-      <div className={`island island-${mode}`} style={{ height: islandHeight }} role="group" aria-label="Brim demo">
-        {mode === 'closed' && (
-          <button
-            className="island-closed"
-            onClick={() => {
-              setTab('music')
-              setMode('panel')
-            }}
-            aria-label="Open Now Playing"
-          >
-            <span className="mini-art" />
-            <WaveBars playing={playing} />
-          </button>
-        )}
+      <div
+        className={`island is-${mode}`}
+        style={{ width, height, borderRadius: Math.min(22, height / 2) }}
+        role="group"
+        aria-label="Brim demo"
+        onMouseEnter={() => mode === 'rest' && setMode('hover')}
+        onMouseLeave={() => mode === 'hover' && setMode('rest')}
+      >
+        {/* Resting pill: the lyric line, or art and title between lines */}
+        <button
+          className="compact"
+          data-visible={mode === 'rest'}
+          tabIndex={mode === 'rest' ? 0 : -1}
+          onClick={() => openPanel()}
+          aria-label="Open Brim"
+        >
+          <span className="compact-text" key={lyricIndex}>
+            {lyric ? (
+              lyric
+            ) : (
+              <>
+                <span className="art art-small" />
+                {SONG.title}
+              </>
+            )}
+          </span>
+          <WaveBars playing={playing} />
+        </button>
 
-        <div className="island-content" ref={contentRef} data-visible={open}>
+        <div className="island-content" ref={contentRef} data-visible={mode !== 'rest'}>
+          {mode === 'hover' && (
+            <div className="hover-player">
+              <div className="player-row">
+                <button className="player-info" onClick={() => openPanel('music')} title="Open player">
+                  <span className="art art-40" />
+                  <span className="player-meta">
+                    <strong>{SONG.title}</strong>
+                    <span>{SONG.artist}</span>
+                  </span>
+                </button>
+                <Controls playing={playing} setPlaying={setPlaying} restart={() => setElapsed(0)} />
+              </div>
+              <div className="lyric-line">
+                <span key={lyricIndex} className={lyric ? '' : 'empty'}>
+                  {lyric || '♪'}
+                </span>
+              </div>
+              <Seek elapsed={elapsed} />
+            </div>
+          )}
+
           {mode === 'panel' && (
-            <>
-              <div className="tabs" role="tablist" aria-label="Brim tabs">
-                <TabButton id="usage" tab={tab} setTab={setTab} label="Usage">
-                  <GaugeIcon />
-                </TabButton>
-                <TabButton id="music" tab={tab} setTab={setTab} label="Now Playing" dot={playing ? 'green' : undefined}>
-                  <NoteIcon />
-                </TabButton>
-                <TabButton id="tasks" tab={tab} setTab={setTab} label="Tasks" dot={overdueTasks.length ? 'red' : undefined}>
-                  <ListIcon />
-                </TabButton>
+            <div className="panel">
+              <div className="panel-head">
+                <div className="tabs" role="tablist" aria-label="Brim tabs">
+                  <TabButton id="usage" tab={tab} setTab={setTab} label="Usage">
+                    <GaugeIcon />
+                  </TabButton>
+                  <TabButton id="music" tab={tab} setTab={setTab} label="Now Playing" dot={playing ? 'green' : undefined}>
+                    <NoteIcon />
+                  </TabButton>
+                  <TabButton id="tasks" tab={tab} setTab={setTab} label="Tasks" dot={overdueTasks.length ? 'red' : undefined}>
+                    <ListIcon />
+                  </TabButton>
+                </div>
+                <div className="panel-controls">
+                  {tab === 'usage' && (
+                    <>
+                      <button className="icon-btn" onClick={refresh} aria-label="Refresh usage" title="Refresh usage">
+                        <RefreshIcon spinning={syncing} />
+                      </button>
+                      <span className="details-pill" title="Not part of the demo">
+                        Details <ChevronIcon />
+                      </span>
+                    </>
+                  )}
+                  <span className="icon-btn gear" title="Not part of the demo">
+                    <GearIcon />
+                  </span>
+                </div>
               </div>
 
               {tab === 'usage' && (
@@ -236,7 +314,7 @@ export default function BrimDemo() {
                     name="Claude"
                     plan="Team"
                     label="5 hours remaining"
-                    value={CLAUDE_LEFT}
+                    value={67}
                     reset="Resets Sat 1.49"
                   />
                   <UsageColumn
@@ -252,22 +330,17 @@ export default function BrimDemo() {
 
               {tab === 'music' && (
                 <div className="music">
-                  <div className="music-row">
-                    <span className="art" />
-                    <div className="music-meta">
-                      <strong>Jalan Pulang</strong>
-                      <span>Demo Band</span>
-                    </div>
-                    <button className="play" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause' : 'Play'}>
-                      {playing ? <PauseIcon /> : <PlayIcon />}
-                    </button>
+                  <div className="player-row">
+                    <span className="player-info static">
+                      <span className="art art-44" />
+                      <span className="player-meta">
+                        <strong>{SONG.title}</strong>
+                        <span>{SONG.artist}</span>
+                      </span>
+                    </span>
+                    <Controls playing={playing} setPlaying={setPlaying} restart={() => setElapsed(0)} />
                   </div>
-                  <div className="lyric" aria-live="polite">
-                    <span key={lyric}>{LYRICS[lyric]}</span>
-                  </div>
-                  <div className="seek">
-                    <span style={{ width: `${progress}%` }} />
-                  </div>
+                  <Seek elapsed={elapsed} />
                 </div>
               )}
 
@@ -317,7 +390,7 @@ export default function BrimDemo() {
                   )}
                 </div>
               )}
-            </>
+            </div>
           )}
 
           {mode === 'voice' && (
@@ -360,7 +433,7 @@ export default function BrimDemo() {
       </div>
 
       <div className="stage-foot">
-        <span className="stage-hint">Click the Brim pill in the menu bar</span>
+        <span className="stage-hint">Hover the island for the player, click it to open Brim</span>
         <button className="globe-key" onClick={playVoice} disabled={mode === 'voice'}>
           <kbd>🌐</kbd>
           <kbd>🌐</kbd>
@@ -368,6 +441,84 @@ export default function BrimDemo() {
         </button>
       </div>
     </div>
+  )
+}
+
+function Controls({
+  playing,
+  setPlaying,
+  restart,
+}: {
+  playing: boolean
+  setPlaying: (fn: (p: boolean) => boolean) => void
+  restart: () => void
+}) {
+  return (
+    <span className="controls">
+      <button className="ctrl" onClick={restart} aria-label="Previous">
+        <BackIcon />
+      </button>
+      <button className="ctrl big" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause' : 'Play'}>
+        {playing ? <PauseIcon /> : <PlayIcon />}
+      </button>
+      <button className="ctrl" onClick={restart} aria-label="Next">
+        <ForwardIcon />
+      </button>
+    </span>
+  )
+}
+
+function Seek({ elapsed }: { elapsed: number }) {
+  return (
+    <div className="seek-row">
+      <span className="t-left">{timeText(elapsed)}</span>
+      <span className="seek">
+        <span style={{ width: `${(elapsed / SONG.duration) * 100}%` }} />
+      </span>
+      <span className="t-right">-{timeText(SONG.duration - elapsed)}</span>
+    </div>
+  )
+}
+
+function RefreshIcon({ spinning }: { spinning: boolean }) {
+  return (
+    <svg className={spinning ? 'spin' : ''} width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2.5 7a5.5 5.5 0 0 1 9.6-3.2M13.5 9a5.5 5.5 0 0 1-9.6 3.2" />
+      <path d="M12.5 1.5v2.8H9.7M3.5 14.5v-2.8h2.8" />
+    </svg>
+  )
+}
+
+function ChevronIcon() {
+  return (
+    <svg width="8" height="8" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2 3.5l3 3 3-3" />
+    </svg>
+  )
+}
+
+function GearIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+      <circle cx="8" cy="8" r="2.2" />
+      <path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function BackIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 3.5v9L2 8zM14.5 3.5v9l-6-4.5z" />
+    </svg>
+  )
+}
+
+function ForwardIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M1.5 3.5v9l6-4.5zM8 3.5v9l6-4.5z" />
+    </svg>
   )
 }
 
@@ -463,32 +614,6 @@ function UsageColumn(props: { logo: ReactNode; name: string; plan: string; label
       </span>
       <span className="muted small">{props.reset}</span>
     </div>
-  )
-}
-
-// Menu bar pill, shaped like the macOS microphone indicator. The outline
-// fills with the % left; the Claude logo sits left of the number.
-function MenuPill({ value }: { value: number }) {
-  return (
-    <span className="pill-shape">
-      <svg className="pill-ring" viewBox="0 0 46 18" aria-hidden="true">
-        <rect x="0.75" y="0.75" width="44.5" height="16.5" rx="8.25" pathLength={100} className="pill-track" />
-        <rect
-          x="0.75"
-          y="0.75"
-          width="44.5"
-          height="16.5"
-          rx="8.25"
-          pathLength={100}
-          className="pill-fill"
-          strokeDasharray={`${value} 100`}
-        />
-      </svg>
-      <svg className="pill-logo" width="12" height="8" viewBox="0 0 16 10" aria-hidden="true">
-        <ClaudeShapes />
-      </svg>
-      <span className="pill-number">{value}</span>
-    </span>
   )
 }
 
