@@ -1,12 +1,22 @@
-// A live, clickable copy of Brim's notch panel for the lab page.
-// Sizes, colours and timing come from Brim's SwiftUI code (QuotaPanel,
-// PanelTabs, VoiceIslandView). All data here is made up for the demo.
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+// A live, clickable copy of Brim for the lab page, in island style.
+// Layout, sizes, colours and timing follow Brim's SwiftUI code: the menu bar
+// pill, PanelTabs, QuotaPanel, TasksView and VoiceIslandView.
+// All data here is made up for the demo.
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import './BrimDemo.css'
 
 type Mode = 'closed' | 'panel' | 'voice'
 type Tab = 'usage' | 'music' | 'tasks'
+type TaskSection = 'today' | 'overdue' | 'new'
 type VoicePhase = 'listening' | 'finishing' | 'sent'
+
+interface Task {
+  id: number
+  title: string
+  due?: string
+  overdue?: boolean
+  reminder?: boolean
+}
 
 const LYRICS = [
   'Lampu kota pelan-pelan padam',
@@ -16,24 +26,38 @@ const LYRICS = [
 ]
 
 // What the user "says" (with a filler and a repeated word), then the
-// clean text Brim types. Ends with "kirim", so it also presses Enter.
+// clean text Brim types. Ending with "kirim" also presses Enter.
 const SPOKEN = 'eh oke nanti nanti aku kirim file desainnya jam empat ya kirim'.split(' ')
 const CLEAN = 'Oke, nanti aku kirim file desainnya jam empat ya.'
 
-const INITIAL_TASKS = [
-  { id: 1, title: 'Review Odoo form spec', due: 'Overdue · Yesterday', overdue: true, done: false },
-  { id: 2, title: 'Standup', due: 'Today 09.15', overdue: false, done: false },
-  { id: 3, title: 'Share lab link with the team', due: 'Today 14.30', overdue: false, done: false },
+const INITIAL_TASKS: Task[] = [
+  { id: 1, title: 'Standup', due: '09.15', reminder: true },
+  { id: 2, title: 'Review Odoo form spec', due: '13.00' },
+  { id: 3, title: 'Share lab link with the team' },
+  { id: 4, title: 'Pay electricity bill', due: 'Yesterday', overdue: true, reminder: true },
 ]
+
+const CLAUDE_LEFT = 67
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
+// "Call the bank 14.30" -> title "Call the bank", due "14.30"
+function parseTask(text: string): { title: string; due?: string } {
+  const match = text.match(/^(.*?)\s+(\d{1,2}[.:]\d{2})$/)
+  if (!match) return { title: text.trim() }
+  return { title: match[1].trim(), due: match[2].replace(':', '.') }
+}
+
 export default function BrimDemo() {
   const [mode, setMode] = useState<Mode>(() => (prefersReducedMotion() ? 'panel' : 'closed'))
   const [tab, setTab] = useState<Tab>('usage')
+  const [section, setSection] = useState<TaskSection>('today')
   const [tasks, setTasks] = useState(INITIAL_TASKS)
+  const [ticked, setTicked] = useState<number[]>([])
+  const [draft, setDraft] = useState('')
+  const [added, setAdded] = useState<string | null>(null)
   const [lyric, setLyric] = useState(0)
   const [progress, setProgress] = useState(38)
   const [playing, setPlaying] = useState(true)
@@ -44,18 +68,17 @@ export default function BrimDemo() {
 
   const stageRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
   const timers = useRef<number[]>([])
 
   // Open the panel by itself the first time the demo scrolls into view.
   useEffect(() => {
     const stage = stageRef.current
-    if (!stage) return
-    if (prefersReducedMotion()) return
+    if (!stage || prefersReducedMotion()) return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          const id = window.setTimeout(() => setMode((m) => (m === 'closed' ? 'panel' : m)), 700)
-          timers.current.push(id)
+          timers.current.push(window.setTimeout(() => setMode((m) => (m === 'closed' ? 'panel' : m)), 700))
           observer.disconnect()
         }
       },
@@ -88,13 +111,26 @@ export default function BrimDemo() {
 
   useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), [])
 
+  useEffect(() => {
+    if (mode === 'panel' && tab === 'tasks' && section === 'new') inputRef.current?.focus({ preventScroll: true })
+  }, [mode, tab, section])
+
   const later = (ms: number, fn: () => void) => {
     timers.current.push(window.setTimeout(fn, ms))
   }
 
-  const playVoice = () => {
+  const clearTimers = () => {
     timers.current.forEach((id) => window.clearTimeout(id))
     timers.current = []
+  }
+
+  const togglePanel = () => {
+    if (mode === 'voice') clearTimers()
+    setMode((m) => (m === 'panel' ? 'closed' : 'panel'))
+  }
+
+  const playVoice = () => {
+    clearTimers()
     setMode('voice')
     setVoicePhase('listening')
     setWordCount(0)
@@ -105,43 +141,74 @@ export default function BrimDemo() {
     const stopAt = 600 + SPOKEN.length * step + 300
     later(stopAt, () => setVoicePhase('finishing'))
     later(stopAt + 900, () => setVoicePhase('sent'))
-    later(stopAt + 3600, () => setMode('panel'))
+    later(stopAt + 3600, () => setMode('closed'))
   }
 
-  const openTab = (next: Tab) => {
-    if (mode === 'panel' && tab === next) {
-      setMode('closed')
-      return
-    }
-    if (mode === 'voice') {
-      timers.current.forEach((id) => window.clearTimeout(id))
-      timers.current = []
-    }
-    setTab(next)
-    setMode('panel')
+  const complete = (id: number) => {
+    setTicked((t) => [...t, id])
+    // Let the tick show for a moment before the row goes, as in Brim.
+    later(250, () => {
+      setTasks((all) => all.filter((t) => t.id !== id))
+      setTicked((t) => t.filter((x) => x !== id))
+    })
   }
 
-  const overdue = tasks.some((t) => t.overdue && !t.done)
+  const addTask = (e: FormEvent) => {
+    e.preventDefault()
+    const text = draft.trim()
+    if (!text) return
+    const { title, due } = parseTask(text)
+    setTasks((all) => [...all, { id: Date.now(), title, due, reminder: true }])
+    setDraft('')
+    setAdded(text)
+  }
+
+  const pickSection = (next: TaskSection) => {
+    setSection(next)
+    setAdded(null)
+  }
+
+  const todayTasks = tasks.filter((t) => !t.overdue)
+  const overdueTasks = tasks.filter((t) => t.overdue)
   const open = mode !== 'closed'
-  const islandHeight = open ? contentHeight + 32 : 34
+  const islandHeight = open ? contentHeight + 30 : 34
 
   return (
-    <div className="brim-stage" ref={stageRef}>
-      <div className="menubar" aria-hidden="true">
-        <span className="menubar-left">
+    <div
+      className="brim-stage"
+      ref={stageRef}
+      onClick={(e) => {
+        // Clicking the wallpaper closes the panel, like clicking away on a Mac.
+        if (e.target === e.currentTarget && mode === 'panel') setMode('closed')
+      }}
+    >
+      <div className="menubar">
+        <span className="menubar-left" aria-hidden="true">
           <b>Finder</b> File Edit View Go
         </span>
-        <span className="menubar-right">Sat 21 Nov 10.03</span>
+        <span className="menubar-right">
+          <button
+            className="menu-pill"
+            onClick={togglePanel}
+            aria-label={`Brim: Claude ${CLAUDE_LEFT}% left. ${mode === 'panel' ? 'Close' : 'Open'} panel`}
+            aria-expanded={mode === 'panel'}
+          >
+            <MenuPill value={CLAUDE_LEFT} />
+          </button>
+          <span aria-hidden="true">Sat 21 Nov 10.03</span>
+        </span>
       </div>
 
-      <div
-        className={`island island-${mode}`}
-        style={{ height: islandHeight }}
-        role="group"
-        aria-label="Brim demo"
-      >
+      <div className={`island island-${mode}`} style={{ height: islandHeight }} role="group" aria-label="Brim demo">
         {mode === 'closed' && (
-          <button className="island-closed" onClick={() => setMode('panel')} aria-label="Open Brim">
+          <button
+            className="island-closed"
+            onClick={() => {
+              setTab('music')
+              setMode('panel')
+            }}
+            aria-label="Open Now Playing"
+          >
             <span className="mini-art" />
             <WaveBars playing={playing} />
           </button>
@@ -150,6 +217,18 @@ export default function BrimDemo() {
         <div className="island-content" ref={contentRef} data-visible={open}>
           {mode === 'panel' && (
             <>
+              <div className="tabs" role="tablist" aria-label="Brim tabs">
+                <TabButton id="usage" tab={tab} setTab={setTab} label="Usage">
+                  <GaugeIcon />
+                </TabButton>
+                <TabButton id="music" tab={tab} setTab={setTab} label="Now Playing" dot={playing ? 'green' : undefined}>
+                  <NoteIcon />
+                </TabButton>
+                <TabButton id="tasks" tab={tab} setTab={setTab} label="Tasks" dot={overdueTasks.length ? 'red' : undefined}>
+                  <ListIcon />
+                </TabButton>
+              </div>
+
               {tab === 'usage' && (
                 <div className="usage">
                   <UsageColumn
@@ -157,7 +236,7 @@ export default function BrimDemo() {
                     name="Claude"
                     plan="Team"
                     label="5 hours remaining"
-                    value={67}
+                    value={CLAUDE_LEFT}
                     reset="Resets Sat 1.49"
                   />
                   <UsageColumn
@@ -179,11 +258,7 @@ export default function BrimDemo() {
                       <strong>Jalan Pulang</strong>
                       <span>Demo Band</span>
                     </div>
-                    <button
-                      className="play"
-                      onClick={() => setPlaying((p) => !p)}
-                      aria-label={playing ? 'Pause' : 'Play'}
-                    >
+                    <button className="play" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause' : 'Play'}>
                       {playing ? <PauseIcon /> : <PlayIcon />}
                     </button>
                   </div>
@@ -197,22 +272,50 @@ export default function BrimDemo() {
               )}
 
               {tab === 'tasks' && (
-                <ul className="tasks">
-                  {tasks.map((t) => (
-                    <li key={t.id} data-done={t.done}>
-                      <button
-                        className="check"
-                        aria-pressed={t.done}
-                        aria-label={`Complete ${t.title}`}
-                        onClick={() =>
-                          setTasks((all) => all.map((x) => (x.id === t.id ? { ...x, done: !x.done } : x)))
-                        }
-                      />
-                      <span className="task-title">{t.title}</span>
-                      <span className={t.overdue && !t.done ? 'due overdue' : 'due'}>{t.due}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="tasks">
+                  <div className="segments">
+                    <Segment selected={section === 'today'} onClick={() => pickSection('today')}>
+                      Today <Count n={todayTasks.length} selected={section === 'today'} />
+                    </Segment>
+                    <Segment selected={section === 'overdue'} onClick={() => pickSection('overdue')}>
+                      Overdue <Count n={overdueTasks.length} selected={section === 'overdue'} alert />
+                    </Segment>
+                    <Segment selected={section === 'new'} onClick={() => pickSection('new')}>
+                      <PlusIcon /> New
+                    </Segment>
+                  </div>
+
+                  {section === 'new' ? (
+                    <form className="new-task" onSubmit={addTask}>
+                      <div className="new-row">
+                        <input
+                          ref={inputRef}
+                          value={draft}
+                          onChange={(e) => {
+                            setDraft(e.target.value)
+                            setAdded(null)
+                          }}
+                          placeholder="e.g. Call the bank 14.30"
+                          aria-label="New reminder"
+                          maxLength={60}
+                        />
+                        <button className="add" type="submit" disabled={!draft.trim()}>
+                          Add
+                        </button>
+                      </div>
+                      <p className={added ? 'helper added' : 'helper'}>
+                        {added ? `Added “${added}”` : 'Add a time like 14.30 for an alert.'}
+                      </p>
+                    </form>
+                  ) : (
+                    <TaskRows
+                      tasks={section === 'today' ? todayTasks : overdueTasks}
+                      ticked={ticked}
+                      onComplete={complete}
+                      empty={section === 'today' ? 'All done for today' : 'Nothing overdue'}
+                    />
+                  )}
+                </div>
               )}
             </>
           )}
@@ -256,67 +359,96 @@ export default function BrimDemo() {
         </div>
       </div>
 
-      <nav className="dock" aria-label="Try Brim">
-        <DockItem label="Usage" active={mode === 'panel' && tab === 'usage'} onClick={() => openTab('usage')} className="icon-usage">
-          <ClaudeMascot />
-        </DockItem>
-        <DockItem label="Music" active={mode === 'panel' && tab === 'music'} onClick={() => openTab('music')} className="icon-music" dot={playing ? 'green' : undefined}>
-          <NoteIcon />
-        </DockItem>
-        <DockItem label="Tasks" active={mode === 'panel' && tab === 'tasks'} onClick={() => openTab('tasks')} className="icon-tasks" dot={overdue ? 'red' : undefined}>
-          <ListIcon />
-        </DockItem>
-        <DockItem label="Voice typing" active={mode === 'voice'} onClick={playVoice} className="icon-voice" disabled={mode === 'voice'}>
-          <MicIcon />
-        </DockItem>
-      </nav>
+      <div className="stage-foot">
+        <span className="stage-hint">Click the Brim pill in the menu bar</span>
+        <button className="globe-key" onClick={playVoice} disabled={mode === 'voice'}>
+          <kbd>🌐</kbd>
+          <kbd>🌐</kbd>
+          <span>{mode === 'voice' ? 'Listening…' : 'Try voice typing'}</span>
+        </button>
+      </div>
     </div>
   )
 }
 
-function DockItem({
-  label,
-  active,
-  onClick,
-  className,
-  dot,
-  disabled,
-  children,
+function TaskRows({
+  tasks,
+  ticked,
+  onComplete,
+  empty,
 }: {
-  label: string
-  active: boolean
-  onClick: () => void
-  className: string
-  dot?: 'green' | 'red'
-  disabled?: boolean
-  children: ReactNode
+  tasks: Task[]
+  ticked: number[]
+  onComplete: (id: number) => void
+  empty: string
 }) {
+  if (!tasks.length) {
+    return (
+      <p className="tasks-empty">
+        <CheckIcon small /> {empty}
+      </p>
+    )
+  }
   return (
-    <button
-      className="dock-item"
-      aria-label={label}
-      aria-pressed={active}
-      onClick={onClick}
-      disabled={disabled}
-      data-label={label}
-    >
-      <span className={`dock-icon ${className}`}>
-        {children}
-        {dot && <span className={`badge ${dot}`} />}
-      </span>
-      <span className="dock-dot" />
+    <ul className="task-list">
+      {tasks.slice(0, 4).map((t) => {
+        const done = ticked.includes(t.id)
+        return (
+          <li key={t.id} data-done={done}>
+            <button
+              className={t.overdue ? 'check overdue' : 'check'}
+              aria-label={`Complete ${t.title}`}
+              onClick={() => onComplete(t.id)}
+              disabled={done}
+            />
+            <span className="task-title">{t.title}</span>
+            {t.reminder && <BellIcon />}
+            {t.due && <span className={t.overdue ? 'due overdue' : 'due'}>{t.due}</span>}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+function Segment({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button className="segment" aria-pressed={selected} onClick={onClick}>
+      {children}
     </button>
   )
 }
 
-function UsageColumn(props: {
-  logo: ReactNode
-  name: string
-  plan: string
+function Count({ n, selected, alert }: { n: number; selected: boolean; alert?: boolean }) {
+  if (!n) return null
+  return <span className={alert && !selected ? 'count alert' : 'count'}>{n}</span>
+}
+
+function TabButton({
+  id,
+  tab,
+  setTab,
+  label,
+  dot,
+  children,
+}: {
+  id: Tab
+  tab: Tab
+  setTab: (t: Tab) => void
   label: string
-  value: number
-  reset: string
+  dot?: 'green' | 'red'
+  children: ReactNode
 }) {
+  const selected = tab === id
+  return (
+    <button role="tab" aria-selected={selected} aria-label={label} title={label} className="tab" onClick={() => setTab(id)}>
+      {children}
+      {dot && !selected && <span className={`tab-dot ${dot}`} />}
+    </button>
+  )
+}
+
+function UsageColumn(props: { logo: ReactNode; name: string; plan: string; label: string; value: number; reset: string }) {
   return (
     <div className="usage-col">
       <div className="usage-name">
@@ -331,6 +463,32 @@ function UsageColumn(props: {
       </span>
       <span className="muted small">{props.reset}</span>
     </div>
+  )
+}
+
+// Menu bar pill, shaped like the macOS microphone indicator. The outline
+// fills with the % left; the Claude logo sits left of the number.
+function MenuPill({ value }: { value: number }) {
+  return (
+    <span className="pill-shape">
+      <svg className="pill-ring" viewBox="0 0 46 18" aria-hidden="true">
+        <rect x="0.75" y="0.75" width="44.5" height="16.5" rx="8.25" pathLength={100} className="pill-track" />
+        <rect
+          x="0.75"
+          y="0.75"
+          width="44.5"
+          height="16.5"
+          rx="8.25"
+          pathLength={100}
+          className="pill-fill"
+          strokeDasharray={`${value} 100`}
+        />
+      </svg>
+      <svg className="pill-logo" width="12" height="8" viewBox="0 0 16 10" aria-hidden="true">
+        <ClaudeShapes />
+      </svg>
+      <span className="pill-number">{value}</span>
+    </span>
   )
 }
 
@@ -355,9 +513,9 @@ function LevelBars() {
 }
 
 // Brim's pixel Claude mascot: a 16 x 10 grid, eyes cut out.
-function ClaudeMascot() {
+function ClaudeShapes() {
   return (
-    <svg width="32" height="20" viewBox="0 0 16 10" shapeRendering="crispEdges" aria-hidden="true">
+    <>
       <g fill="#CB7B5D">
         <rect x="2" y="0" width="12" height="8" />
         <rect x="0" y="4" width="2" height="2" />
@@ -369,6 +527,14 @@ function ClaudeMascot() {
       </g>
       <rect x="4" y="2" width="1" height="2" fill="#000" />
       <rect x="11" y="2" width="1" height="2" fill="#000" />
+    </>
+  )
+}
+
+function ClaudeMascot() {
+  return (
+    <svg width="32" height="20" viewBox="0 0 16 10" shapeRendering="crispEdges" aria-hidden="true">
+      <ClaudeShapes />
     </svg>
   )
 }
@@ -379,6 +545,15 @@ function GrokMark() {
       <circle cx="10" cy="10" r="10" fill="#fff" />
       <rect x="9" y="5" width="2.4" height="5" rx="1" fill="#000" transform="rotate(-35 10 7.5)" />
       <rect x="12.6" y="5" width="2.4" height="5" rx="1" fill="#000" transform="rotate(-35 13.8 7.5)" />
+    </svg>
+  )
+}
+
+function GaugeIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.2" />
+      <path d="M8 8l2.6-2.6" strokeLinecap="round" />
     </svg>
   )
 }
@@ -401,6 +576,22 @@ function ListIcon() {
   )
 }
 
+function PlusIcon() {
+  return (
+    <svg width="9" height="9" viewBox="0 0 10 10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <path d="M5 1v8M1 5h8" />
+    </svg>
+  )
+}
+
+function BellIcon() {
+  return (
+    <svg className="bell" width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-label="From Reminders">
+      <path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v3L2 11.5h12L12.5 9V6A4.5 4.5 0 0 0 8 1.5zM6.2 13a1.8 1.8 0 0 0 3.6 0z" />
+    </svg>
+  )
+}
+
 function PlayIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -418,20 +609,12 @@ function PauseIcon() {
   )
 }
 
-function CheckIcon() {
+function CheckIcon({ small }: { small?: boolean }) {
+  const size = small ? 14 : 18
   return (
-    <svg className="check-icon" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+    <svg className="check-icon" width={size} height={size} viewBox="0 0 20 20" aria-hidden="true">
       <circle cx="10" cy="10" r="10" fill="#34c759" />
       <path d="M5.8 10.3l2.7 2.7 5.7-5.8" stroke="#000" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-function MicIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-      <rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5" />
-      <path d="M3 7.5a5 5 0 0 0 10 0M8 12.5v2" strokeLinecap="round" />
     </svg>
   )
 }

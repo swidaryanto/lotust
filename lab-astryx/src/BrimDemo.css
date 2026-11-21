@@ -288,19 +288,105 @@
   transition: width 2.6s linear;
 }
 
-/* Tasks */
-.tasks {
-  list-style: none;
-  display: grid;
-  gap: 2px;
+/* Tabs: 34 x 20 capsules (PanelTabs) */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
 }
 
-.tasks li {
+.tab {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.85) !important;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tab[aria-selected='true'] {
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: none;
+  color: #000 !important;
+}
+
+.tab-dot {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+.tab-dot.green {
+  background: #34c759;
+}
+
+.tab-dot.red {
+  background: #ff3b30;
+}
+
+/* Tasks (TasksView): Today / Overdue / New, rows, one-line add */
+.segments {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 11px !important;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.segment[aria-pressed='true'] {
+  color: #000 !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+.count {
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.55;
+}
+
+.count.alert {
+  color: #ff453a;
+  opacity: 1;
+}
+
+.task-list {
+  list-style: none;
+}
+
+.task-list li {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 0;
+  height: 26px;
   font-size: 12px;
+  animation: row-in 280ms var(--spring) both;
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
 }
 
 .check {
@@ -308,37 +394,117 @@
   height: 16px;
   flex-shrink: 0;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4);
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5);
+  transition: background 0.15s ease;
 }
 
-.check[aria-pressed='true'] {
+.check.overdue {
+  box-shadow: inset 0 0 0 1.5px #ff453a;
+}
+
+.task-list li[data-done='true'] .check {
   background: #34c759 !important;
   box-shadow: none;
 }
 
+.task-list li[data-done='true'] .task-title {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
 .task-title {
-  flex: 1;
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: opacity 0.2s ease;
 }
 
-.tasks li[data-done='true'] .task-title {
-  opacity: 0.4;
-  text-decoration: line-through;
+.bell {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.35);
 }
 
 .due {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.5);
+  margin-left: auto;
+  padding-left: 8px;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.55);
   white-space: nowrap;
 }
 
 .due.overdue {
-  color: #ff6b5e;
+  color: #ff453a;
+}
+
+.tasks-empty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.new-task {
+  padding: 4px 0 2px;
+}
+
+.new-row {
+  display: flex;
+  gap: 8px;
+}
+
+.new-row input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.new-row input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.new-row input:focus {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.add {
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 12px !important;
+  font-weight: 600;
+  color: #000 !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+.add:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.helper {
+  margin-top: 6px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.helper.added {
+  color: #34c759;
 }
 
 /* Voice typing */
@@ -451,141 +617,125 @@
   }
 }
 
-/* Dock: the cute app icons that drive the demo */
-.dock {
+/* Menu bar pill: Brim's one entry point, like the real app */
+.menubar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-pill {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.menu-pill:hover,
+.menu-pill[aria-expanded='true'] {
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+
+.pill-shape {
+  position: relative;
+  width: 46px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding-left: 7px;
+  color: #000;
+}
+
+.pill-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.pill-track {
+  stroke: rgba(0, 0, 0, 0.2);
+}
+
+.pill-fill {
+  stroke: #000;
+  stroke-linecap: round;
+}
+
+.pill-logo {
+  position: relative;
+  shape-rendering: crispEdges;
+}
+
+.pill-number {
+  position: relative;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Footer: hint and the 🌐🌐 voice key */
+.stage-foot {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 12px;
-  width: max-content;
-  margin: 0 auto;
-  display: flex;
-  gap: 8px;
-  padding: 6px 8px 4px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.45);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
-    0 8px 24px rgba(40, 40, 80, 0.12);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  backdrop-filter: blur(20px) saturate(1.4);
-}
-
-.dock-item {
-  position: relative;
+  bottom: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 8px;
 }
 
-.dock-item:disabled {
+.stage-hint {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.globe-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  font-size: 13px !important;
+  font-weight: 500;
+  color: #111 !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.globe-key:hover:not(:disabled) {
+  background: #fff !important;
+  transform: translateY(-1px);
+}
+
+.globe-key:disabled {
   cursor: default;
+  opacity: 0.6;
 }
 
-.dock-icon {
-  position: relative;
-  width: 46px;
-  height: 46px;
+.globe-key kbd {
   display: grid;
   place-items: center;
-  border-radius: 12px;
-  color: #fff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 2px 6px rgba(0, 0, 0, 0.15);
-  transition: transform 320ms var(--spring);
-}
-
-.dock-icon svg {
   width: 24px;
-  height: 24px;
-}
-
-.dock-item:hover .dock-icon,
-.dock-item:focus-visible .dock-icon {
-  transform: translateY(-6px) scale(1.12);
-}
-
-.dock-item:active .dock-icon {
-  transform: translateY(-2px) scale(0.96);
-}
-
-.icon-usage {
-  background: linear-gradient(160deg, #2b2b2e, #000);
-}
-
-.icon-usage svg {
-  width: 30px;
-  height: 19px;
-}
-
-.icon-music {
-  background: linear-gradient(160deg, #ffb36b, #ff5e7e 55%, #c2417a);
-}
-
-.icon-tasks {
-  background: linear-gradient(160deg, #ffffff, #e9ecf2);
-  color: #ff5a4f;
-}
-
-.icon-voice {
-  background: linear-gradient(160deg, #6fb6ff, #3a6cf4);
-}
-
-.badge {
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.9);
-}
-
-.badge.green {
-  background: #34c759;
-}
-
-.badge.red {
-  background: #ff3b30;
-}
-
-.dock-dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.55);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.dock-item[aria-pressed='true'] .dock-dot {
-  opacity: 1;
-}
-
-/* Name label above the icon on hover, like the macOS Dock */
-.dock-item::before {
-  content: attr(data-label);
-  position: absolute;
-  bottom: calc(100% + 12px);
-  left: 50%;
-  translate: -50% 4px;
-  padding: 3px 9px;
-  border-radius: 6px;
+  height: 22px;
+  border-radius: 5px;
+  font-family: inherit;
   font-size: 12px;
-  white-space: nowrap;
-  color: #111;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s ease, translate 0.15s ease;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 
-.dock-item:hover::before {
-  opacity: 1;
-  translate: -50% 0;
+.globe-key span {
+  margin-left: 2px;
 }
 
 @media (max-width: 560px) {
@@ -594,7 +744,15 @@
   }
 
   .menubar-left {
-    visibility: hidden;
+    display: none;
+  }
+
+  .menubar {
+    justify-content: flex-end;
+  }
+
+  .menubar-right > span {
+    display: none;
   }
 
   .hint {
@@ -610,9 +768,8 @@
     width: calc(100% - 20px);
   }
 
-  .dock-icon {
-    width: 42px;
-    height: 42px;
+  .stage-hint {
+    display: none;
   }
 }
 
