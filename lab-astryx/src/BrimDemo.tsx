@@ -108,9 +108,22 @@ export default function BrimDemo() {
     later(stopAt + 3600, () => setMode('panel'))
   }
 
+  const openTab = (next: Tab) => {
+    if (mode === 'panel' && tab === next) {
+      setMode('closed')
+      return
+    }
+    if (mode === 'voice') {
+      timers.current.forEach((id) => window.clearTimeout(id))
+      timers.current = []
+    }
+    setTab(next)
+    setMode('panel')
+  }
+
   const overdue = tasks.some((t) => t.overdue && !t.done)
   const open = mode !== 'closed'
-  const islandHeight = open ? contentHeight + 28 : 32
+  const islandHeight = open ? contentHeight + 32 : 34
 
   return (
     <div className="brim-stage" ref={stageRef}>
@@ -128,7 +141,7 @@ export default function BrimDemo() {
         aria-label="Brim demo"
       >
         {mode === 'closed' && (
-          <button className="island-closed" onClick={() => setMode('panel')} aria-label="Open Brim panel">
+          <button className="island-closed" onClick={() => setMode('panel')} aria-label="Open Brim">
             <span className="mini-art" />
             <WaveBars playing={playing} />
           </button>
@@ -137,21 +150,6 @@ export default function BrimDemo() {
         <div className="island-content" ref={contentRef} data-visible={open}>
           {mode === 'panel' && (
             <>
-              <div className="tabs" role="tablist" aria-label="Brim tabs">
-                <TabButton id="usage" tab={tab} setTab={setTab} label="Usage">
-                  <GaugeIcon />
-                </TabButton>
-                <TabButton id="music" tab={tab} setTab={setTab} label="Now Playing" dot={playing ? 'green' : undefined}>
-                  <NoteIcon />
-                </TabButton>
-                <TabButton id="tasks" tab={tab} setTab={setTab} label="Tasks" dot={overdue ? 'red' : undefined}>
-                  <ListIcon />
-                </TabButton>
-                <button className="close" onClick={() => setMode('closed')} aria-label="Close panel">
-                  ×
-                </button>
-              </div>
-
               {tab === 'usage' && (
                 <div className="usage">
                   <UsageColumn
@@ -258,42 +256,55 @@ export default function BrimDemo() {
         </div>
       </div>
 
-      <div className="stage-actions">
-        <button className="stage-button" onClick={playVoice} disabled={mode === 'voice'}>
-          <MicIcon /> {mode === 'voice' ? 'Playing…' : 'Replay voice typing'}
-        </button>
-        {mode === 'closed' && <span className="stage-hint">Click the notch to open it</span>}
-      </div>
+      <nav className="dock" aria-label="Try Brim">
+        <DockItem label="Usage" active={mode === 'panel' && tab === 'usage'} onClick={() => openTab('usage')} className="icon-usage">
+          <ClaudeMascot />
+        </DockItem>
+        <DockItem label="Music" active={mode === 'panel' && tab === 'music'} onClick={() => openTab('music')} className="icon-music" dot={playing ? 'green' : undefined}>
+          <NoteIcon />
+        </DockItem>
+        <DockItem label="Tasks" active={mode === 'panel' && tab === 'tasks'} onClick={() => openTab('tasks')} className="icon-tasks" dot={overdue ? 'red' : undefined}>
+          <ListIcon />
+        </DockItem>
+        <DockItem label="Voice typing" active={mode === 'voice'} onClick={playVoice} className="icon-voice" disabled={mode === 'voice'}>
+          <MicIcon />
+        </DockItem>
+      </nav>
     </div>
   )
 }
 
-function TabButton({
-  id,
-  tab,
-  setTab,
+function DockItem({
   label,
+  active,
+  onClick,
+  className,
   dot,
+  disabled,
   children,
 }: {
-  id: Tab
-  tab: Tab
-  setTab: (t: Tab) => void
   label: string
+  active: boolean
+  onClick: () => void
+  className: string
   dot?: 'green' | 'red'
+  disabled?: boolean
   children: ReactNode
 }) {
-  const selected = tab === id
   return (
     <button
-      role="tab"
-      aria-selected={selected}
+      className="dock-item"
       aria-label={label}
-      className="tab"
-      onClick={() => setTab(id)}
+      aria-pressed={active}
+      onClick={onClick}
+      disabled={disabled}
+      data-label={label}
     >
-      {children}
-      {dot && !selected && <span className={`tab-dot ${dot}`} />}
+      <span className={`dock-icon ${className}`}>
+        {children}
+        {dot && <span className={`badge ${dot}`} />}
+      </span>
+      <span className="dock-dot" />
     </button>
   )
 }
@@ -368,15 +379,6 @@ function GrokMark() {
       <circle cx="10" cy="10" r="10" fill="#fff" />
       <rect x="9" y="5" width="2.4" height="5" rx="1" fill="#000" transform="rotate(-35 10 7.5)" />
       <rect x="12.6" y="5" width="2.4" height="5" rx="1" fill="#000" transform="rotate(-35 13.8 7.5)" />
-    </svg>
-  )
-}
-
-function GaugeIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.2" />
-      <path d="M8 8l2.6-2.6" strokeLinecap="round" />
     </svg>
   )
 }
