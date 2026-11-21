@@ -1,0 +1,21 @@
+lab-astryx/src/BrimDemo.css
+  s_01749449c3922b::t_651dcf3fc76a0a 33,55-56,59-63,65-68,78-79,88-89,93-95,133,136,454-455,459-461,464-471,474-477,479,482-483,486-543,546-575,577-588,593,610-615
+lab-astryx/src/BrimDemo.tsx
+  s_01749449c3922b::t_d4961d77f980b4 111-123,126,144,259-272,277,279-281,283,287-289,291,296,298-301,303-307
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "78ff766b94d0a59cabfae1b3a79fbbc83fbd0c64",
+  "prompts": {},
+  "sessions": {
+    "s_01749449c3922b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79c2c5e4-4d3b-4d77-8391-91ff58efd606",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
