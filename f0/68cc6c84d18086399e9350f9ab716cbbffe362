@@ -1,0 +1,40 @@
+src/components/Hero.tsx
+  s_7752e7b456ef80::t_877c68b181e5e7 2,324
+src/components/BrimInline.tsx
+  s_7752e7b456ef80::t_b470982b883279 1-108
+src/components/BrimInline.css
+  s_7752e7b456ef80::t_caed33424b0973 8-9,11-12,16-27,31-33,43-45,58,65-66
+  s_7752e7b456ef80::t_9a208313f0b27f 1-7,10,13-15,28-30,34-42,46-57,59-64,67-214
+  s_7752e7b456ef80::t_e02938b44db450 215-220
+src/components/LabMoment.css
+  s_7752e7b456ef80::t_884a88bc28d726 1-171
+src/components/LabMoment.tsx
+  s_7752e7b456ef80::t_f75eb8599b8ac2 1-81
+src/components/ProjectStrips.css
+  s_7752e7b456ef80::t_7b66bed8721d48 357-358,360-365
+  s_7752e7b456ef80::t_ee0a221c66084b 341-342,344-346,350
+  s_7752e7b456ef80::t_bb69b282888878 240-242,247-252,254-261,263-269,271-274,276-280,282-302,305-306,309-310
+  s_7752e7b456ef80::t_130d7f49d8d258 340,343,347-349,351-356
+  s_7752e7b456ef80::t_d7ae276443b0fb 359
+src/components/HomeShowcase.tsx
+  s_7752e7b456ef80::t_583fd0a670cef9 2,427
+  s_7752e7b456ef80::t_cf2df738cc7291 456
+  s_7752e7b456ef80::t_130d7f49d8d258 409-417,426
+  s_7752e7b456ef80::t_05252121809a0a 46-47,397-399,481-482
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f068cc6c84d18086399e9350f9ab716cbbffe362",
+  "prompts": {},
+  "sessions": {
+    "s_7752e7b456ef80": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c80ed390-b393-4aff-ba69-3612eb2d74a1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
