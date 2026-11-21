@@ -363,3 +363,156 @@ a.project-card-row:active {
   line-height: 20px;
   color: var(--muted, #6b6b6b);
 }
+
+
+
+
+/* ---- Section icons: small tilted app icons ----
+   Motion from theweekendproject.club's sticker shelf: rest tilted; on hover
+   lift, straighten and grow on a soft spring (dock-style); spring in on scroll. */
+.project-icon {
+  --rot: -6deg;
+  --spring-soft: linear(0, 0.0568, 0.1838, 0.3348, 0.483, 0.6145, 0.7236, 0.8097, 0.8748, 0.922, 0.955, 0.9771, 0.9911, 0.9994, 1.0039, 1.0059, 1.0063, 1.0059, 1.005, 1.0041, 1.0032, 1.0024, 1.0017, 1.0012, 1);
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  align-self: center;
+  grid-template-columns: repeat(2, 6px);
+  gap: 3px;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(23, 21, 15, 0.12), 0 4px 10px -4px rgba(23, 21, 15, 0.3);
+  transform: rotate(var(--rot));
+  transform-origin: 50% 85%;
+  opacity: 0;
+  scale: 0.92;
+  rotate: -8deg;
+  transition:
+    opacity 200ms ease 100ms,
+    scale 360ms var(--spring-soft) 100ms,
+    rotate 360ms var(--spring-soft) 100ms,
+    transform 360ms var(--spring-soft);
+}
+
+.project[data-inview='true'] .project-icon {
+  opacity: 1;
+  scale: 1;
+  rotate: 0deg;
+}
+
+.project-icon i {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project h2:hover .project-icon {
+    transform: translateY(-3px) rotate(calc(var(--rot) * 0.15)) scale(1.22);
+  }
+}
+
+/* Wide screens: the icon hangs in the margin so the title lines up with the rows */
+@media (min-width: 760px) {
+  .project h2:has(.project-icon) {
+    position: relative;
+    overflow: visible; /* the label row scrolls on phones; on wide screens it must not clip the icon */
+  }
+
+  .project h2 .project-icon {
+    position: absolute;
+    top: 9px; /* middle of the title line */
+    left: calc(var(--strip-inline, 16px) - 40px);
+    margin: -14px 0 0;
+  }
+}
+
+/* Melaka: blue, a catalog grid */
+.project-icon--melaka {
+  background: linear-gradient(160deg, #3b9cf0, #0067c2);
+}
+
+/* Odoo: plum, component blocks (one block dimmed) */
+.project-icon--odoo {
+  --rot: 5deg;
+  background: linear-gradient(160deg, #8e6283, #5c3a54);
+}
+
+.project-icon--odoo i:nth-child(2) {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Lab: dark, four dots */
+.project-icon--lab {
+  --rot: -3deg;
+  background: linear-gradient(160deg, #2a2a2a, #0a0a0a);
+}
+
+.project-icon--lab i {
+  border-radius: 50%;
+}
+
+.project-icon--lab i:nth-child(n + 2) {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-icon {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+    transition: none;
+  }
+}
+
+/* Titles with an icon: the icon's lift is the hover cue, so no underline */
+.office-home .project h2:has(.project-icon) .project-label-link::after {
+  display: none;
+}
+
+/* Full column width, so rows and chevrons line up with the banner image edges */
+.project .project-card,
+.project .project-paragraph {
+  max-width: none;
+}
+
+/* Phones and narrow screens: icon sits inline, centred on the title, and the title can wrap */
+@media (max-width: 759px) {
+  .project h2:has(.project-icon) {
+    align-items: center;
+    overflow: visible;
+  }
+
+  .project h2:has(.project-icon) > span {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  /* Long subtitles end in "…" rather than breaking the title row */
+  .project h2:has(.project-icon) > span:last-child,
+  .project h2:has(.project-icon) .project-label-link {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .project h2 .project-icon {
+    width: 24px;
+    height: 24px;
+    grid-template-columns: repeat(2, 5px);
+    margin-right: 10px;
+    border-radius: 7px;
+  }
+
+  .project h2 .project-icon i {
+    width: 5px;
+    height: 5px;
+  }
+}

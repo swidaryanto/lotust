@@ -663,3 +663,226 @@ html:has(.resume-drawer[open]) {
     animation: officeFade 150ms linear backwards;
   }
 }
+
+/* ---- Hook: the first screen, text-first ---- */
+.hook {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 48px 24px 56px;
+}
+
+.hook-role {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted, #6b6b6b);
+}
+
+.hook-title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  color: var(--body, #111111);
+  text-wrap: pretty;
+}
+
+
+
+
+
+.hook-bridge {
+  max-width: none;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted, #6b6b6b);
+}
+
+@media (max-width: 640px) {
+  .hook {
+    gap: 16px;
+    padding: 24px 16px 32px;
+  }
+
+  .hook-title {
+    font-size: 17px;
+    line-height: 25px;
+  }
+
+
+
+}
+
+/* ---- One centered column (~600px of content) ---- */
+.office-nav,
+.office-home #main-content,
+.office-footer {
+  box-sizing: border-box;
+  max-width: 648px;
+  margin-inline: auto;
+}
+
+.office-home .showcase-item {
+  padding-inline: 24px;
+}
+
+.about-section {
+  flex-direction: column;
+  gap: 40px;
+}
+
+.about-col {
+  width: auto;
+  flex: none;
+}
+
+.about-copy {
+  max-width: none;
+}
+
+/* ---- Landscape: a calm banner, not a full screen ---- */
+.office-home .hero {
+  width: auto;
+  height: 220px;
+  margin: 8px 24px 0;
+  border-radius: 12px;
+}
+
+@media (max-width: 640px) {
+  .office-home .hero {
+    height: 140px;
+    margin: 4px 16px 0;
+    border-radius: 10px;
+  }
+}
+
+/* Keep the open Brim player above the project tiles below the hook */
+.hook:has(.brim-inline.is-open) {
+  position: relative;
+  z-index: 30;
+}
+
+/* ---- Highlights list (short, scannable) ---- */
+.office-home h1.hook-role {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+.office-home h2.hook-label {
+  margin: 8px 0 -8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hook-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 16px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink);
+}
+
+.hook-list li::marker {
+  color: var(--muted);
+}
+
+/* Small coast icon next to the name: phones only */
+.office-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.office-wordmark-icon {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  object-fit: cover;
+  object-position: 70% 50%;
+}
+
+@media (max-width: 640px) {
+  .office-wordmark-icon {
+    display: block;
+  }
+
+  .office-home .hero,
+  .office-nav-links a[href='#contact'] {
+    display: none;
+  }
+
+}
+
+.office-home .hook-link {
+  text-decoration: underline;
+  text-decoration-color: rgba(17, 17, 17, 0.25);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms var(--ease-out);
+}
+
+.office-home .hook-link:hover {
+  text-decoration-color: currentColor;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.office-home .project {
+  scroll-margin-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---- Experience drawer: same centered column as the page ---- */
+.resume-drawer {
+  max-width: 648px;
+  margin: auto auto 0;
+}
+
+.resume-sheet:focus {
+  outline: none;
+}
+
+.resume-drawer .role-line {
+  justify-content: space-between;
+}
+
+.resume-drawer .role {
+  gap: 6px;
+}
+
+.resume-drawer .role-copy {
+  position: relative;
+  max-width: none;
+  padding-left: 16px;
+}
+
+.resume-drawer .role-copy::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.resume-drawer .experience-list {
+  gap: 32px;
+}

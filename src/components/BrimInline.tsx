@@ -100,7 +100,8 @@ export default function BrimInline() {
           <span className="brim-time">{timeText(SONG.duration)}</span>
         </span>
         <a className="brim-more" href={BRIM_URL} target="_blank" rel="noopener">
-          Brim lives in your Mac's notch · see the beta ↗
+          <span>Lives in your Mac&apos;s notch</span>
+          <span>Learn more ↗</span>
         </a>
       </span>
     </span>

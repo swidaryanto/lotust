@@ -78,6 +78,13 @@ const followPageLink = (
 
 const MELAKA_PAGE = `cms-post:${MELAKA_SLUG}`;
 
+/* A small app-style icon beside each main section title */
+const SECTION_ICONS: Record<string, string> = {
+  melaka: 'project-icon--melaka',
+  odoo: 'project-icon--odoo',
+  lab: 'project-icon--lab',
+};
+
 const MELAKA_TILES: TileSpec[] = [
   {
     id: 'melaka-tooling',
@@ -120,7 +127,7 @@ const ODOO_TILES: TileSpec[] = [
   {
     id: 'odoo-stories',
     title: 'Designs ready before dev planning',
-    detail: '60 of 62 ERP stories',
+    detail: 'designs ready for 60 of 62 ERP stories',
     width: TILE_WIDTH,
     background: '#714b67',
     color: '#ffffff',
@@ -373,10 +380,19 @@ function ProjectStrip({
   return (
     <section
       className={strip.lead ? 'project project--lead' : 'project'}
+      id={strip.id}
       ref={ref}
       aria-labelledby={`${strip.id}-label`}
     >
       <h2 className={labelClass} id={`${strip.id}-label`}>
+        {SECTION_ICONS[strip.id] ? (
+          <span className={`project-icon ${SECTION_ICONS[strip.id]}`} aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+        ) : null}
         {strip.href ? (
           <a className="project-label-link" href={strip.href} target="_blank" rel="noopener">
             {label}
@@ -476,10 +492,10 @@ const STRIPS: StripSpec[] = [
   {
     id: 'odoo',
     title: 'Odoo Design System',
-    meta: 'Figma library for Hypefast\'s ERP',
+    meta: 'Figma library for our ERP',
     tiles: ODOO_TILES,
     paragraph:
-      'Odoo had no design system, so I rebuilt its UI in Figma with Claude in Orca, by prompting and iterating with no ready-made skill: 28 components and 220+ variants. Designs were ready before dev planning for 60 of 62 ERP stories, and engineers now follow a spec instead of placing fields by feel.',
+      'Rebuilt Odoo\'s missing UI kit in Figma with Claude: 28 components, 220+ variants. Engineers now follow a spec, not a guess.',
   },
   {
     id: 'brands',
