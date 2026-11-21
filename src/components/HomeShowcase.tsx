@@ -1,4 +1,5 @@
 import { useRef, type CSSProperties, type MouseEvent } from 'react';
+import LabMoment from './LabMoment';
 import { useOnceVisible } from './useOnceVisible';
 import { useStripDrift } from './useStripDrift';
 import './ProjectStrips.css';
@@ -8,7 +9,6 @@ interface HomeShowcaseProps {
 }
 
 const MELAKA_SLUG = 'designing-and-building-melaka-internal-tools-after-2-years-on-retool';
-const CONVERSION_SLUG = 'aligning-ui-to-user-expectations-to-increase-conversion-rate';
 const GHOSTTY_SLUG = 'ghostty-terminal-new-experience';
 const FLOWCHART_SLUG = 'what-is-flowchart';
 const HERO_PHOTO = '/hero/ghibli-coast.png';
@@ -43,6 +43,8 @@ interface StripSpec {
   id: string;
   title: string;
   meta: string;
+  /** When set, the strip shows this one paragraph instead of a list of rows. */
+  paragraph?: string;
   page?: string;
   /** Link to another site, opened in a new tab. */
   href?: string;
@@ -88,18 +90,6 @@ const MELAKA_TILES: TileSpec[] = [
     titleSize: 13,
     regular: true,
     page: MELAKA_PAGE,
-  },
-  {
-    id: 'melaka-conversion',
-    title: 'Case study: lifting catalog conversion',
-    detail: 'aligning the UI with what buyers expect',
-    width: TILE_WIDTH,
-    background: '#0083db',
-    color: '#ffffff',
-    detailColor: 'rgba(255, 255, 255, 0.85)',
-    titleSize: 13,
-    regular: true,
-    page: `cms-post:${CONVERSION_SLUG}`,
   },
   {
     id: 'melaka-revenue',
@@ -404,6 +394,9 @@ function ProjectStrip({
         )}
       </h2>
       {/* Phones: a plain list, no boxes. A small dot in the project's colour marks each line. */}
+      {strip.paragraph ? (
+        <p className="project-paragraph">{strip.paragraph}</p>
+      ) : (
       <ul
         className="project-card"
         style={{ '--dot': strip.tiles[0]?.background } as CSSProperties}
@@ -413,6 +406,15 @@ function ProjectStrip({
           const destination = tile.page ?? strip.page;
           const body = (
             <>
+              {strip.id === 'lab' && tile.title.includes(': ') ? (
+                // Lab rows: one line, name then what it is, like "Brim · a Dynamic Island for the Mac"
+                <span className="project-card-text project-card-text--inline">
+                  <span className="project-card-title">{tile.title.split(': ')[0]}</span>
+                  <span className="project-card-detail">
+                    {tile.title.split(': ').slice(1).join(': ')}
+                  </span>
+                </span>
+              ) : (
               <span className="project-card-text">
                 <span className="project-card-title">{tile.title}</span>
                 {tile.detail ? (
@@ -421,6 +423,8 @@ function ProjectStrip({
                   </span>
                 ) : null}
               </span>
+              )}
+              <LabMoment id={tile.id} />
               {external || destination ? (
                 <span className="project-card-chevron" aria-hidden="true">
                   {external ? '↗' : '›'}
@@ -449,6 +453,7 @@ function ProjectStrip({
           );
         })}
       </ul>
+      )}
       <div className="project-strip" ref={stripRef} data-drift={loop || undefined}>
         <div className="project-strip-track" ref={trackRef}>
           {strip.tiles.map((tile) => renderTile(tile, false))}
@@ -473,6 +478,8 @@ const STRIPS: StripSpec[] = [
     title: 'Odoo Design System',
     meta: 'Figma library for Hypefast\'s ERP',
     tiles: ODOO_TILES,
+    paragraph:
+      'Odoo had no design system, so I rebuilt its UI in Figma with Claude in Orca, by prompting and iterating with no ready-made skill: 28 components and 220+ variants. Designs were ready before dev planning for 60 of 62 ERP stories, and engineers now follow a spec instead of placing fields by feel.',
   },
   {
     id: 'brands',

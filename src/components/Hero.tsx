@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
+import BrimInline from './BrimInline'
 import HomeShowcase from './HomeShowcase';
 import { useOnceVisible } from './useOnceVisible';
 import './Hero.css';
@@ -320,7 +321,7 @@ export default function Hero({ onPageChange }: HeroProps) {
             <a className="intro-lab-link" href={LAB_URL} target="_blank" rel="noopener">
               myself with AI
             </a>
-            .
+            , like <BrimInline />.
           </p>
           <p className="intro-bridge">
             At Hypefast I lead design for Melaka, our B2B catalog, and Odoo, which had no design system until I built one.
