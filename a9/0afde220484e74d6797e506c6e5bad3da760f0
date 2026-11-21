@@ -1,0 +1,21 @@
+src/components/HomeShowcase.tsx
+  s_01749449c3922b::t_53c5c2e8b074d4 406,409,419
+src/components/ProjectStrips.css
+  s_01749449c3922b::t_53c5c2e8b074d4 236,253,259-262,266-277,283,292-294,299-301
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a90afde220484e74d6797e506c6e5bad3da760f0",
+  "prompts": {},
+  "sessions": {
+    "s_01749449c3922b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79c2c5e4-4d3b-4d77-8391-91ff58efd606",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
