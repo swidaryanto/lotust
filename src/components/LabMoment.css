@@ -1,0 +1,171 @@
+/* Hidden at rest; slides in softly when the row is hovered */
+.lab-moment {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+  pointer-events: none;
+}
+
+.lab-moment.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* Phones have no hover: keep the list plain there */
+@media (hover: none) {
+  .lab-moment {
+    display: none;
+  }
+}
+
+/* Brim: a mini island that widens and plays */
+.moment-island {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 26px;
+  height: 14px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #000;
+  transition: width 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.lab-moment.is-active .moment-island {
+  width: 46px;
+}
+
+.moment-art {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #ff9a5a, #c2417a 60%, #3b2f8f);
+}
+
+.moment-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 7px;
+}
+
+.moment-bars i {
+  width: 1.5px;
+  height: 30%;
+  border-radius: 1px;
+  background: #4cd964;
+}
+
+.lab-moment.is-active .moment-bars i {
+  animation: moment-bar 0.9s ease-in-out infinite;
+}
+.lab-moment.is-active .moment-bars i:nth-child(2) { animation-delay: -0.3s; }
+.lab-moment.is-active .moment-bars i:nth-child(3) { animation-delay: -0.6s; }
+
+@keyframes moment-bar {
+  0%, 100% { height: 30%; }
+  50% { height: 100%; }
+}
+
+/* Tomat: a ticking countdown */
+.moment-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted, #6b6b6b);
+  font-variant-numeric: tabular-nums;
+}
+
+.moment-tomato {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e5533d;
+}
+
+.lab-moment.is-active .moment-tomato {
+  animation: moment-pulse 1s ease-in-out infinite;
+}
+
+@keyframes moment-pulse {
+  50% { transform: scale(0.7); }
+}
+
+/* mdtoppt: markdown text turns into a tiny slide */
+.moment-md {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 18px;
+}
+
+.moment-md-text,
+.moment-slide {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.moment-md-text {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--muted, #6b6b6b);
+  white-space: nowrap;
+}
+
+.moment-slide {
+  inset: 1px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 4px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 2px;
+  background: #fff;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.moment-slide b,
+.moment-slide i {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.moment-slide b { width: 60%; height: 2.5px; }
+.moment-slide i { width: 85%; background: rgba(0, 0, 0, 0.2); }
+
+/* After a beat, the text becomes the slide */
+.lab-moment.is-active .moment-md-text {
+  opacity: 0;
+  transform: translateY(-3px);
+  transition-delay: 0.5s;
+}
+
+.lab-moment.is-active .moment-slide {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-moment,
+  .moment-island,
+  .moment-md-text,
+  .moment-slide {
+    transition: none;
+  }
+  .lab-moment.is-active .moment-bars i,
+  .lab-moment.is-active .moment-tomato {
+    animation: none;
+  }
+}

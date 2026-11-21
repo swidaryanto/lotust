@@ -237,72 +237,77 @@ a.tile {
   }
 }
 
-/* Phones: one coloured card per project instead of a swipe row of tiles. */
-.project-card {
+/* Text list on every screen size: dot + title + one muted line, like a
+   simple portfolio index. The old tile strip stays in the code, hidden. */
+.project-strip {
   display: none;
 }
 
-@media (max-width: 640px) {
-  .project-strip {
-    display: none;
+
+.project-card {
+  display: block;
+  margin: 0 var(--strip-inline, 16px);
+  padding: 0;
+  list-style: none;
+}
+
+.project-card-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+  color: var(--body, #111111);
+  text-decoration: none;
+}
+
+.project-card-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.project-card-title {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.project-card-detail {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted, #6b6b6b);
+}
+
+.project-card-chevron {
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--muted, #6b6b6b);
+}
+
+a.project-card-row:active {
+  opacity: 0.7;
+}
+
+.project-card {
+  max-width: 480px;
+}
+
+@media (hover: hover) {
+  a.project-card-row .project-card-title {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
   }
 
-  .project-card {
-    display: block;
-    margin: 0 var(--strip-inline, 16px);
-    padding: 0;
-    list-style: none;
+  a.project-card-row:hover .project-card-title {
+    text-decoration-color: currentColor;
   }
 
-  .project-card-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 7px 0;
+  a.project-card-row:hover .project-card-chevron {
     color: var(--body, #111111);
-    text-decoration: none;
-  }
-
-  /* Dot in the project's colour, with a hairline ring so light colours still show */
-  .project-card-row::before {
-    content: '';
-    flex-shrink: 0;
-    width: 7px;
-    height: 7px;
-    margin-top: 6px;
-    border-radius: 50%;
-    background: var(--dot, #111111);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
-  }
-
-  .project-card-text {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-  }
-
-  .project-card-title {
-    font-size: 13px;
-    line-height: 18px;
-  }
-
-  .project-card-detail {
-    font-size: 12px;
-    line-height: 16px;
-    color: var(--muted, #6b6b6b);
-  }
-
-  .project-card-chevron {
-    flex-shrink: 0;
-    font-size: 14px;
-    line-height: 18px;
-    color: var(--muted, #6b6b6b);
-  }
-
-  a.project-card-row:active {
-    opacity: 0.7;
   }
 }
 
@@ -331,4 +336,30 @@ a.tile {
     animation-delay: 0ms;
     transform: none;
   }
+}
+
+/* Lab rows: name, then description right after it. On narrow screens the
+   description wraps onto a second line instead of being cut off. */
+.project-card-text--inline {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.project-card-text--inline .project-card-title {
+  margin-right: 8px;
+}
+
+.project-card-text--inline .project-card-detail {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* A strip told as one short paragraph instead of rows */
+.project .project-paragraph {
+  max-width: 480px;
+  margin: 0 var(--strip-inline, 16px);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted, #6b6b6b);
 }
