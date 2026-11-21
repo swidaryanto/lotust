@@ -1,0 +1,23 @@
+src/components/Hero.css
+  s_01749449c3922b::t_e503040fd77f7f 225-237
+src/components/Hero.tsx
+  s_01749449c3922b::t_fb59527418ae14 10-12,14,285,319-323
+src/components/HomeShowcase.tsx
+  s_01749449c3922b::t_fb59527418ae14 38-39,47-48,213-216,218-233,236-239,242-245,248-251,288,334-350,390-394,438-444
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cdd4309aa1850e7b0072a9144c9d1f750804856f",
+  "prompts": {},
+  "sessions": {
+    "s_01749449c3922b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79c2c5e4-4d3b-4d77-8391-91ff58efd606",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
