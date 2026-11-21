@@ -222,6 +222,19 @@
   color: var(--muted);
 }
 
+/* "myself with AI" links to the lab: quiet underline, darker on hover */
+.intro-lab-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(17, 17, 17, 0.25);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.intro-lab-link:hover {
+  text-decoration-color: currentColor;
+}
+
 .about-section {
   display: flex;
   align-items: flex-start;
