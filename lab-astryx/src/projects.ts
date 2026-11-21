@@ -10,6 +10,8 @@ export interface Project {
   summary: string
   kind: string
   status: Status
+  /** Shown as a big demo card at the top, so the list below skips it. */
+  featured?: boolean
   /** Optional link, e.g. a live demo. Leave out when there is none yet. */
   link?: { label: string; href: string }
   /** Detail page: what it does, as short bullets. */
@@ -21,6 +23,7 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     slug: 'brim',
+    featured: true,
     name: 'Brim',
     summary:
       'A Dynamic Island for the Mac notch: Claude and Grok Bot usage, music with synced lyrics, tasks and voice typing.',
@@ -41,6 +44,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'tomat',
+    featured: true,
     name: 'Tomat',
     summary:
       'A Pomodoro timer in the menu bar. Each theme draws the timer as a small piece of hardware: an amp, a stopwatch, a radio.',
@@ -51,12 +55,16 @@ export const PROJECTS: Project[] = [
       'Task list with a time box per task. Ticking one off moves the timer to the next.',
       'Focus mode folds the list into a "Now / Up next" strip, or a compact mini strip.',
       'A notch strip on the top edge shows the current task and time, over full-screen apps too.',
+      'Focus music plays while the timer runs, with its own volume. The notch can pulse to the song in Wave, Glow or Liquid style.',
+      'A small side tab on the screen edge opens the task list mid-session.',
+      'Counts today\'s focus sessions and minutes, reset at midnight.',
       'Overtime keeps counting, so you can keep or discard the extra minutes.',
       'Six themes: Midnight, Graphite, Graphite Light, LED, Radio and Stopwatch. ⌃⌥Space starts and pauses from anywhere.',
     ],
     build: [
       'Native Swift with SwiftUI and AppKit, no Dock icon.',
       'Unit tests for the timer, the side tab and the notch strip.',
+      'The notch pulse listens to the music through a Core Audio tap, so it follows the real song level.',
       'A snapshot flag renders every theme and Settings page to PNG, so I review the UI without clicking around.',
       'A separate sandboxed build target for the App Store.',
     ],

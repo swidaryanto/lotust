@@ -1,0 +1,926 @@
+/* Tomat demo: the app window redrawn in CSS, one look per theme.
+   Colours are sampled from the app's own --snapshot renders. */
+
+.tomat-stage {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 0 16px 22px;
+  background:
+    radial-gradient(120% 80% at 15% 100%, #f6c9a8 0%, transparent 60%),
+    radial-gradient(90% 70% at 90% 10%, #f3ddd0 0%, transparent 65%),
+    linear-gradient(180deg, #efe6df 0%, #f7efe9 100%);
+}
+
+.tomat-hint {
+  font-size: 12px;
+  color: #7a675b;
+  text-align: center;
+}
+
+/* ---------- window ---------- */
+.tm-window {
+  --win: #191919;
+  --ink: #fff;
+  --dim: rgb(255 255 255 / 0.5);
+  width: min(320px, 100%);
+  padding: 14px 14px 12px;
+  border-radius: 14px;
+  background: var(--win);
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 18px 40px -12px rgb(60 30 10 / 0.35);
+  font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif;
+  transition: background 0.35s ease;
+}
+
+.tm-window p {
+  margin: 0;
+}
+
+.tm-device {
+  position: relative;
+  border-radius: 12px;
+}
+
+.tm-date {
+  font: 600 10px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+}
+
+.tm-screen {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 18px 10px 14px;
+  border-radius: 8px;
+}
+
+.tm-label {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.tm-digits {
+  font-size: 58px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-ticks {
+  display: flex;
+  gap: 15px;
+  margin-top: 8px;
+}
+
+.tm-ticks i {
+  width: 2px;
+  height: 5px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.35;
+  transition: opacity 0.3s ease, height 0.3s ease;
+}
+
+.tm-ticks i.on {
+  height: 8px;
+  opacity: 1;
+}
+
+.tm-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tm-key {
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  font: 400 20px/1 -apple-system, system-ui, sans-serif;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    filter 0.2s ease;
+}
+
+.tm-key:hover {
+  filter: brightness(1.08);
+}
+
+.tm-key:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.tm-key svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+/* footer, like the real window under the device */
+.tm-footer {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 0 4px;
+  font-size: 12px;
+}
+
+.tm-footer p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tm-footer b {
+  font-weight: 600;
+}
+
+.tm-footer > p:first-child b {
+  color: var(--dim);
+}
+
+.tm-session {
+  margin-left: auto;
+  color: var(--dim);
+  font-weight: 600;
+}
+
+.tm-dim {
+  color: var(--dim);
+}
+
+.tm-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dim);
+}
+
+.tm-dot.focusing {
+  background: #e5483b;
+  animation: tm-pulse 1.6s ease-in-out infinite;
+}
+
+.tm-dot.done {
+  background: #3bb36b;
+}
+
+@keyframes tm-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ---------- Midnight: amp grille, gold play ---------- */
+.tm-midnight .tm-device {
+  padding: 10px 10px 12px;
+  background:
+    radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 3px 3px,
+    #141414;
+  border: 1px solid #2c2c2c;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+.tm-midnight .tm-date {
+  margin: 0 0 8px 6px;
+}
+
+.tm-midnight .tm-screen {
+  border: 2px solid #0a0a0a;
+  background:
+    repeating-linear-gradient(45deg, rgb(0 0 0 / 0.55) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.55) 0 1px, transparent 1px 4px),
+    #6a6a6a;
+  box-shadow: inset 0 0 18px rgb(0 0 0 / 0.6);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+}
+
+.tm-midnight .tm-controls {
+  position: relative;
+}
+
+.tm-midnight .tm-key {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #222;
+  border: 1px solid #3a3a3a;
+  font-size: 16px;
+  color: #bbb;
+}
+
+.tm-midnight .tm-play {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  color: #3b2a0c;
+  background: radial-gradient(circle at 35% 30%, #f7dc93, #c89a3c 55%, #8f6a22);
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 0.5),
+    inset 0 -2px 3px rgb(0 0 0 / 0.25);
+}
+
+.tm-vu {
+  position: absolute;
+  left: 2px;
+  display: flex;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: #2a0a0a;
+}
+
+.tm-vu i {
+  width: 2px;
+  height: 8px;
+  background: #5a1a1a;
+  transition: background 0.15s ease;
+}
+
+.tm-vu i.on {
+  background: #ff3b30;
+  box-shadow: 0 0 4px #ff3b30;
+}
+
+/* ---------- Graphite and Graphite Light: pills, red play ---------- */
+.tm-graphite {
+  --win: #212121;
+}
+
+.tm-graphite .tm-device,
+.tm-graphite-light .tm-device {
+  padding: 8px;
+}
+
+.tm-graphite .tm-device {
+  background: #2a2d32;
+}
+
+.tm-graphite .tm-date,
+.tm-graphite-light .tm-date {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.tm-graphite .tm-screen {
+  padding-top: 32px;
+  background: #1b1d21;
+  border: 2px solid #121316;
+}
+
+.tm-graphite .tm-controls,
+.tm-graphite-light .tm-controls {
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tm-graphite .tm-key,
+.tm-graphite-light .tm-key {
+  flex: 1;
+  height: 34px;
+  border-radius: 999px;
+}
+
+.tm-graphite .tm-key {
+  background: linear-gradient(#3a3d43, #2b2d31);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+.tm-graphite .tm-play,
+.tm-graphite-light .tm-play {
+  color: #fff;
+  background: linear-gradient(#f0574a, #d93a2e);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+.tm-graphite-light {
+  --win: #f5f5f5;
+  --ink: #111;
+  --dim: rgb(0 0 0 / 0.45);
+}
+
+.tm-graphite-light .tm-device {
+  background: #fff;
+}
+
+.tm-graphite-light .tm-screen {
+  padding-top: 32px;
+  background: #cdd3da;
+  border: 4px solid #a2a9b1;
+}
+
+.tm-graphite-light .tm-key:not(.tm-play) {
+  background: linear-gradient(#fafafa, #e6e6e6);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(0 0 0 / 0.25);
+  color: #444;
+}
+
+/* ---------- LED: dot-matrix digits, square keys, orange grille ---------- */
+.tm-led {
+  --win: #1c1c1c;
+}
+
+.tm-led .tm-device {
+  padding: 8px;
+  background: #111;
+}
+
+.tm-led .tm-date {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.tm-led .tm-screen {
+  padding-top: 32px;
+  background: #0a0a0a;
+}
+
+.tm-dots {
+  display: block;
+  fill: #fff;
+}
+
+.tm-led .tm-controls {
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tm-led .tm-key,
+.tm-grille {
+  flex: 1;
+  height: 40px;
+  border-radius: 6px;
+}
+
+.tm-led .tm-key {
+  background: linear-gradient(#3a3a3a, #2c2c2c);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 3px rgb(0 0 0 / 0.6);
+  color: #aaa;
+}
+
+.tm-grille {
+  background:
+    radial-gradient(circle, rgb(0 0 0 / 0.35) 1px, transparent 1.4px) 0 0 / 4px 4px,
+    #c2653f;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15);
+}
+
+/* ---------- Radio: tuning dial, knurled play knob ---------- */
+.tm-radio {
+  --win: #f5f5f5;
+  --ink: #2c2620;
+  --dim: rgb(0 0 0 / 0.45);
+}
+
+.tm-radio .tm-device {
+  padding: 12px;
+  background: #f3ecdc;
+  border: 1px solid #e2d8c2;
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+.tm-dial {
+  padding: 4px 8px 6px;
+  border: 2px solid #a19a8c;
+  border-radius: 6px;
+  background: linear-gradient(#fdf6dc, #f6edc8);
+}
+
+.tm-dial-scale {
+  position: relative;
+  height: 26px;
+}
+
+.tm-dial-scale span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font: 600 8px/1 -apple-system, system-ui, sans-serif;
+  color: #6b6455;
+}
+
+.tm-dial-ticks {
+  position: absolute;
+  inset: 12px 0 0;
+  background:
+    linear-gradient(90deg, #8b8475 1px, transparent 1px) 0 100% / calc(100% / var(--n) * 5) 10px repeat-x,
+    linear-gradient(90deg, #a39c8c 1px, transparent 1px) 0 100% / calc(100% / var(--n)) 5px repeat-x;
+}
+
+.tm-needle {
+  position: absolute;
+  top: -2px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: #e0402f;
+  transition: left 0.3s linear;
+}
+
+.tm-radio-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 2px 10px;
+}
+
+.tm-radio .tm-label {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.tm-radio .tm-digits {
+  font-size: 44px;
+}
+
+.tm-radio-keys {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tm-radio .tm-minus,
+.tm-radio .tm-plus {
+  width: 30px;
+  height: 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  background: linear-gradient(#fff, #e9e6df);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+.tm-radio .tm-play {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  color: #222;
+  background:
+    radial-gradient(circle, #f4f4f4 0 54%, transparent 55%),
+    repeating-conic-gradient(#3a3a3a 0 6deg, #6a6a6a 6deg 12deg);
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.35);
+}
+
+.tm-speaker {
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid #d6ccb7;
+  background:
+    radial-gradient(circle, #5b5346 1.1px, transparent 1.5px) 4px 4px / 7px 7px,
+    #e6ddc9;
+}
+
+/* ---------- Stopwatch: pushers on top, green LCD ---------- */
+.tm-stopwatch {
+  --win: #f5f5f5;
+  --ink: #1c1f18;
+  --dim: rgb(0 0 0 / 0.45);
+}
+
+.tm-pushers {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 24px;
+}
+
+.tm-pusher {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font: 700 8px/1 -apple-system, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  color: #555;
+}
+
+.tm-pusher i {
+  width: 52px;
+  height: 12px;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(#cfcfcf, #a9a9a9);
+  transition: transform 0.12s ease;
+}
+
+.tm-pusher.start i {
+  background: linear-gradient(#f5a04a, #e07a1f);
+}
+
+.tm-pusher:active i {
+  transform: translateY(3px);
+}
+
+.tm-body {
+  margin-top: 2px;
+  padding: 10px 10px 6px;
+  border-radius: 22px;
+  background: linear-gradient(#f1f0ec, #dcdbd6);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(0 0 0 / 0.2);
+}
+
+.tm-stopwatch .tm-screen {
+  justify-items: center;
+  padding: 10px 10px 12px;
+  border: 5px solid #3d403b;
+  border-radius: 12px;
+  background: #c9d3bf;
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.25);
+}
+
+.tm-stopwatch .tm-date {
+  justify-self: start;
+  color: rgb(0 0 0 / 0.5);
+}
+
+.tm-segs {
+  display: block;
+  fill: #1c1f18;
+}
+
+.tm-brand {
+  margin-top: 5px !important;
+  text-align: center;
+  font: 700 8px/1 -apple-system, system-ui, sans-serif;
+  letter-spacing: 0.3em;
+  color: #666;
+}
+
+/* ---------- theme buttons ---------- */
+.tomat-themes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.tomat-themes button {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  background: rgb(255 255 255 / 0.6);
+  color: #5a4a40;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tomat-themes button:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.tomat-themes button[aria-pressed='true'] {
+  background: #2a211c;
+  border-color: #2a211c;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-dot.focusing {
+    animation: none;
+  }
+
+  .tm-key,
+  .tm-needle,
+  .tomat-themes button {
+    transition: none;
+  }
+}
+
+/* ---------- desktop top edge: menu bar + notch strip ---------- */
+/* Notch colours per theme, read off Tomat's own --beam-clip renders
+   (NotchPalette): dark themes get a near-black strip with text in the
+   play-button colour; light themes a light tint of the device colour. */
+.tomat-stage {
+  --nfill: #090909;
+  --nink: #e5483b;
+}
+
+.tm-midnight-accent {
+  --nink: #d4a95a;
+}
+
+.tm-led-accent {
+  --nink: #bdbdbd;
+}
+
+.tm-graphite-light-accent {
+  --nfill: #ffffff;
+  --nink: #555555;
+}
+
+.tm-radio-accent {
+  --nfill: #f5f0e4;
+  --nink: #4b4232;
+}
+
+.tm-stopwatch-accent {
+  --nfill: #dbe0d2;
+  --nink: #3d4433;
+}
+
+.tm-desk {
+  position: relative;
+  justify-self: stretch;
+  margin: 0 -16px 10px;
+  height: 64px;
+}
+
+.tm-menubar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 26px;
+  padding: 0 14px;
+  font-size: 12px;
+  color: #3a2e27;
+  background: rgb(255 255 255 / 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.tm-menubar b {
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.tm-menuicon {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tm-menuicon svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.tm-menuicon .stem {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.tm-menutime {
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: 600 10px/14px -apple-system, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The strip: 185x34 like the app, flared top corners, 11px bottom radius. */
+.tm-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 185px;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 0 0 11px 11px;
+  background: var(--nfill);
+  color: var(--nink);
+  font: 600 11px/1 -apple-system, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* concave "ears" where the strip meets the top edge */
+.tm-notch::before,
+.tm-notch::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+}
+
+.tm-notch::before {
+  left: -6px;
+  background: radial-gradient(circle at 0 100%, transparent 5.5px, var(--nfill) 6px);
+}
+
+.tm-notch::after {
+  right: -6px;
+  background: radial-gradient(circle at 100% 100%, transparent 5.5px, var(--nfill) 6px);
+}
+
+.tm-notch-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  padding: 0;
+  background: none;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.tm-notch-title,
+.tm-notch-time,
+.tm-bars {
+  position: relative;
+  z-index: 1;
+}
+
+.tm-notch-title {
+  flex: none;
+}
+
+.tm-notch-time {
+  margin-left: auto;
+}
+
+/* Bars pulse (Tomat's default notch pulse): nine thin bars, 1.5px wide,
+   3-10px tall. Flat and dim when the timer is idle, moving while it runs. */
+.tm-bars {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5px;
+  height: 12px;
+}
+
+.tm-bars i {
+  width: 1.5px;
+  height: 3px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.tm-notch.tm-live .tm-bars i {
+  opacity: 1;
+  animation: tm-bar 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes tm-bar {
+  0% {
+    height: 3px;
+  }
+  40% {
+    height: 10px;
+  }
+  70% {
+    height: 5px;
+  }
+  100% {
+    height: 8px;
+  }
+}
+
+/* Border beam: colour blobs revealed by a window travelling round the edge,
+   plus a soft inner glow. Always on, like the app. */
+@property --beam {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.tm-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tm-beam::before,
+.tm-beam::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--beam),
+    transparent 0deg,
+    #3ddc84 25deg,
+    #4facfe 55deg,
+    #b06ab3 80deg,
+    transparent 110deg,
+    transparent 360deg
+  );
+  animation: tm-beam 4.5s linear infinite;
+}
+
+/* the 1.5px stroke */
+.tm-beam::before {
+  padding: 1.5px;
+  border-top: 0;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* the inner glow, faded towards the middle */
+.tm-beam::after {
+  filter: blur(8px);
+  opacity: 0.45;
+}
+
+.tm-graphite-light-accent .tm-beam::after,
+.tm-radio-accent .tm-beam::after,
+.tm-stopwatch-accent .tm-beam::after {
+  opacity: 0.3;
+}
+
+@keyframes tm-beam {
+  to {
+    --beam: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-notch.tm-live .tm-bars i,
+  .tm-beam::before,
+  .tm-beam::after {
+    animation: none;
+  }
+}
+
+.tm-placeholder {
+  opacity: 0.55;
+}
+
+/* Phones: the notch needs the middle of the bar, so drop the menu words. */
+@media (max-width: 480px) {
+  .tm-menus {
+    display: none;
+  }
+
+}
+
+/* Main window hide/show from the notch: the slot keeps its height so the
+   page doesn't jump. */
+.tm-window-slot {
+  display: grid;
+  width: min(320px, 100%);
+}
+
+.tm-window-slot > * {
+  grid-area: 1 / 1;
+}
+
+.tm-window {
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1),
+    background 0.35s ease;
+}
+
+.tm-window-slot.is-hidden .tm-window {
+  opacity: 0;
+  transform: translateY(-14px) scale(0.96);
+}
+
+.tm-reopen {
+  align-self: center;
+  justify-self: center;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: #7a675b;
+  cursor: pointer;
+}
+
+/* Radio: let the task line shrink with an ellipsis instead of pushing the keys. */
+.tm-radio-row > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
