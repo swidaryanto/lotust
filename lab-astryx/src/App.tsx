@@ -1,60 +1,16 @@
 import BrimDemo from './BrimDemo.tsx'
 
+import { useEffect } from 'react'
+import { findProject, PROJECTS, type Project } from './projects.ts'
+
 // The lab homepage: a short intro, Brim as the featured project, then one
-// even row per project. Edit the PROJECTS list below to add or change rows.
-
-type Status = 'Shipped' | 'Live' | 'Prototype' | 'Local tool'
-
-interface Project {
-  name: string
-  /** One line: what it does. */
-  summary: string
-  kind: string
-  status: Status
-  /** Optional link, e.g. a live demo. Leave out when there is none yet. */
-  link?: { label: string; href: string }
-}
-
-const PROJECTS: Project[] = [
-  {
-    name: 'Tomat',
-    summary:
-      'A Pomodoro timer in the menu bar. Each theme draws the timer as a small piece of hardware: an amp, a stopwatch, a radio.',
-    kind: 'Mac app',
-    status: 'Shipped',
-  },
-  {
-    name: 'mdtoppt',
-    summary:
-      'Turns Markdown into slides with a live preview, themes, speaker notes and PPTX export.',
-    kind: 'Web app',
-    status: 'Live',
-    link: { label: 'Open', href: 'https://emditoppt.vercel.app/' },
-  },
-  {
-    name: 'Font Playground',
-    summary:
-      'Pairs Google Fonts on a real article, not a specimen line, then copies the CSS for exactly what you used.',
-    kind: 'Web app',
-    status: 'Prototype',
-  },
-  {
-    name: 'Audio to Text',
-    summary:
-      'Transcribes Indonesian interview recordings on my Mac, with speaker labels. No audio leaves the machine.',
-    kind: 'Web app, runs offline',
-    status: 'Local tool',
-  },
-  {
-    name: 'Ilo',
-    summary:
-      'A journal organised by the hour of the day, so you can find what you were thinking at 9am or midnight.',
-    kind: 'Web app',
-    status: 'Prototype',
-  },
-]
+// even row per project. ?p=<slug> shows that project's detail page.
+// Edit projects in projects.ts.
 
 export default function App() {
+  const project = findProject(new URLSearchParams(window.location.search).get('p'))
+  if (project) return <ProjectPage project={project} />
+
   return (
     <main className="lab">
       <header className="intro">
@@ -100,20 +56,27 @@ export default function App() {
         </h2>
         <ul className="projects">
           {PROJECTS.map((p) => (
-            <li key={p.name} className="project">
+            <li key={p.slug} className="project">
               <div className="project-head">
-                <h3>{p.name}</h3>
+                <h3>
+                  <a href={`?p=${p.slug}`}>{p.name}</a>
+                </h3>
                 <p className="meta">
                   <span>{p.kind}</span>
                   <span className="status">{p.status}</span>
                 </p>
               </div>
               <p className="summary">{p.summary}</p>
-              {p.link && (
-                <a className="project-link" href={p.link.href}>
-                  {p.link.label} ↗
+              <p className="project-links">
+                <a className="project-link" href={`?p=${p.slug}`}>
+                  How it's built →
                 </a>
-              )}
+                {p.link && (
+                  <a className="project-link" href={p.link.href}>
+                    {p.link.label} ↗
+                  </a>
+                )}
+              </p>
             </li>
           ))}
         </ul>
@@ -121,6 +84,60 @@ export default function App() {
 
       <footer className="footer">
         <a href="https://widaryanto.com">← widaryanto.com</a>
+      </footer>
+    </main>
+  )
+}
+
+function ProjectPage({ project: p }: { project: Project }) {
+  useEffect(() => {
+    document.title = `${p.name} · Lab · Septian Widaryanto`
+  }, [p.name])
+  return (
+    <main className="lab project-page">
+      <nav className="eyebrow">
+        <a href="./">← Lab</a>
+      </nav>
+      <header className="intro">
+        <p className="meta">
+          <span>{p.kind}</span>
+          <span className="status">{p.status}</span>
+        </p>
+        <h1>{p.name}</h1>
+        <p className="lede">{p.summary}</p>
+        {p.link && (
+          <p className="cta-row">
+            <a className="cta" href={p.link.href}>
+              {p.link.label} ↗
+            </a>
+          </p>
+        )}
+      </header>
+
+      <section aria-labelledby="features-title">
+        <h2 id="features-title" className="section-title">
+          What it does
+        </h2>
+        <ul className="bullets">
+          {p.features.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="build-title">
+        <h2 id="build-title" className="section-title">
+          How it's built
+        </h2>
+        <ul className="bullets">
+          {p.build.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      </section>
+
+      <footer className="footer">
+        <a href="./">← More in the Lab</a>
       </footer>
     </main>
   )
