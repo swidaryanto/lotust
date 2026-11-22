@@ -1,0 +1,21 @@
+lab-astryx/src/App.tsx
+  s_d48ed5fa437cfa::t_a4f2785150f3af 65
+lab-astryx/src/projects.ts
+  s_d48ed5fa437cfa::t_3b3d6cb53c636c 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6a339641a57d9c45cbbeebbdd37918b2bc42e707",
+  "prompts": {},
+  "sessions": {
+    "s_d48ed5fa437cfa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5a14f5b3-e25e-4d89-9be9-ea9ba32095d6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
