@@ -386,7 +386,7 @@ function CaseImageFrame({
           height={image.height || 900}
           decoding="async"
           loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : undefined}
+          {...(priority ? { fetchpriority: 'high' } : {})}
         />
       </div>
       {image.caption ? <figcaption className="case-caption">{image.caption}</figcaption> : null}
