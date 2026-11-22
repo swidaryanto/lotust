@@ -48,7 +48,6 @@ function App() {
 
   const handlePageChange = (page: string | null) => {
     setCurrentPage(page);
-    if (page) track('project_opened', { project: page.replace(/^cms-post:/, '') });
     const url = new URL(window.location.href);
     if (page) {
       url.searchParams.set('page', page);
@@ -57,6 +56,11 @@ function App() {
     }
     window.history.pushState({}, '', url);
   };
+
+  // Counts every way a project page opens: clicks, shared links, reloads, Back/Forward.
+  useEffect(() => {
+    if (currentPage) track('project_opened', { project: currentPage.replace(/^cms-post:/, '') });
+  }, [currentPage]);
 
   useEffect(() => {
     document.body.classList.add('landing-page');
