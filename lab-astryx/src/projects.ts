@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
     summary:
       'A Pomodoro timer in the menu bar. Each theme draws the timer as a small piece of hardware: an amp, a stopwatch, a radio.',
     kind: 'Mac app',
-    status: 'Shipped',
+    status: 'Beta',
     features: [
       'Pomodoro cycle: 25 min focus, 5 min break, 15 min long break after every 4th focus. All adjustable.',
       'Task list with a time box per task. Ticking one off moves the timer to the next.',
