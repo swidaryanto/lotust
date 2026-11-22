@@ -36,7 +36,7 @@ export default function App() {
         <div className="featured-body">
           <p className="meta">
             <span>Mac app</span>
-            <span className="status">Shipped</span>
+            <span className="status">Beta</span>
           </p>
           <h2 id="brim-title">Brim</h2>
           <p>
@@ -50,7 +50,7 @@ export default function App() {
           </p>
           <p className="cta-row">
             <a className="cta" href="./brim/">
-              Get Brim →
+              Join the Brim beta list →
             </a>
             <a href="./brim/voice-benchmark/">Read the benchmark</a>
           </p>

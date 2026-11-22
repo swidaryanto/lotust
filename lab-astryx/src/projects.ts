@@ -1,7 +1,7 @@
 // Lab projects. Each one gets a row on the lab index and a short detail
 // page at ?p=<slug>. Facts come from each project's README; keep them true.
 
-export type Status = 'Shipped' | 'Live' | 'Prototype' | 'Local tool'
+export type Status = 'Shipped' | 'Beta' | 'Live' | 'Prototype' | 'Local tool'
 
 export interface Project {
   slug: string
@@ -28,8 +28,8 @@ export const PROJECTS: Project[] = [
     summary:
       'A Dynamic Island for the Mac notch: Claude and Grok Bot usage, music with synced lyrics, tasks and voice typing.',
     kind: 'Mac app',
-    status: 'Shipped',
-    link: { label: 'Get Brim', href: './brim/' },
+    status: 'Beta',
+    link: { label: 'Join the Brim beta list', href: './brim/' },
     features: [
       'Usage pills for Claude and Grok Bot, with alerts at 80% and 95% and a countdown when a limit runs out.',
       'Now Playing from any app or browser tab. Hover to expand into a mini player with synced lyrics.',
