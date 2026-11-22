@@ -62,7 +62,7 @@ export default function App() {
         <div className="featured-body">
           <p className="meta">
             <span>Mac app</span>
-            <span className="status">Shipped</span>
+            <span className="status">Beta</span>
           </p>
           <h2 id="tomat-title">Tomat</h2>
           <p>
