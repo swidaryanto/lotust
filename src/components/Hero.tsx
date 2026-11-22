@@ -266,7 +266,7 @@ function HeroLandscape() {
       width={1672}
       height={941}
       decoding="async"
-      fetchPriority="high"
+      {...{ fetchpriority: 'high' }}
     />
   );
 }

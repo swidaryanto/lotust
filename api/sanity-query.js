@@ -1,3 +1,4 @@
+/* global process */
 const MAX_QUERY_LENGTH = 4000;
 const DRAFT_FILTER = '!(_id in path("drafts.**"))';
 
