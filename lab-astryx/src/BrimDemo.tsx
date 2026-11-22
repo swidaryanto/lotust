@@ -4,6 +4,7 @@
 // PanelTabs, MusicPlayerView, TasksView and VoiceIslandView.
 // All data here is made up for the demo.
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { demoPlayed } from './analytics.ts'
 import './BrimDemo.css'
 
 type Mode = 'rest' | 'hover' | 'panel' | 'voice'
@@ -213,6 +214,8 @@ export default function BrimDemo() {
     <div
       className="brim-stage"
       ref={stageRef}
+      onPointerDownCapture={() => demoPlayed('brim')}
+      onKeyDownCapture={() => demoPlayed('brim')}
       onClick={(e) => {
         // Clicking away closes the panel, as on the Mac.
         if (e.target === e.currentTarget && mode === 'panel') setMode('rest')

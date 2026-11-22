@@ -10,3 +10,15 @@ if (window.location.hostname === 'lab.widaryanto.com') {
     session_recording: { maskAllInputs: true },
   })
 }
+
+// Named events. posthog.capture is a no-op until init, so these are safe locally.
+const played = new Set<string>()
+
+/** First real interaction with a demo; sent once per page load per demo. */
+export function demoPlayed(demo: 'brim' | 'tomat') {
+  if (played.has(demo)) return
+  played.add(demo)
+  posthog.capture('demo_played', { demo })
+}
+
+export const track = (event: string, props?: Record<string, unknown>) => posthog.capture(event, props)

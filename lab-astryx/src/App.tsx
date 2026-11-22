@@ -3,6 +3,12 @@ import TomatDemo from './TomatDemo.tsx'
 
 import { useEffect } from 'react'
 import { findProject, PROJECTS, type Project } from './projects.ts'
+import { track } from './analytics.ts'
+
+// External links only (Ilo, mdtoppt, Font Playground), not ./brim/.
+const outbound = (p: Project) => {
+  if (p.link?.href.startsWith('http')) track('outbound_link', { project: p.slug })
+}
 
 // The lab homepage: a short intro, Brim as the featured project, then one
 // even row per project. ?p=<slug> shows that project's detail page.
@@ -94,7 +100,7 @@ export default function App() {
                   How it's built →
                 </a>
                 {p.link && (
-                  <a className="project-link" href={p.link.href}>
+                  <a className="project-link" href={p.link.href} onClick={() => outbound(p)}>
                     {p.link.label} ↗
                   </a>
                 )}
@@ -114,7 +120,8 @@ export default function App() {
 function ProjectPage({ project: p }: { project: Project }) {
   useEffect(() => {
     document.title = `${p.name} · Lab · Septian Widaryanto`
-  }, [p.name])
+    track('project_opened', { project: p.slug })
+  }, [p.name, p.slug])
   return (
     <main className="lab project-page">
       <nav className="eyebrow">
@@ -129,7 +136,7 @@ function ProjectPage({ project: p }: { project: Project }) {
         <p className="lede">{p.summary}</p>
         {p.link && (
           <p className="cta-row">
-            <a className="cta" href={p.link.href}>
+            <a className="cta" href={p.link.href} onClick={() => outbound(p)}>
               {p.link.label} ↗
             </a>
           </p>
