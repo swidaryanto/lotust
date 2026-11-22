@@ -1,4 +1,5 @@
 import BrimDemo from '../BrimDemo.tsx'
+import { track } from '../analytics.ts'
 
 // ---- Edit these when the Gumroad product is ready -------------------------
 // Paste the Gumroad product link here. While it's empty, the buy button
@@ -68,7 +69,7 @@ export default function BrimPage() {
         <h1>Brim</h1>
         <p className="brim-lede">Your AI limits, music, tasks and voice, living in the notch.</p>
         <div className="brim-cta">
-          <a className="buy" href={buyHref}>
+          <a className="buy" href={buyHref} onClick={() => track('notify_clicked', { gumroad: open })}>
             {buyLabel}
           </a>
           <span className="cta-note">
@@ -124,7 +125,7 @@ export default function BrimPage() {
             <li>Every 1.x update</li>
             <li>A direct line to me for bugs and ideas</li>
           </ul>
-          <a className="buy" href={buyHref}>
+          <a className="buy" href={buyHref} onClick={() => track('notify_clicked', { gumroad: open })}>
             {buyLabel}
           </a>
         </div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { demoPlayed, track } from './analytics.ts'
 import './TomatDemo.css'
 
 // A working Tomat in the browser. The timer really counts down: play/pause,
@@ -320,7 +321,11 @@ export default function TomatDemo() {
   }
 
   return (
-    <div className={`tomat-stage tm-${theme}-accent`}>
+    <div
+      className={`tomat-stage tm-${theme}-accent`}
+      onPointerDownCapture={() => demoPlayed('tomat')}
+      onKeyDownCapture={() => demoPlayed('tomat')}
+    >
       {/* Desktop top edge: menu bar, Tomat's menu bar icon and the notch strip.
           Like the app, the strip is always there; it glows while the timer runs. */}
       <div className="tm-desk">
@@ -382,7 +387,10 @@ export default function TomatDemo() {
       </div>
       <div className="tomat-themes" role="group" aria-label="Tomat themes">
         {THEMES.map((t) => (
-          <button key={t.id} type="button" aria-pressed={t.id === theme} onClick={() => setTheme(t.id)}>
+          <button key={t.id} type="button" aria-pressed={t.id === theme} onClick={() => {
+              if (t.id !== theme) track('theme_switched', { theme: t.id })
+              setTheme(t.id)
+            }}>
             {t.name}
           </button>
         ))}
