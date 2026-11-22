@@ -8,6 +8,7 @@
     "npm": ">=10"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "dev": "bash ./scripts/run-with-nvm.sh dev",
     "build": "bash ./scripts/run-with-nvm.sh build",
     "lint": "bash ./scripts/run-with-nvm.sh lint",

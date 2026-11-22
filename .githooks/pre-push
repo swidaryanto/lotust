@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs before every git push. Stops the push if lint or build fails,
+# so broken code never reaches GitHub/Vercel.
+echo "[pre-push] lint + build..."
+npm run lint --silent && npm run build --silent >/dev/null || {
+  echo "[pre-push] Failed. Fix the errors above, then push again." >&2
+  exit 1
+}

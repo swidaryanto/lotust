@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import BrimInline from './BrimInline'
+import { track } from '../analytics';
 import HomeShowcase from './HomeShowcase';
 import { useOnceVisible } from './useOnceVisible';
 import './Hero.css';
@@ -59,6 +60,7 @@ function useResumeDrawer() {
     const dialog = dialogRef.current;
     const sheet = sheetRef.current;
     if (!dialog || !sheet || dialog.open) return;
+    track('resume_opened');
     closing.current = false;
     sheet.style.transition = '';
     sheet.style.transform = '';

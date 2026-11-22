@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Hero from './components/Hero';
+import { track } from './analytics';
 import BackArrowIcon from './components/BackArrowIcon';
 import MedusaeBackground from './components/MedusaeBackground';
 import PageLoading from './components/PageLoading';
@@ -55,6 +56,11 @@ function App() {
     }
     window.history.pushState({}, '', url);
   };
+
+  // Counts every way a project page opens: clicks, shared links, reloads, Back/Forward.
+  useEffect(() => {
+    if (currentPage) track('project_opened', { project: currentPage.replace(/^cms-post:/, '') });
+  }, [currentPage]);
 
   useEffect(() => {
     document.body.classList.add('landing-page');
