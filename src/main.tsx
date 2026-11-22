@@ -29,13 +29,18 @@ if (import.meta.env.DEV) {
     })
 }
 
-const posthogToken = import.meta.env.VITE_POSTHOG_PROJECT_TOKEN
-const posthogHost = import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com'
+// Public project key (safe to ship in the browser). Env var can override it.
+const posthogToken =
+  import.meta.env.VITE_POSTHOG_PROJECT_TOKEN || 'phc_kANsCANYyN8Td3M7zpQiAeQawirr2GYLPGvgr8NMsCtP'
 
-if (posthogToken) {
+// Only track the real site, not localhost or Vercel previews.
+if (productionHosts.has(window.location.hostname)) {
   posthog.init(posthogToken, {
-    api_host: posthogHost,
+    // Sent through our own domain (see vercel.json) so ad blockers don't drop it.
+    api_host: import.meta.env.VITE_POSTHOG_HOST || '/ingest',
+    ui_host: 'https://us.posthog.com',
     defaults: '2026-05-30',
+    session_recording: { maskAllInputs: true },
   })
 }
 
