@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import posthog from 'posthog-js'
 import { PostHogProvider } from '@posthog/react'
+import { trackOutboundLinks } from './analytics'
 import '@fontsource-variable/google-sans-flex'
 import '@fontsource-variable/inter/wght.css'
 import App from './App.tsx'
@@ -42,6 +43,7 @@ if (productionHosts.has(window.location.hostname)) {
     defaults: '2026-05-30',
     session_recording: { maskAllInputs: true },
   })
+  trackOutboundLinks()
 }
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

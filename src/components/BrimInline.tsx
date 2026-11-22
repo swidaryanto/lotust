@@ -2,6 +2,7 @@
 // and it grows into Brim's hover player, the way it does on the Mac.
 // Song and lyrics are made up for the demo.
 import { useEffect, useRef, useState } from 'react'
+import { track } from '../analytics'
 import './BrimInline.css'
 
 const BRIM_URL = 'https://lab.widaryanto.com/brim/'
@@ -60,7 +61,7 @@ export default function BrimInline() {
         className="brim-pill"
         aria-expanded={open}
         aria-label="Brim, a Mac app I built. Show player"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => { if (!open) track('demo_played', { demo: 'brim-inline' }); setOpen((o) => !o) }}
       >
         <span className="brim-art brim-art-small" />
         Brim

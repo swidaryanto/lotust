@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Hero from './components/Hero';
+import { track } from './analytics';
 import BackArrowIcon from './components/BackArrowIcon';
 import MedusaeBackground from './components/MedusaeBackground';
 import PageLoading from './components/PageLoading';
@@ -47,6 +48,7 @@ function App() {
 
   const handlePageChange = (page: string | null) => {
     setCurrentPage(page);
+    if (page) track('project_opened', { project: page.replace(/^cms-post:/, '') });
     const url = new URL(window.location.href);
     if (page) {
       url.searchParams.set('page', page);
