@@ -108,7 +108,7 @@ Run these from `studio-lotust/` as `env -u npm_config_prefix bash ./scripts/run-
 
 ## Deployment
 
-`index.html` sets the canonical URL to `https://www.widaryanto.com/` (the app also treats `widaryanto.com` as production). This repo has no `vercel.json`, Netlify config, or deploy workflow, so the host is not defined here.
+`index.html` sets the canonical URL to `https://www.widaryanto.com/` (the app also treats `widaryanto.com` as production). `vercel.json` defines the PostHog `/ingest` proxy used in `src/main.tsx`. This repo has no Netlify config or deploy workflow, so the host is not defined here.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs on pull requests and on pushes to `main`, `codex/**`, `fix/**`, and `feat/**`. With Node 20.19.0 it runs `npm ci`, then `npm run lint` and `npm run build`. It does not deploy.
 
