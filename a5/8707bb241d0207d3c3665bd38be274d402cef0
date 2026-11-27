@@ -1,0 +1,16 @@
+lab-astryx/src/brim/BrimPage.tsx
+  h_a14969ac431535 8,20,24,32,58,68,70,75-90,138-142
+lab-astryx/src/brim/BrimPage.css
+  h_a14969ac431535 13,64,79-112,194-198,236-243
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a58707bb241d0207d3c3665bd38be274d402cef0",
+  "prompts": {},
+  "humans": {
+    "h_a14969ac431535": {
+      "author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
