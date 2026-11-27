@@ -5,7 +5,7 @@ import { track } from '../analytics.ts'
 // Paste the Gumroad product link here. While it's empty, the buy button
 // becomes "Get notified" and opens an email instead.
 const GUMROAD_URL = ''
-const BETA_PRICE = '$9'
+const BETA_PRICE = '$5'
 const LAUNCH_PRICE = '$15'
 const CONTACT_EMAIL = 'septianwidaryanto@gmail.com'
 // ---------------------------------------------------------------------------
@@ -17,11 +17,11 @@ const notifyHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Brim p
 const FEATURES = [
   {
     title: 'AI usage, at a glance',
-    body: 'Claude and Grok Bot limits as small pills in the menu bar, with alerts at 80% and 95% and a countdown when Claude is back.',
+    body: 'Claude and Grok Bot limits as small pills in the menu bar, with alerts at 80% and 95% and a countdown until your limit resets.',
   },
   {
     title: 'Music with synced lyrics',
-    body: 'Whatever is playing, YouTube Music in Chrome included. The island shows the line being sung; hover for a mini player.',
+    body: 'Whatever is playing, YouTube Music in Chrome included. The notch shows the line being sung; hover for a mini player.',
   },
   {
     title: 'Todoist and Reminders',
@@ -29,7 +29,7 @@ const FEATURES = [
   },
   {
     title: 'Voice typing in Indonesian and English',
-    body: 'Press 🌐 twice and talk. Whisper writes the text on your Mac, removes fillers, and types it wherever your cursor is.',
+    body: 'Press 🌐 twice and talk. Whisper runs locally on your Mac, removes fillers, and types wherever your cursor is.',
   },
 ]
 
@@ -55,7 +55,7 @@ const FAQ = [
 export default function BrimPage() {
   const open = GUMROAD_URL !== ''
   const buyHref = open ? GUMROAD_URL : notifyHref
-  const buyLabel = open ? `Get the paid beta · ${BETA_PRICE}` : 'Get notified when the beta opens'
+  const buyLabel = open ? `Get the paid beta · ${BETA_PRICE}` : 'Notify me by email'
 
   return (
     <main className="brim-page">
@@ -65,22 +65,29 @@ export default function BrimPage() {
       </nav>
 
       <header className="brim-hero">
-        <p className="eyebrow">Mac app · Paid beta</p>
+        <p className="eyebrow">macOS notch app · Early beta</p>
         <h1>Brim</h1>
-        <p className="brim-lede">Your AI limits, music, tasks and voice, living in the notch.</p>
-        <div className="brim-cta">
-          <a className="buy" href={buyHref} onClick={() => track('notify_clicked', { gumroad: open })}>
-            {buyLabel}
-          </a>
-          <span className="cta-note">
-            One-time purchase{open ? '' : ` · ${BETA_PRICE} during the beta`}
-          </span>
-        </div>
+        <p className="brim-lede">AI limits, music lyrics, tasks, and voice typing — tucked into your Mac's notch.</p>
       </header>
 
       <section className="brim-demo-wrap" aria-label="Try Brim">
         <BrimDemo />
-        <p className="demo-caption">This is a live copy of Brim. Hover it, click it, try voice typing.</p>
+        <p className="demo-caption">Interactive preview — hover the notch, click around, or test voice typing.</p>
+        <div className="demo-cta">
+          <div className="demo-cta-copy">
+            <p className="demo-cta-title">
+              {open ? `Get Brim for your Mac (${BETA_PRICE})` : 'Want Brim on your Mac?'}
+            </p>
+            <p className="demo-cta-note">
+              {open
+                ? `One-time purchase (${LAUNCH_PRICE} at 1.0) · ready-to-run app + all 1.x updates`
+                : `${BETA_PRICE} one-time beta (${LAUNCH_PRICE} at 1.0) · Ready-to-run app + all 1.x updates.`}
+            </p>
+          </div>
+          <a className="buy" href={buyHref} onClick={() => track('notify_clicked', { gumroad: open })}>
+            {buyLabel}
+          </a>
+        </div>
       </section>
 
       <section className="brim-features" aria-labelledby="features-title">
@@ -128,6 +135,11 @@ export default function BrimPage() {
           <a className="buy" href={buyHref} onClick={() => track('notify_clicked', { gumroad: open })}>
             {buyLabel}
           </a>
+          {!open && (
+            <p className="price-note">
+              Beta isn't open yet — clicking opens a pre-filled email so I can ping you first.
+            </p>
+          )}
         </div>
       </section>
 
