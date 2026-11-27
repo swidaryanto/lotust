@@ -10,7 +10,7 @@
   justify-content: space-between;
   font-size: 14px;
   color: var(--text-2);
-  margin-bottom: 56px;
+  margin-bottom: 40px;
 }
 
 .brim-nav a {
@@ -40,14 +40,6 @@
   max-width: 460px;
 }
 
-.brim-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  margin-top: 24px;
-}
-
 .buy {
   display: inline-flex;
   align-items: center;
@@ -68,13 +60,8 @@
   opacity: 0.9;
 }
 
-.cta-note {
-  font-size: 13px;
-  color: var(--text-3);
-}
-
 .brim-demo-wrap {
-  margin: 48px 0 64px;
+  margin: 28px 0 56px;
 }
 
 .brim-demo-wrap .brim-stage {
@@ -87,6 +74,40 @@
   font-size: 13px;
   color: var(--text-3);
   text-align: center;
+}
+
+.demo-cta {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.demo-cta-copy {
+  min-width: 0;
+}
+
+.demo-cta-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.demo-cta-note {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.4;
+}
+
+.demo-cta .buy {
+  flex-shrink: 0;
 }
 
 .brim-features,
@@ -170,6 +191,11 @@
   justify-self: start;
 }
 
+.price-note {
+  font-size: 13px;
+  color: var(--text-3);
+}
+
 .brim-faq dl {
   display: grid;
   gap: 20px;
@@ -207,7 +233,14 @@
   }
 
   .brim-demo-wrap {
-    margin: 32px 0 48px;
+    margin: 24px 0 44px;
+  }
+
+  .demo-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
   }
 
   .buy {
