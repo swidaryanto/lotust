@@ -1,0 +1,18 @@
+lab-astryx/src/MetalButton.css
+  h_a14969ac431535 1-78
+lab-astryx/src/MetalButton.tsx
+  h_a14969ac431535 1-850
+lab-astryx/src/brim/BrimPage.tsx
+  h_a14969ac431535 2,88,90,136,138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "11732b810bfee032fea54320598feeeca0e4ba12",
+  "prompts": {},
+  "humans": {
+    "h_a14969ac431535": {
+      "author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
