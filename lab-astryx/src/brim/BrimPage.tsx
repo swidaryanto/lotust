@@ -1,4 +1,5 @@
 import BrimDemo from '../BrimDemo.tsx'
+import MetalButton from '../MetalButton.tsx'
 import { track } from '../analytics.ts'
 
 // ---- Edit these when the Gumroad product is ready -------------------------
@@ -84,9 +85,9 @@ export default function BrimPage() {
                 : `${BETA_PRICE} one-time beta (${LAUNCH_PRICE} at 1.0) · Ready-to-run app + all 1.x updates.`}
             </p>
           </div>
-          <a className="buy" href={buyHref} onClick={() => track('notify_clicked', { gumroad: open })}>
+          <MetalButton className="buy" href={buyHref} onClick={() => track('notify_clicked', { gumroad: open })}>
             {buyLabel}
-          </a>
+          </MetalButton>
         </div>
       </section>
 
@@ -132,9 +133,9 @@ export default function BrimPage() {
             <li>Every 1.x update</li>
             <li>A direct line to me for bugs and ideas</li>
           </ul>
-          <a className="buy" href={buyHref} onClick={() => track('notify_clicked', { gumroad: open })}>
+          <MetalButton className="buy" href={buyHref} onClick={() => track('notify_clicked', { gumroad: open })}>
             {buyLabel}
-          </a>
+          </MetalButton>
           {!open && (
             <p className="price-note">
               Beta isn't open yet — clicking opens a pre-filled email so I can ping you first.

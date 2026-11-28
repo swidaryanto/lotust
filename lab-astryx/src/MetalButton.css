@@ -1,0 +1,78 @@
+/* Machined obsidian + liquid-chrome pill button with CSS fallback. */
+.metal-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  isolation: isolate;
+  overflow: visible;
+  font-size: 15px;
+  font-weight: 500;
+  color: #f8f9fb;
+  text-decoration: none;
+  background: linear-gradient(180deg, #24262d 0%, #121317 100%);
+  box-shadow:
+    0 0 0 2px #b6becb,
+    0 4px 12px rgba(12, 16, 26, 0.22);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.metal-btn[data-metal-ready='true'] {
+  background: transparent;
+  box-shadow: none;
+}
+
+.metal-btn:hover {
+  text-decoration: none;
+  text-decoration-color: transparent;
+  transform: translateY(-1.5px);
+}
+
+.metal-btn:active {
+  transition-duration: 0.1s;
+  transform: translateY(0.5px) scale(0.985);
+}
+
+.metal-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.metal-btn-canvas {
+  position: absolute;
+  inset: -36px;
+  width: calc(100% + 72px);
+  height: calc(100% + 72px);
+  pointer-events: none;
+  z-index: 0;
+  display: block;
+}
+
+.metal-btn-label {
+  position: relative;
+  z-index: 1;
+  color: #f8f9fb;
+  letter-spacing: -0.005em;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  transition: color 0.2s ease;
+}
+
+.metal-btn:hover .metal-btn-label {
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metal-btn {
+    transition: none;
+  }
+
+  .metal-btn:hover,
+  .metal-btn:active {
+    transform: none;
+  }
+}

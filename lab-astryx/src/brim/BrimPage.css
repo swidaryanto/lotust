@@ -40,26 +40,6 @@
   max-width: 460px;
 }
 
-.buy {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--bg);
-  background: var(--text);
-  text-decoration: none;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.buy:hover {
-  transform: translateY(-1px);
-  opacity: 0.9;
-}
-
 .brim-demo-wrap {
   margin: 28px 0 56px;
 }
