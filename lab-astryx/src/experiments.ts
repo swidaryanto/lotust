@@ -10,9 +10,9 @@ export interface Experiment {
 
 export const EXPERIMENTS: Experiment[] = [
   {
-    slug: 'tomato',
-    name: 'Tomato',
-    summary: 'A voxel sprite for Tomat.',
+    slug: 'runner',
+    name: 'Runner',
+    summary: 'A pixel trail runner. Lawu, 7K.',
   },
 ]
 

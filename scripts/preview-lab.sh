@@ -13,4 +13,4 @@ npm run build -- --base /lab/
 rm -rf "$ROOT_DIR/dist/lab"
 mkdir -p "$ROOT_DIR/dist/lab"
 cp -a dist/. "$ROOT_DIR/dist/lab/"
-echo "[app] Lab preview is at /lab/?e=tomato"
+echo "[app] Lab preview is at /lab/?e=runner"

@@ -159,35 +159,45 @@ h1 {
   margin-top: 64px;
 }
 
-.tomato-stage {
+.runner-stage {
   display: flex;
   justify-content: center;
-  margin-top: 8px;
+  width: calc(100% + 48px);
+  margin-left: -24px;
+  margin-right: -24px;
 }
 
-.tomato-canvas {
-  width: min(280px, 100%);
-  aspect-ratio: 4 / 5;
-  background: #fafaf9;
-  cursor: grab;
-  touch-action: none;
-  outline: none;
+.runner-fallback {
+  width: min(320px, 100%);
+  aspect-ratio: 320 / 120;
+  background: #1a2038;
 }
 
-.tomato-canvas:active {
-  cursor: grabbing;
+.runner-canvas {
+  display: block;
+  background: #1a2038;
+  cursor: pointer;
+  touch-action: manipulation;
+  image-rendering: pixelated;
 }
 
-.tomato-canvas:focus-visible {
+.runner-canvas:focus-visible {
   outline: 1px solid var(--focus);
   outline-offset: 6px;
-  border-radius: 4px;
 }
 
-.tomato-canvas canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
+@media (max-width: 560px) {
+  .runner-stage {
+    width: calc(100% + 32px);
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runner-canvas {
+    cursor: default;
+  }
 }
 
 /* Project list */

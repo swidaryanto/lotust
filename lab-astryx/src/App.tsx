@@ -6,7 +6,7 @@ import { EXPERIMENTS, findExperiment, type Experiment } from './experiments.ts'
 import { findProject, PROJECTS, type Project } from './projects.ts'
 import { track } from './analytics.ts'
 
-const TomatoSprite = lazy(() => import('./TomatoSprite.tsx'))
+const RunnerScene = lazy(() => import('./RunnerScene.tsx'))
 
 // External links only (Ilo, mdtoppt, Font Playground), not ./brim/.
 const outbound = (p: Project) => {
@@ -158,15 +158,15 @@ function ExperimentPage({ experiment: e }: { experiment: Experiment }) {
         <h1>{e.name}</h1>
         <p className="lede">{e.summary}</p>
       </header>
-      {e.slug === 'tomato' ? (
+      {e.slug === 'runner' ? (
         <Suspense
           fallback={
-            <div className="tomato-stage">
-              <div className="tomato-canvas" />
+            <div className="runner-stage">
+              <div className="runner-fallback" />
             </div>
           }
         >
-          <TomatoSprite />
+          <RunnerScene />
         </Suspense>
       ) : null}
       <footer className="footer">
