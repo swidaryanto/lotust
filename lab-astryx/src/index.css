@@ -154,6 +154,42 @@ h1 {
   color: var(--text);
 }
 
+/* Sketches, same row pattern as the project list */
+.experiments {
+  margin-top: 64px;
+}
+
+.tomato-stage {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.tomato-canvas {
+  width: min(280px, 100%);
+  aspect-ratio: 1;
+  background: #fafaf9;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.tomato-canvas:active {
+  cursor: grabbing;
+}
+
+.tomato-canvas:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.tomato-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* Project list */
 .section-title {
   font-size: 14px;
