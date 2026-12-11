@@ -32,6 +32,7 @@ const LEAF = 0x3e8f42
 const LEAF_DK = 0x2c6b34
 const STEM = 0x4d7d38
 const EYE = 0x1a120f
+const EYE_HI = 0xf4efe6
 
 const RX = 6.05
 const RY = 5.2
@@ -108,28 +109,29 @@ function buildTomato() {
   put(0, 9, -1, STEM)
 
   const eyes: Cell[] = []
-  const takeEye = (xs: number[], ys: number[]) => {
-    let zMax = -99
-    for (const x of xs) {
-      for (const y of ys) {
-        for (let z = 8; z >= -8; z--) {
-          if (body.has(`${x},${y},${z}`)) {
-            if (z > zMax) zMax = z
-            break
-          }
+  // Each eye is 2×2 on its own front face, mid-face. One voxel is the highlight.
+  const placeEye = (x0: number, y0: number) => {
+    const cells: [number, number, boolean][] = [
+      [x0, y0 + 1, true],
+      [x0 + 1, y0 + 1, false],
+      [x0, y0, false],
+      [x0 + 1, y0, false],
+    ]
+    for (const [x, y, hi] of cells) {
+      let zFront = -99
+      for (let z = 8; z >= -8; z--) {
+        if (body.has(`${x},${y},${z}`)) {
+          zFront = z
+          break
         }
       }
-    }
-    for (const x of xs) {
-      for (const y of ys) {
-        body.delete(`${x},${y},${zMax}`)
-        // Sit one voxel proud of the shell so the eyes read on the curved face.
-        eyes.push({ x, y, z: zMax + 1, color: EYE })
-      }
+      if (zFront < -90) continue
+      body.delete(`${x},${y},${zFront}`)
+      eyes.push({ x, y, z: zFront, color: hi ? EYE_HI : EYE })
     }
   }
-  takeEye([-2, -1], [0, 1])
-  takeEye([1, 2], [0, 1])
+  placeEye(-2, 2)
+  placeEye(1, 2)
 
   const voxels = [...body.values()]
   let minY = Infinity
@@ -163,9 +165,9 @@ export default function TomatoSprite() {
 
     const { voxels, eyes, floor } = buildTomato()
     const scene = new Scene()
-    const camera = new PerspectiveCamera(32, 1, 0.1, 80)
-    camera.position.set(8.4, 7.2, 24)
-    camera.lookAt(0, 0.6, 0)
+    const camera = new PerspectiveCamera(28, 1, 0.1, 90)
+    camera.position.set(9.2, 8.8, 48)
+    camera.lookAt(2.4, 0.35, 0)
 
     const renderer = new WebGLRenderer({ antialias: true, alpha: true })
     renderer.outputColorSpace = SRGBColorSpace

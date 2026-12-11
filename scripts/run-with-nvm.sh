@@ -53,7 +53,14 @@ cd "$ROOT_DIR"
 
 case "$CMD" in
   dev) npx vite "$@" ;;
-  build) npx tsc && npx vite build "$@" ;;
+  build)
+    npx tsc && npx vite build "$@"
+    # PR previews only. Production (VERCEL_ENV=production) and CI leave dist as the main site.
+    if [ "${VERCEL_ENV:-}" = "preview" ]; then
+      echo "[app] Preview: building the lab at /lab/"
+      bash "$SCRIPT_DIR/preview-lab.sh"
+    fi
+    ;;
   lint) npx eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0 "$@" ;;
   preview) npx vite preview "$@" ;;
   exec) "$@" ;;
