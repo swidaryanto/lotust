@@ -9,6 +9,7 @@ interface HomeShowcaseProps {
 }
 
 const MELAKA_SLUG = 'designing-and-building-melaka-internal-tools-after-2-years-on-retool';
+const PROMO_VISIBILITY_SLUG = 'optimizing-promo-visibility-for-melaka-catalog';
 const GHOSTTY_SLUG = 'ghostty-terminal-new-experience';
 const FLOWCHART_SLUG = 'what-is-flowchart';
 const HERO_PHOTO = '/hero/ghibli-coast.png';
@@ -108,7 +109,7 @@ const MELAKA_TILES: TileSpec[] = [
     detailColor: 'rgba(255, 255, 255, 0.85)',
     titleSize: 13,
     regular: true,
-    page: MELAKA_PAGE,
+    page: `cms-post:${PROMO_VISIBILITY_SLUG}`,
   },
 ];
 
