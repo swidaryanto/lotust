@@ -1,0 +1,16 @@
+src/components/CmsPostPage.tsx
+  h_a14969ac431535 84,443,455
+src/components/HomeShowcase.tsx
+  h_a14969ac431535 12,112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5780d535a824fd46ed7de33b20be099de6515141",
+  "prompts": {},
+  "humans": {
+    "h_a14969ac431535": {
+      "author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
