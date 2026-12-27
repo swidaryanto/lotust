@@ -81,6 +81,7 @@ const MELAKA_SLUG = 'designing-and-building-melaka-internal-tools-after-2-years-
 const MELAKA_TAGLINE = 'Cut about $4,000 a year in tooling.';
 const MELAKA_CREDITS = 'Product design · Figma, Claude Code';
 const promoSlug = 'optimizing-promo-visibility-for-melaka-catalog';
+const catalogSlug = 'aligning-ui-to-user-expectations-to-increase-conversion-rate';
 const defaultDocumentTitle = 'Septian Widaryanto - Senior Product Designer';
 
 const BANNED_LABEL = /^(tl\s*['’`]?\s*dr|the idea|the plan|the challenge|challenge|the solution|solution)$/i;
@@ -439,6 +440,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
   useEffect(() => () => { document.title = defaultDocumentTitle; }, []);
 
   useEffect(() => {
+    const targetSlug = slug === promoSlug ? catalogSlug : slug;
     const query = `*[_type == "post" && slug.current == $slug && !(_id in path("drafts.**"))][0]{
       _id,
       title,
@@ -450,7 +452,7 @@ export default function CmsPostPage({ slug, onBack }: CmsPostPageProps) {
 
     let cancelled = false;
 
-    sanityFetch<CmsPost | null>(query, { slug })
+    sanityFetch<CmsPost | null>(query, { slug: targetSlug })
       .then((result) => {
         if (cancelled) return;
         if (!result) { setFailed(true); return; }
