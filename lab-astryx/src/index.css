@@ -154,6 +154,52 @@ h1 {
   color: var(--text);
 }
 
+/* Sketches, same row pattern as the project list */
+.experiments {
+  margin-top: 64px;
+}
+
+.runner-stage {
+  display: flex;
+  justify-content: center;
+  width: calc(100% + 48px);
+  margin-left: -24px;
+  margin-right: -24px;
+}
+
+.runner-fallback {
+  width: min(320px, 100%);
+  aspect-ratio: 320 / 120;
+  background: #1a2038;
+}
+
+.runner-canvas {
+  display: block;
+  background: #1a2038;
+  cursor: pointer;
+  touch-action: manipulation;
+  image-rendering: pixelated;
+}
+
+.runner-canvas:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 6px;
+}
+
+@media (max-width: 560px) {
+  .runner-stage {
+    width: calc(100% + 32px);
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runner-canvas {
+    cursor: default;
+  }
+}
+
 /* Project list */
 .section-title {
   font-size: 14px;

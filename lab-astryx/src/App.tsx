@@ -1,22 +1,28 @@
 import BrimDemo from './BrimDemo.tsx'
 import TomatDemo from './TomatDemo.tsx'
 
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
+import { EXPERIMENTS, findExperiment, type Experiment } from './experiments.ts'
 import { findProject, PROJECTS, type Project } from './projects.ts'
 import { track } from './analytics.ts'
+
+const RunnerScene = lazy(() => import('./RunnerScene.tsx'))
 
 // External links only (Ilo, mdtoppt, Font Playground), not ./brim/.
 const outbound = (p: Project) => {
   if (p.link?.href.startsWith('http')) track('outbound_link', { project: p.slug })
 }
 
-// The lab homepage: a short intro, Brim as the featured project, then one
-// even row per project. ?p=<slug> shows that project's detail page.
-// Edit projects in projects.ts.
+// The lab homepage: a short intro, featured projects, then one row per
+// project. ?p=<slug> is a project page. ?e=<slug> is an experiment.
+// Edit projects in projects.ts and experiments in experiments.ts.
 
 export default function App() {
-  const project = findProject(new URLSearchParams(window.location.search).get('p'))
+  const params = new URLSearchParams(window.location.search)
+  const project = findProject(params.get('p'))
   if (project) return <ProjectPage project={project} />
+  const experiment = findExperiment(params.get('e'))
+  if (experiment) return <ExperimentPage experiment={experiment} />
 
   return (
     <main className="lab">
@@ -110,8 +116,61 @@ export default function App() {
         </ul>
       </section>
 
+      <section className="experiments" aria-labelledby="experiments-title">
+        <h2 id="experiments-title" className="section-title">
+          Experiments
+        </h2>
+        <ul className="projects">
+          {EXPERIMENTS.map((e) => (
+            <li key={e.slug} className="project">
+              <div className="project-head">
+                <h3>
+                  <a href={`?e=${e.slug}`}>{e.name}</a>
+                </h3>
+                <p className="meta">
+                  <span>Sketch</span>
+                </p>
+              </div>
+              <p className="summary">{e.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <footer className="footer">
         <a href="https://widaryanto.com">← widaryanto.com</a>
+      </footer>
+    </main>
+  )
+}
+
+function ExperimentPage({ experiment: e }: { experiment: Experiment }) {
+  useEffect(() => {
+    document.title = `${e.name} · Lab · Septian Widaryanto`
+    track('experiment_opened', { experiment: e.slug })
+  }, [e.name, e.slug])
+  return (
+    <main className="lab project-page">
+      <nav className="eyebrow">
+        <a href="./">← Lab</a>
+      </nav>
+      <header className="intro">
+        <h1>{e.name}</h1>
+        <p className="lede">{e.summary}</p>
+      </header>
+      {e.slug === 'runner' ? (
+        <Suspense
+          fallback={
+            <div className="runner-stage">
+              <div className="runner-fallback" />
+            </div>
+          }
+        >
+          <RunnerScene />
+        </Suspense>
+      ) : null}
+      <footer className="footer">
+        <a href="./">← More in the Lab</a>
       </footer>
     </main>
   )
