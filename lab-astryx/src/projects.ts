@@ -70,6 +70,24 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: 'folio',
+    name: 'Folio',
+    summary: 'Browse files from the Mac terminal. Switch between a detailed list and compact columns, or try it in your browser.',
+    kind: 'Terminal tool',
+    status: 'Local tool',
+    link: { label: 'Try Folio', href: './folio/' },
+    features: [
+      'Type to filter the current folder. Use the arrow keys to move and press Space for Quick Look on macOS.',
+      'Switch between a list and a grid with Ctrl G.',
+      'Choose from 18 color palettes and five premium layouts, including a numbered index and a permissions view.',
+      'Try the browser demo with sample files or choose a local folder. Files stay on your device.',
+    ],
+    build: [
+      'The macOS terminal app uses Python and its standard library.',
+      'The browser demo runs in a single HTML file.',
+    ],
+  },
+  {
     slug: 'mdtoppt',
     name: 'mdtoppt',
     summary: 'Turns Markdown into slides with a live preview, themes, speaker notes and PPTX export.',
