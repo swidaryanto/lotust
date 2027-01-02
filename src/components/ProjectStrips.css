@@ -226,11 +226,39 @@ a.tile {
   }
 }
 
+.project .lab-open {
+  display: none;
+}
+
+.project-label-copy {
+  display: inline-flex;
+  align-items: baseline;
+}
+
 @media (max-width: 640px) {
   .projects {
     --strip-tile-gutter: 8px;
     --strip-inline: 16px;
     --strip-block-gap: 28px;
+  }
+
+  #lab {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  #lab .project-card {
+    grid-column: 1 / -1;
+  }
+
+  #lab .project-label {
+    padding-right: 8px;
+  }
+
+  .project .lab-open {
+    display: flex;
+    margin-right: var(--strip-inline);
   }
 }
 
@@ -529,5 +557,27 @@ a.project-card-row:active {
   .project h2 .project-icon i {
     width: 5px;
     height: 5px;
+  }
+}
+
+@media (max-width: 640px) {
+  .project:has(.project-icon) {
+    row-gap: 4px;
+  }
+
+  .office-home h2.project-label:has(.project-icon) {
+    height: auto;
+  }
+
+  .project h2:has(.project-icon) :is(.project-label-link, .project-label-copy) {
+    flex-direction: column;
+    gap: 2px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .project h2:has(.project-icon) .project-label-dot,
+  .lab-label-arrow {
+    display: none;
   }
 }

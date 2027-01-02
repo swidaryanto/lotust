@@ -1,4 +1,5 @@
 import { useRef, type CSSProperties, type MouseEvent } from 'react';
+import OpenLabButton from './OpenLabButton';
 import LabMoment from './LabMoment';
 import { useOnceVisible } from './useOnceVisible';
 import { useStripDrift } from './useStripDrift';
@@ -388,6 +389,7 @@ function ProjectStrip({
       <span className="project-label-dot" aria-hidden="true">·</span>
       <span className={strip.id === 'lab' ? 'project-label-meta dither-highlight' : 'project-label-meta'}>
         {strip.meta}
+        {strip.id === 'lab' && <span className="lab-label-arrow" aria-hidden="true"> ↗</span>}
       </span>
     </>
   );
@@ -420,10 +422,13 @@ function ProjectStrip({
           >
             {label}
           </a>
+        ) : SECTION_ICONS[strip.id] ? (
+          <span className="project-label-copy">{label}</span>
         ) : (
           label
         )}
       </h2>
+      {strip.id === 'lab' && strip.href && <OpenLabButton href={strip.href} />}
       {/* Phones: a plain list, no boxes. A small dot in the project's colour marks each line. */}
       {strip.paragraph ? (
         <p className="project-paragraph">{strip.paragraph}</p>
@@ -522,7 +527,7 @@ const STRIPS: StripSpec[] = [
   {
     id: 'lab',
     title: 'Lab',
-    meta: 'Side products I build with AI ↗',
+    meta: 'Side products I build with AI',
     href: LAB_URL,
     tiles: LAB_TILES,
   },
