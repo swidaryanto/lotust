@@ -1,0 +1,48 @@
+src/components/Hero.css
+  s_485e6d4aec5f6d::t_cdcf3567bd6abb 122-124,146
+  s_485e6d4aec5f6d::t_719908262caa58 129-133,135-143,145
+  s_485e6d4aec5f6d::t_7592872da45729 127
+  s_485e6d4aec5f6d::t_394ebc801adbef 832-833,840-846
+  s_485e6d4aec5f6d::t_c0e9ce3db26e4f 128,134,144,528
+src/components/HomeShowcase.tsx
+  s_485e6d4aec5f6d::t_103f5b870f44cc 215
+  s_485e6d4aec5f6d::t_16e9468fb07415 449
+  s_485e6d4aec5f6d::t_719908262caa58 39,59-60,212-214,216-222,300,346,354,389-391,436,459,461,468-469
+  s_485e6d4aec5f6d::t_1a599fb8775aec 123,513
+  s_485e6d4aec5f6d::t_50a054090eb2f5 61
+dither.html
+  s_485e6d4aec5f6d::t_4439c792a4c47b 1-5,8-12,14-17,19,21,23-26,29-44,46-47,49,53-57,85-87,89,91-92,95-98,100-103,105-109,114-115,121-124,126-127,129-158
+  s_485e6d4aec5f6d::t_15ff0077488700 13,18,20,22,27-28,58-84,88,90,93-94,110-113,116-120,125,128
+  s_485e6d4aec5f6d::t_719908262caa58 6-7,99,104
+  s_485e6d4aec5f6d::t_f05c8f2b316137 45,48,50-52
+vite.config.ts
+  s_485e6d4aec5f6d::t_719908262caa58 8-10
+src/components/Resume.tsx
+  s_485e6d4aec5f6d::t_3dc70ab2e0bbc9 331
+src/components/Hero.tsx
+  s_485e6d4aec5f6d::t_7233a2016c4937 22
+  s_485e6d4aec5f6d::t_1a599fb8775aec 195,316,319,322
+  s_485e6d4aec5f6d::t_9b54f69643aa55 369
+  s_485e6d4aec5f6d::t_a62dea3478bc37 375
+src/components/ProjectStrips.css
+  s_485e6d4aec5f6d::t_cecb820600ac54 21-22,338,359-360,484-495,517-519
+  s_485e6d4aec5f6d::t_c79d1c288c3912 520
+src/components/BrimInline.tsx
+  s_485e6d4aec5f6d::t_a70370d3e1dd61 56-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3094dcf2f190dfd2390849b32457b61c893727cd",
+  "prompts": {},
+  "sessions": {
+    "s_485e6d4aec5f6d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d44c-b39d-7762-95e4-1f533e605e4c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
