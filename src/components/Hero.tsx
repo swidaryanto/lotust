@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import BrimInline from './BrimInline'
 import { track } from '../analytics';
+import OpenLabButton from './OpenLabButton';
 import HomeShowcase from './HomeShowcase';
 import { useOnceVisible } from './useOnceVisible';
 import './Hero.css';
@@ -11,9 +12,8 @@ interface HeroProps {
 
 const LAB_URL = 'https://lab.widaryanto.com';
 
-const NAV_LINKS: { href: string; label: string; external?: boolean }[] = [
+const NAV_LINKS = [
   { href: '#work', label: 'Work' },
-  { href: LAB_URL, label: 'Lab ↗', external: true },
   { href: '#resume', label: 'Resume' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -285,7 +285,6 @@ export default function Hero({ onPageChange }: HeroProps) {
             <a
               key={link.href}
               href={link.href}
-              {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}
               {...(link.href === '#resume'
                 ? {
                     onClick: (event: MouseEvent) => {
@@ -298,6 +297,7 @@ export default function Hero({ onPageChange }: HeroProps) {
               {link.label}
             </a>
           ))}
+          <OpenLabButton href={LAB_URL} />
         </nav>
       </header>
 

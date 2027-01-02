@@ -70,14 +70,19 @@
   gap: 24px;
 }
 
-.office-nav-links a {
+.office-nav-links .lab-open {
+  display: flex;
+  margin-block: -9px;
+}
+
+.office-nav-links a:where(:not(.lab-open)) {
   position: relative;
   color: var(--muted);
   text-decoration: none;
   transition: color 150ms var(--ease-out), opacity 150ms var(--ease-out);
 }
 
-.office-nav-links a::after {
+.office-nav-links a:where(:not(.lab-open))::after {
   content: "";
   position: absolute;
   left: 0;
@@ -91,17 +96,17 @@
   transition: transform 150ms var(--ease-out);
 }
 
-.office-nav-links a:hover,
-.office-nav-links a:focus-visible {
+.office-nav-links a:where(:not(.lab-open)):hover,
+.office-nav-links a:where(:not(.lab-open)):focus-visible {
   color: var(--ink);
 }
 
-.office-nav-links a:hover::after,
-.office-nav-links a:focus-visible::after {
+.office-nav-links a:where(:not(.lab-open)):hover::after,
+.office-nav-links a:where(:not(.lab-open)):focus-visible::after {
   transform: scaleX(1);
 }
 
-.office-nav-links a:active {
+.office-nav-links a:where(:not(.lab-open)):active {
   opacity: 0.7;
   transition-duration: 80ms;
 }
@@ -524,13 +529,13 @@
 
   .office-wordmark,
   .office-nav-links a,
-  .office-nav-links a::after,
+  .office-nav-links a:where(:not(.lab-open))::after,
   .dither-highlight::before {
     transition: none;
   }
 
-  .office-nav-links a:hover::after,
-  .office-nav-links a:focus-visible::after {
+  .office-nav-links a:where(:not(.lab-open)):hover::after,
+  .office-nav-links a:where(:not(.lab-open)):focus-visible::after {
     transform: scaleX(1);
   }
 }
@@ -823,6 +828,7 @@ html:has(.resume-drawer[open]) {
   }
 
   .office-home .hero,
+  .office-nav-links .lab-open,
   .office-nav-links a[href='#contact'] {
     display: none;
   }
