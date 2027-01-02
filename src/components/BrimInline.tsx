@@ -53,8 +53,8 @@ export default function BrimInline() {
     <span
       ref={ref}
       className={open ? 'brim-inline is-open' : 'brim-inline'}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onPointerEnter={(event) => { if (event.pointerType === 'mouse') setOpen(true) }}
+      onPointerLeave={(event) => { if (event.pointerType === 'mouse') setOpen(false) }}
     >
       <button
         type="button"

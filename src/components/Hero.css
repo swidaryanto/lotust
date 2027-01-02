@@ -119,12 +119,31 @@
   transition: none;
 }
 
-.office-footer a {
-  transition: opacity 150ms var(--ease-out);
+.footer-x {
+  padding-inline: 8px;
+  margin-inline: -8px;
 }
 
-.office-footer a:hover {
-  opacity: 0.55;
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .dither-highlight {
+    display: block;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .dither-highlight::before {
+    content: '';
+    position: absolute;
+    inset: 5% -3px 0;
+    z-index: -1;
+    background: repeating-conic-gradient(#97b4ff 0 25%, #e8efff 25% 50%) 0 0 / 2px 2px;
+    clip-path: inset(100% 0 0);
+    transition: clip-path 200ms steps(8);
+  }
+
+  a:hover .dither-highlight::before {
+    clip-path: inset(0);
+  }
 }
 
 .hero {
@@ -220,19 +239,6 @@
 
 .intro-bridge {
   color: var(--muted);
-}
-
-/* "myself with AI" links to the lab: quiet underline, darker on hover */
-.intro-lab-link {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: rgba(17, 17, 17, 0.25);
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s ease;
-}
-
-.intro-lab-link:hover {
-  text-decoration-color: currentColor;
 }
 
 .about-section {
@@ -519,7 +525,7 @@
   .office-wordmark,
   .office-nav-links a,
   .office-nav-links a::after,
-  .office-footer a {
+  .dither-highlight::before {
     transition: none;
   }
 
@@ -823,14 +829,21 @@ html:has(.resume-drawer[open]) {
 
 }
 
-.office-home .hook-link {
+.office-home .hook-link,
+.office-home .intro-lab-link {
   text-decoration: underline;
   text-decoration-color: rgba(17, 17, 17, 0.25);
   text-underline-offset: 3px;
   transition: text-decoration-color 150ms var(--ease-out);
 }
 
-.office-home .hook-link:hover {
+.office-home .intro-lab-link {
+  color: var(--ink);
+  text-decoration-color: var(--muted);
+}
+
+.office-home .hook-link:hover,
+.office-home .intro-lab-link:is(:hover, :focus-visible) {
   text-decoration-color: currentColor;
 }
 
