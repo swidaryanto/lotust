@@ -1,0 +1,41 @@
+src/components/Hero.tsx
+  s_485e6d4aec5f6d::t_7382d32b776940 4,15,300
+src/components/Hero.css
+  s_485e6d4aec5f6d::t_7382d32b776940 73-78,85,99-100,104-105,109,532,537-538,831
+src/components/OpenLabButton.css
+  s_485e6d4aec5f6d::t_98b29f5507daa2 20,24,33-39
+  s_485e6d4aec5f6d::t_a200036ce045e6 21-23,25-32
+  s_485e6d4aec5f6d::t_7382d32b776940 1-19,40-78
+src/components/OpenLabButton.tsx
+  s_485e6d4aec5f6d::t_7382d32b776940 1-24
+src/components/HomeShowcase.tsx
+  s_485e6d4aec5f6d::t_3143bed24cef8f 425-426
+  s_485e6d4aec5f6d::t_7382d32b776940 2
+  s_485e6d4aec5f6d::t_5b46f05503d887 431
+  s_485e6d4aec5f6d::t_ab97895f049734 392,530
+src/components/ProjectStrips.css
+  s_485e6d4aec5f6d::t_a87c05cd187c73 245-248,251-256,261
+  s_485e6d4aec5f6d::t_aabae4fcbcaf84 564-567
+  s_485e6d4aec5f6d::t_3143bed24cef8f 233-237,562-563,568-583
+  s_485e6d4aec5f6d::t_7382d32b776940 229,259
+  s_485e6d4aec5f6d::t_d025ccd57afcb1 249-250
+  s_485e6d4aec5f6d::t_da2e3928315410 257-258
+  s_485e6d4aec5f6d::t_3ee028178ed7f0 230-232,244,260
+  s_485e6d4aec5f6d::t_5b46f05503d887 262
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a6361a1761424f27e015aa278a6d2816f245cac1",
+  "prompts": {},
+  "sessions": {
+    "s_485e6d4aec5f6d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d44c-b39d-7762-95e4-1f533e605e4c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Septian Widaryanto <septianwidaryanto@gmail.com>"
+    }
+  }
+}
