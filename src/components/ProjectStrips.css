@@ -18,7 +18,8 @@
   display: flex;
   align-items: flex-start;
   gap: 0;
-  height: 32px;
+  /* With the first row's padding, match the highlights text spacing. */
+  height: 24px;
   margin: 0;
   padding: 0 var(--strip-inline);
   color: var(--muted, #6b6b6b);
@@ -31,10 +32,6 @@
   overflow-x: auto;
   scrollbar-width: none;
   opacity: 0;
-}
-
-.office-home .project--lead h2.project-label {
-  height: 34px;
 }
 
 .project-label::-webkit-scrollbar {
@@ -338,7 +335,7 @@ a.project-card-row:active {
   }
 }
 
-/* Lab rows: name, then description right after it. On narrow screens the
+/* Inline rows: name, then description right after it. On narrow screens the
    description wraps onto a second line instead of being cut off. */
 .project-card-text--inline {
   display: block;
@@ -359,6 +356,8 @@ a.project-card-row:active {
 .project .project-paragraph {
   max-width: 480px;
   margin: 0 var(--strip-inline, 16px);
+  /* Align the first line with the padded, 18px list rows. */
+  padding-top: 6px;
   font-size: 13px;
   line-height: 20px;
   color: var(--muted, #6b6b6b);
@@ -482,6 +481,18 @@ a.project-card-row:active {
 }
 
 /* Phones and narrow screens: icon sits inline, centred on the title, and the title can wrap */
+@media (max-width: 640px) {
+  .office-home h2.project-label:not(:has(.project-icon)) {
+    height: 20px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 759px) {
+  .office-home h2.project-label:has(.project-icon) {
+    margin-bottom: 4px;
+  }
+}
+
 @media (max-width: 759px) {
   .project h2:has(.project-icon) {
     align-items: center;
@@ -501,6 +512,10 @@ a.project-card-row:active {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .project h2:has(.project-icon) .project-label-link {
+    padding-bottom: 0;
   }
 
   .project h2 .project-icon {

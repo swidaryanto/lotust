@@ -36,7 +36,7 @@ interface TileSpec {
   /** Which part of the image shows, e.g. 'right bottom'. */
   imagePosition?: string;
   page?: string;
-  /** Link to another site, opened in a new tab. */
+  /** Direct URL. External sites open in a new tab. */
   href?: string;
 }
 
@@ -55,6 +55,9 @@ interface StripSpec {
   hidden?: boolean;
   tiles: TileSpec[];
 }
+
+const directLink = (href: string) =>
+  href.startsWith('/') ? { href } : { href, target: '_blank', rel: 'noopener' };
 
 const pageHref = (page: string) => `/?page=${encodeURIComponent(page)}`;
 
@@ -117,7 +120,7 @@ const ODOO_TILES: TileSpec[] = [
   {
     id: 'odoo-components',
     title: 'Rebuilt Odoo\'s UI in Figma',
-    detail: '28 components and 220+ variants',
+    detail: 'Reusable forms, buttons and layouts',
     width: TILE_WIDTH,
     background: '#714b67',
     color: '#ffffff',
@@ -206,6 +209,17 @@ const NOTES_TILES: TileSpec[] = [
     regular: true,
     page: `cms-post:${FLOWCHART_SLUG}`,
   },
+  {
+    id: 'notes-dither',
+    title: 'Dither on hover',
+    detail: 'Type, pixels, and motion.',
+    width: TILE_WIDTH,
+    background: '#f3f1ec',
+    color: '#111111',
+    titleSize: 13,
+    regular: true,
+    href: '/dither.html',
+  },
 ];
 
 const LAB_URL = 'https://lab.widaryanto.com';
@@ -283,7 +297,7 @@ function ProjectStrip({
     const key = clone ? `${tile.id}-clone` : tile.id;
     // Clones only fill the drift loop: hidden from screen readers and skipped by Tab.
     const tileAttrs = clone ? { 'aria-hidden': true } : { 'data-tile': '' };
-    const external = tile.href ?? strip.href;
+    const href = tile.href ?? strip.href;
     const destination = tile.page ?? strip.page;
     const style: CSSProperties = {
       width: tile.width,
@@ -329,7 +343,7 @@ function ProjectStrip({
       </>
     );
 
-    if (external) {
+    if (href) {
       return (
         <a
           key={key}
@@ -337,9 +351,7 @@ function ProjectStrip({
           tabIndex={clone ? -1 : undefined}
           className="tile"
           style={style}
-          href={external}
-          target="_blank"
-          rel="noopener"
+          {...directLink(href)}
         >
           {face}
         </a>
@@ -374,7 +386,9 @@ function ProjectStrip({
     <>
       <span className="project-name">{strip.title}</span>
       <span className="project-label-dot" aria-hidden="true">·</span>
-      <span className="project-label-meta">{strip.meta}</span>
+      <span className={strip.id === 'lab' ? 'project-label-meta dither-highlight' : 'project-label-meta'}>
+        {strip.meta}
+      </span>
     </>
   );
 
@@ -419,7 +433,7 @@ function ProjectStrip({
         style={{ '--dot': strip.tiles[0]?.background } as CSSProperties}
       >
         {strip.tiles.map((tile) => {
-          const external = tile.href ?? strip.href;
+          const href = tile.href ?? strip.href;
           const destination = tile.page ?? strip.page;
           const body = (
             <>
@@ -432,7 +446,7 @@ function ProjectStrip({
                   </span>
                 </span>
               ) : (
-              <span className="project-card-text">
+              <span className={tile.id === 'notes-dither' ? 'project-card-text project-card-text--inline' : 'project-card-text'}>
                 <span className="project-card-title">{tile.title}</span>
                 {tile.detail ? (
                   <span className="project-card-detail">
@@ -442,17 +456,17 @@ function ProjectStrip({
               </span>
               )}
               <LabMoment id={tile.id} />
-              {external || destination ? (
+              {href || destination ? (
                 <span className="project-card-chevron" aria-hidden="true">
-                  {external ? '↗' : '›'}
+                  {href && !href.startsWith('/') ? '↗' : '›'}
                 </span>
               ) : null}
             </>
           );
           return (
             <li key={tile.id}>
-              {external ? (
-                <a className="project-card-row" href={external} target="_blank" rel="noopener">
+              {href ? (
+                <a className="project-card-row" {...directLink(href)}>
                   {body}
                 </a>
               ) : destination ? (
@@ -496,7 +510,7 @@ const STRIPS: StripSpec[] = [
     meta: 'Figma library for our ERP',
     tiles: ODOO_TILES,
     paragraph:
-      'Rebuilt Odoo\'s missing UI kit in Figma with Claude: 28 components, 220+ variants. Engineers now follow a spec, not a guess.',
+      'I keep expanding the Figma library with Claude as our ERP grows. Engineers use it to see how each component should look and behave.',
   },
   {
     id: 'brands',

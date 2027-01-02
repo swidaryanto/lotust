@@ -19,10 +19,7 @@ const NAV_LINKS: { href: string; label: string; external?: boolean }[] = [
 ];
 
 const FOOTER_LINKS = [
-  {
-    href: 'https://www.linkedin.com/in/mseptianwidaryanto/',
-    label: 'LinkedIn',
-  },
+  { href: 'https://x.com/mseptianw', label: 'X' },
   { href: 'https://github.com/swidaryanto', label: 'GitHub' },
   { href: 'mailto:septianwidaryanto@gmail.com', label: 'Email' },
 ];
@@ -195,7 +192,7 @@ function ResumeDrawer({
                 Designed and built the Melaka Internal Platform with Figma and Claude Code, cutting about $4,000 a year in third-party tooling.
               </p>
               <p className="role-copy">
-                Rebuilt Odoo&apos;s missing design system in Figma with Claude in Orca: 28 components, 220+ variants. 60 of 62 ERP stories (97%) reached grooming with a ready design, so engineers stopped deciding forms, buttons and layouts on their own.
+                Rebuilt Odoo&apos;s design system in Figma with Claude in Orca. Designs were ready for 60 of 62 ERP stories (97%) before planning, giving engineers clear specs for forms, buttons and layouts.
               </p>
               <p className="role-copy">
                 Built the Brands dashboard in Apps Script for Retail Ops, so duplicate rows surface in seconds instead of after a 10 minute sheet load.
@@ -316,13 +313,13 @@ export default function Hero({ onPageChange }: HeroProps) {
           <h2 className="hook-label">2026 highlights</h2>
           <ul className="hook-list">
             <li>
-              Rebuilt the missing design system for <a className="hook-link" href="#odoo">Odoo</a>, our ERP
+              Rebuilt <a className="hook-link" href="#odoo">Odoo</a>’s design system in Figma so engineers can reuse patterns for forms and layouts.
             </li>
             <li>
-              Moved <a className="hook-link" href="#melaka">Melaka&apos;s</a> internal tools off Retool
+              Built <a className="hook-link" href="#melaka">Melaka’s</a> internal platform to replace Retool, saving about $4,000 a year.
             </li>
             <li>
-              Designed and built <BrimInline />, a Dynamic Island for the Mac
+              Designed and built <BrimInline />, a Dynamic Island for Mac that puts AI usage limits, music controls and tasks at the top of the screen.
             </li>
           </ul>
           <p className="hook-bridge">
@@ -369,12 +366,13 @@ export default function Hero({ onPageChange }: HeroProps) {
             {FOOTER_LINKS.map((link) => (
               <a
                 key={link.label}
+                className={link.label === 'X' ? 'footer-x' : undefined}
                 href={link.href}
                 {...(link.href.startsWith('http')
                   ? { target: '_blank', rel: 'noopener noreferrer' }
                   : {})}
               >
-                {link.label}
+                <span className="dither-highlight">{link.label}</span>
               </a>
             ))}
           </nav>

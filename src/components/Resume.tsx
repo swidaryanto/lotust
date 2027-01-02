@@ -328,7 +328,7 @@ export default function Resume() {
                 </div>
             </div>
             <blockquote className="resume-collab">
-                <p><em>I love partnering with founders and teams to ship real products, fast. If you'd like to collaborate, validate an idea, or refine a product experience, connect with me on <a href="https://www.linkedin.com/in/mseptianwidaryanto/">LinkedIn</a>.</em></p>
+                <p><em>I love partnering with founders and teams to ship real products, fast. If you'd like to collaborate, validate an idea, or refine a product experience, <a href="mailto:septianwidaryanto@gmail.com">email me</a>.</em></p>
             </blockquote>
         </section>
     );
